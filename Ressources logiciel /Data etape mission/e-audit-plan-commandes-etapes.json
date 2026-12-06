@@ -1,0 +1,103 @@
+{
+  "metadata": {
+    "source": "DemarrerMenu.tsx",
+    "logiciel": "E-audit plan",
+    "structure": "logiciel -> phase -> etape -> mode choisi",
+    "total_phases": 1,
+    "total_etapes": 9,
+    "note": "Une commande par étape de mission, avec des modes variés (normal, avance, database, document)."
+  },
+  "logiciel": {
+    "id": "e-audit-plan",
+    "label": "E-audit plan",
+    "phases": [
+      {
+        "id": "analyse-risques",
+        "label": "Analyse des risques",
+        "etapes": [
+          {
+            "id": "eap-cartographie-processus",
+            "label": "Cartographie des processus",
+            "mode": {
+              "id": "normal",
+              "label": "Normal",
+              "command": "[Command] = Etape de mission\n[Logiciel] = E-audit plan\n[Cycle] = Tresorerie\n[Processus] = rapprochements bancaires\n[Etape précédente] = Prise de connaissance\n[Etape de mission] = Cartographie des processus\n[Modele] = Cycle, processus, sous processus, operations\n[Nb de lignes] = 50"
+            }
+          },
+          {
+            "id": "eap-question-identification-risques",
+            "label": "Question Identification des risques",
+            "mode": {
+              "id": "avance",
+              "label": "Avancé",
+              "command": "[Command] = Etape de mission\n[Logiciel] = E-audit plan\n[Processus] = rapprochements bancaires\n[Etape précédente] = Cartographie des processus\n[Etape de mission] = Question Identification des risques\n[Modele] = Processus, sous processus, Questionnaire Identification des risques, Dispositif de maitrise des risques attendus\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Nb de lignes] = 50"
+            }
+          },
+          {
+            "id": "eap-identification-risques",
+            "label": "Identification des risques",
+            "mode": {
+              "id": "database",
+              "label": "Database",
+              "command": "[Command] = Etape de mission\n[Logiciel] = E-audit plan\n[Processus] = rapprochements bancaires\n[Etape précédente] = Question Identification des risques\n[Etape de mission] = Identification des risques\n[Modele] = sous processus, Point de controle, risque\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Router] = Database\n[User_id] = ohada\n[Database] = workspace_02\n[Nb de lignes] = 50"
+            }
+          },
+          {
+            "id": "eap-evaluation-risques",
+            "label": "Évaluation des risques",
+            "mode": {
+              "id": "document",
+              "label": "Document",
+              "command": "[Command] = Etape de mission\n[Logiciel] = E-audit plan\n[Processus] = rapprochements bancaires\n[Etape précédente] = Identification des risques\n[Etape de mission] = Evaluation des risques\n[Modele] = Point de controle, risque, évaluation risque, probabilité, impact\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Router] = Document\n[Nb de lignes] = 50"
+            }
+          },
+          {
+            "id": "eap-plan-action-couverture",
+            "label": "Plan d'action de couverture des risques",
+            "mode": {
+              "id": "avance",
+              "label": "Avancé",
+              "command": "[Command] = Etape de mission\n[Logiciel] = E-audit plan\n[Processus] = rapprochements bancaires\n[Etape précédente] = Evaluation des risques\n[Etape de mission] = Plan d'action de couverture des risques\n[Modele] = Point de controle, risque, évaluation risque, probabilité, impact, Plan d'action de couverture des risques\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Nb de lignes] = 50"
+            }
+          },
+          {
+            "id": "eap-mise-a-jour-cartographie",
+            "label": "Mise à jour cartographie N-1",
+            "mode": {
+              "id": "document",
+              "label": "Document",
+              "command": "[Command] = Etape de mission\n[Logiciel] = E-audit plan\n[Processus] = rapprochements bancaires\n[Etape précédente] = Cartographie des risques N-1\n[Etape de mission] = Cartographie des risques\n[Modele] = Point de controle, risque, évaluation risque, probabilité, impact, controle audit\n[Extension] = objectif de controle, document\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Router] = Document\n[Nb de lignes] = 50"
+            }
+          },
+          {
+            "id": "eap-hierarchisation-risques",
+            "label": "Hiérarchisation des risques",
+            "mode": {
+              "id": "database",
+              "label": "Database",
+              "command": "[Command] = Etape de mission\n[Logiciel] = E-audit plan\n[Processus] = rapprochements bancaires\n[Etape précédente] = Plan d'action de couverture des risques\n[Etape de mission] = Hiearchisation des risques\n[Modele] : Point de controle, risque, évaluation risque, probabilité, impact, Plan d'action de couverture des risques\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Router] = Database\n[User_id] = ohada\n[Database] = workspace_02\n[Nb de lignes] = 30"
+            }
+          },
+          {
+            "id": "eap-priorisation-risques",
+            "label": "Priorisation des risques",
+            "mode": {
+              "id": "normal",
+              "label": "Normal",
+              "command": "[Command] = Etape de mission\n[Logiciel] = E-audit plan\n[Processus] = rapprochements bancaires\n[Etape précédente] = Hiearchisation des risques\n[Etape de mission] = Priorisation des risques\n[Modele] : Point de controle, risque, évaluation risque, probabilité, impact, Plan d'action de couverture des risques\n[Nb de lignes] = 30"
+            }
+          },
+          {
+            "id": "eap-plan-annuel-audit",
+            "label": "Plan annuel d'audit interne",
+            "mode": {
+              "id": "database",
+              "label": "Database",
+              "command": "[Command] = Etape de mission\n[Logiciel] = E-audit plan\n[Processus] = rapprochements bancaires\n[Etape précédente] = Priorisation des risques\n[Etape de mission] = Plan annuel d'audit interne\n[Modele] : Point de controle, risque, évaluation risque, probabilité, impact, Plan d'action de couverture des risques\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Router] = Database\n[User_id] = ohada\n[Database] = workspace_02\n[Nb de lignes] = 30"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

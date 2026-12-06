@@ -1,0 +1,111 @@
+{
+  "titre": "Module Vidéo E-learning — Page Hero : Présentation des Logiciels de la Suite E-audit",
+  "version": "1.0",
+  "section": "page-hero",
+  "section_label": "Page Hero",
+  "description": "Scripts audio de démonstration client (environ 30 secondes par logiciel) destinés à remplacer la vidéo de formation sur les 5 diapositives principales de la Page Hero.",
+  "dossier_scripts": "Ressources logiciel /Module vidéo E-learning/Page Hero/scripts",
+  "dossier_audio": "Ressources logiciel /Module vidéo E-learning/Page Hero/audio",
+  "dossier_public_web": "/audio/page-hero",
+  "audio_config": {
+    "model_prefere": "gemini-3.8-flash-tts",
+    "model_fallback": [
+      "gemini-3.8-flash-lite-tts",
+      "gemini-2.5-flash-preview-tts"
+    ],
+    "voice_name": "Zephyr",
+    "style": "Directrice de mission présentant une démonstration client dynamique, chaleureuse, fluide et convaincante en français, avec un rythme posé d'environ 30 secondes.",
+    "format": "wav",
+    "sample_rate_hz": 24000,
+    "channels": 1,
+    "bits_per_sample": 16
+  },
+  "total_slides": 5,
+  "slides": [
+    {
+      "numero": 1,
+      "id": "hero-eaudit-pro",
+      "code": "HERO-01",
+      "page_titre": "E-audit pro",
+      "headline": "Vos missions d’audit bouclées en 3 jours, pas en 2 semaines.",
+      "categorie": "Conduite de missions d'audit interne & contrôle interne",
+      "duree_cible_secondes": 30,
+      "audio_nom_fichier": "E-audit pro.wav",
+      "script_audio": "Bienvenue dans la démonstration d’E-audit pro. Imaginez boucler vos missions d’audit interne en trois jours au lieu de deux semaines. Plus besoin de reconstruire vos programmes de travail à chaque intervention : vous sélectionnez simplement l’étape souhaitée, et E-audit pro génère instantanément vos tableaux structurés grâce à sa base de mille contrôles classés par cycle, objectif et risque. De la lettre de mission jusqu’aux FRAP et au rapport final, les quinze étapes de la méthode IIA s’enchaînent automatiquement, pour réaliser quarante pour cent de missions en plus chaque année.",
+      "points_cles_demo": [
+        "1 000 contrôles classés par cycle, objectif et risque",
+        "15 étapes conformes à la méthode IIA et aux normes CRIPP",
+        "FRAP, synthèses et rapports rédigés automatiquement",
+        "+40 % de missions dans le plan annuel"
+      ]
+    },
+    {
+      "numero": 2,
+      "id": "hero-ecartographie",
+      "code": "HERO-02",
+      "page_titre": "E-cartographie · E-audit plan",
+      "headline": "Votre cartographie des risques et votre plan annuel en 1 minute.",
+      "categorie": "Cartographie des risques & Planification annuelle",
+      "duree_cible_secondes": 30,
+      "audio_nom_fichier": "E-cartographie - E-audit plan.wav",
+      "script_audio": "Découvrez maintenant E-cartographie et E-audit plan. En une minute au lieu d’un mois, passez de l’évaluation de vos risques à un plan annuel complet et parfaitement justifié. Vous notez simplement votre dispositif de maîtrise des risques ou importez votre cartographie Excel existante, sans aucune ressaisie. Le logiciel calcule automatiquement la criticité, probabilité multipliée par impact, produit votre cartographie couleur, déduit le programme de travail adapté et priorise vos missions critiques conformément aux normes de l’audit interne.",
+      "points_cles_demo": [
+        "Criticité calculée automatiquement (probabilité × impact)",
+        "Import Excel sans ressaisie",
+        "Programme de travail déduit directement des risques",
+        "Plan annuel conforme à l’approche par les risques en 1 minute"
+      ]
+    },
+    {
+      "numero": 3,
+      "id": "hero-erevision",
+      "code": "HERO-03",
+      "page_titre": "E-revision",
+      "headline": "Trouvez les anomalies avant le commissaire aux comptes.",
+      "categorie": "Révision comptable & Audit financier",
+      "duree_cible_secondes": 30,
+      "audio_nom_fichier": "E-revision.wav",
+      "script_audio": "Voici E-revision, votre solution dédiée pour détecter les anomalies comptables avant le passage du commissaire aux comptes. Sur vingt-cinq cycles couvrant l’industrie, la banque et l’assurance, importez simplement votre balance pour générer automatiquement vos feuilles maîtresses, vos leadsheets et vos revues analytiques générales. Vos feuilles de test prêtes à l’emploi calculent chaque écart sur la trésorerie, les ventes, les stocks ou les immobilisations, tandis que votre manager suit l’avancement et valide chaque dossier directement en temps réel.",
+      "points_cles_demo": [
+        "25 cycles comptables (industrie, services, banque, assurance)",
+        "Lead balance et leadsheets générés depuis la balance",
+        "Revue analytique et feuilles de test automatisées",
+        "Revue manager en temps réel dans l’application"
+      ]
+    },
+    {
+      "numero": 4,
+      "id": "hero-econtrole",
+      "code": "HERO-04",
+      "page_titre": "E-contrôle",
+      "headline": "Toute l’équipe contrôle, et vous gardez la vue d’ensemble.",
+      "categorie": "Surveillance permanente Niveaux 1 & 2",
+      "duree_cible_secondes": 30,
+      "audio_nom_fichier": "E-contrôle.wav",
+      "script_audio": "Avec E-contrôle, toute votre équipe mène la surveillance permanente dans un outil centralisé, sans fichiers Excel qui circulent. Appuyez-vous sur mille deux cents contrôles prêts à utiliser pour exécuter aussi bien les vérifications opérationnelles de niveau un que les contrôles indépendants de niveau deux. Chaque campagne génère automatiquement son rapport en Word ou PDF, alimente votre tableau de bord par mission et par contrôleur, et suit vos recommandations en continu pour garder une vue d’ensemble immédiate.",
+      "points_cles_demo": [
+        "1 200 contrôles prêts à utiliser",
+        "Exécution unifiée des contrôles de niveaux 1 et 2",
+        "Rapports automatiques exportables en Word ou PDF",
+        "Tableau de bord et suivi automatique des recommandations"
+      ]
+    },
+    {
+      "numero": 5,
+      "id": "hero-ecia",
+      "code": "HERO-05",
+      "page_titre": "E-CIA exam",
+      "headline": "Réussissez le CIA dès le premier essai.",
+      "categorie": "Préparation certification internationale CIA",
+      "duree_cible_secondes": 30,
+      "audio_nom_fichier": "E-CIA exam.wav",
+      "script_audio": "Terminons avec E-CIA exam, conçu pour vous faire réussir la certification internationale CIA dès le premier essai. Plus besoin de traduire des centaines de pages en anglais : accédez à des cours clairs et synthétisés en français sur les parties un, deux et trois du programme officiel. Entraînez-vous ensuite dans les conditions réelles de l’examen grâce à un simulateur de mille questions-réponses commentées par partie, pour mesurer vos progrès et maîtriser chaque notion rapidement à votre rythme.",
+      "points_cles_demo": [
+        "Cours synthétisés en français pour les Parties 1, 2 et 3",
+        "1 000 questions-réponses commentées par partie",
+        "Simulateur d’examen en conditions réelles",
+        "Préparation rapide et structurée à votre rythme"
+      ]
+    }
+  ]
+}

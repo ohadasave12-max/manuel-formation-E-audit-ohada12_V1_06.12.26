@@ -1,0 +1,124 @@
+{
+  "metadata": {
+    "source": "DemarrerMenu.tsx",
+    "logiciel": "E-contrôle",
+    "structure": "logiciel -> phase -> etape -> mode choisi",
+    "total_phases": 3,
+    "total_etapes": 9,
+    "note": "Une commande par étape de mission, avec des modes variés."
+  },
+  "logiciel": {
+    "id": "e-controle",
+    "label": "E-contrôle",
+    "phases": [
+      {
+        "id": "phase-preparation",
+        "label": "Phase de préparation",
+        "etapes": [
+          {
+            "id": "cartographie-risques",
+            "label": "Cartographie des risques",
+            "norme": "13.2 Évaluation des risques dans le cadre de la mission",
+            "mode": {
+              "id": "avance",
+              "label": "Avancé",
+              "command": "[Command] = Cartographie des risques\n[Processus] = inventaire de caisse\n[Risques critiques] = fraude\n[Objectif] = couvrir la fraude\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]"
+            }
+          },
+          {
+            "id": "matrice-surveillance",
+            "label": "Matrice de surveillance permanente",
+            "norme": "13.5 Surveillance permanente des risques",
+            "mode": {
+              "id": "document",
+              "label": "Mode Document",
+              "command": "[Command] = Etape de mission\n[Processus] = rapprochements bancaires\n[Etape précédente] = Cartographie des risques\n[Etape de mission] = Matrice de surveillance permanente\n[Modele] = Point de controle, risque, controle de premier niveau, controle de second niveau, document\n[Directives] = \n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Guide des commandes] : Activate\n[Router] = Document\n[Nb de lignes] = 50"
+            }
+          }
+        ]
+      },
+      {
+        "id": "phase-realisation",
+        "label": "Phase de réalisation",
+        "etapes": [
+          {
+            "id": "feuille-couverture",
+            "label": "Feuille couverture",
+            "norme": "14.6 Documentation relative à la mission",
+            "mode": {
+              "id": "methodo",
+              "label": "Methodo audit",
+              "command": "[Command] = Couverture\n[Processus] = Sécurité trésorerie\n[Contrôle] = Verifier l exhaustivite des inventaires de caisse\n[Instruction] = Template\n[Modele de test] = no, compte, site, libelle, solde BG, Solde Pv inventaire\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n- [Methodo audit] : Activate\n[Nb de lignes] = 15"
+            }
+          }
+        ]
+      },
+      {
+        "id": "phase-conclusion",
+        "label": "Phase de conclusion",
+        "etapes": [
+          {
+            "id": "frap",
+            "label": "Frap",
+            "norme": "14.3 Évaluation des constats",
+            "mode": {
+              "id": "normal",
+              "label": "Normal",
+              "command": "[Command] = /Frap\n[Processus] = Elaboration des rapprochement bancaires\n[Assertion] = validité, formalisation\n[Anomalie] = les rapprochements bancaire ne sont pas verifié par le DAF\n[Constat] = inexistence de rapprochement bancaires signés pour les mois de juin a decembre 2025"
+            }
+          },
+          {
+            "id": "synthese-frap",
+            "label": "Synthèse des Frap",
+            "norme": "14.2 Analyses et constats potentiels de la mission",
+            "mode": {
+              "id": "guide-commandes",
+              "label": "Guide des commandes",
+              "command": "[Command] = /Table synthese\n[Command Manuel] = Étape mission\n[Étape précédente] = Frap\n[Étape mission] = Synthèse des Frap\n[Modèle] = \n[Pièces jointes] = Frap de la mission\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Guide des commandes] : Activate"
+            }
+          },
+          {
+            "id": "rapport-provisoire",
+            "label": "Rapport provisoire",
+            "norme": "14.5 Conclusions de la mission",
+            "mode": {
+              "id": "database",
+              "label": "Mode Database",
+              "command": "[Command] = /Table rapport_provisoire\n[Command Manuel] = Étape mission\n[Étape précédente] = Synthèse des Frap\n[Étape mission] = Rapport provisoire\n[Modèle] = \n[Pièces jointes] = Synthèse des Frap\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Guide des commandes] : Activate\n[Router] = Database\n[User_id] = ohada\n[Database] = workspace_02"
+            }
+          },
+          {
+            "id": "reunion-cloture",
+            "label": "Réunion de clôture",
+            "norme": "11.3 Communication des résultats",
+            "mode": {
+              "id": "avance",
+              "label": "Avancé",
+              "command": "[Command] = Réunion de clôture\n[Processus] = \n[Objectif] = \n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]"
+            }
+          },
+          {
+            "id": "rapport-final",
+            "label": "Rapport final",
+            "norme": "15.1 Communication des résultats définitifs de la mission",
+            "mode": {
+              "id": "document",
+              "label": "Mode Document",
+              "command": "[Command] = /Table rapport_final\n[Command Manuel] = Étape mission\n[Étape précédente] = Rapport provisoire\n[Étape mission] = Rapport final\n[Modèle] = \n[Pièces jointes] = Rapport provisoire\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Guide des commandes] : Activate\n[Router] = Document"
+            }
+          },
+          {
+            "id": "suivi-recos",
+            "label": "Suivi des recos",
+            "norme": "15.2 Suivi des recommandations",
+            "mode": {
+              "id": "methodo",
+              "label": "Methodo audit",
+              "command": "[Command] = /Table suivi_recos\n[Command Manuel] = Étape mission\n[Étape précédente] = Rapport final\n[Étape mission] = Suivi des recos\n[Modèle] = \n[Pièces jointes] = Rapport final\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n- [Methodo audit] : Activate"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

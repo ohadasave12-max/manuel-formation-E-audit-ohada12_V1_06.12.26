@@ -1,0 +1,92 @@
+{
+  "titre": "Module Vidéo E-learning — Les 6 Logiciels de la Suite E-audit",
+  "version": "1.0",
+  "section": "logiciels",
+  "section_label": "Logiciels",
+  "description": "Scripts audio de démonstration client (environ 30 secondes chacun) dédiés individuellement aux 6 logiciels de la suite E-audit.",
+  "dossier_scripts": "Ressources logiciel /Module vidéo E-learning/Logiciels/scripts",
+  "dossier_audio": "Ressources logiciel /Module vidéo E-learning/Logiciels/audio",
+  "dossier_public_web": "/audio/logiciels",
+  "audio_config": {
+    "model_prefere": "gemini-3.8-flash-tts",
+    "model_fallback": [
+      "gemini-3.8-flash-lite-tts",
+      "gemini-2.5-flash-preview-tts"
+    ],
+    "voice_name": "Zephyr",
+    "style": "Directrice de mission présentant une démonstration client dynamique, chaleureuse, fluide et convaincante en français, environ 30 secondes.",
+    "format": "wav",
+    "sample_rate_hz": 24000,
+    "channels": 1,
+    "bits_per_sample": 16
+  },
+  "total_slides": 6,
+  "slides": [
+    {
+      "numero": 1,
+      "id": "e-audit-pro",
+      "code": "LOG-01",
+      "page_titre": "E-audit Pro",
+      "headline": "Conduire vos missions d’audit interne et de contrôle interne du début à la fin",
+      "categorie": "1 000 contrôles · 3 phases · 15 étapes IIA",
+      "duree_cible_secondes": 30,
+      "audio_nom_fichier": "E-audit Pro.wav",
+      "script_audio": "Bienvenue dans la démonstration d’E-audit pro. Imaginez boucler vos missions d’audit interne en trois jours au lieu de deux semaines. Plus besoin de reconstruire vos programmes de travail à chaque intervention : vous sélectionnez simplement l’étape souhaitée, et E-audit pro génère instantanément vos tableaux structurés grâce à sa base de mille contrôles classés par cycle, objectif et risque. De la lettre de mission jusqu’aux FRAP et au rapport final, les quinze étapes de la méthode IIA s’enchaînent automatiquement, pour réaliser quarante pour cent de missions en plus chaque année."
+    },
+    {
+      "numero": 2,
+      "id": "e-controle",
+      "code": "LOG-02",
+      "page_titre": "E-Contrôle",
+      "headline": "Surveillance permanente niveaux 1 & 2 et évaluation du contrôle interne",
+      "categorie": "1 200 contrôles · Niveaux 1 & 2",
+      "duree_cible_secondes": 30,
+      "audio_nom_fichier": "E-Contrôle.wav",
+      "script_audio": "Avec E-contrôle, toute votre équipe mène la surveillance permanente dans un outil centralisé, sans fichiers Excel qui circulent. Appuyez-vous sur mille deux cents contrôles prêts à utiliser pour exécuter aussi bien les vérifications opérationnelles de niveau un que les contrôles indépendants de niveau deux. Chaque campagne génère automatiquement son rapport en Word ou PDF, alimente votre tableau de bord par mission et par contrôleur, et suit vos recommandations en continu pour garder une vue d’ensemble immédiate."
+    },
+    {
+      "numero": 3,
+      "id": "e-cartographie",
+      "code": "LOG-03",
+      "page_titre": "E-Cartographie",
+      "headline": "Cartographie des risques, plan d’action et programme de travail en 1 minute",
+      "categorie": "1 000 risques · Génération en 1 min",
+      "duree_cible_secondes": 30,
+      "audio_nom_fichier": "E-Cartographie.wav",
+      "script_audio": "Découvrez E-Cartographie, conçu pour transformer l’évaluation des risques en livrables exploitables en une minute chrono. Vous évaluez simplement le dispositif de maîtrise des risques en place : le logiciel calcule automatiquement la criticité nette, probabilité multipliée par impact, identifie jusqu’à mille risques par cycle opérationnel et édite votre cartographie couleur avec son plan d’action. Mieux encore, chaque risque critique sans contrôle clé devient automatiquement une ligne prête de votre programme de travail."
+    },
+    {
+      "numero": 4,
+      "id": "e-cia-exam",
+      "code": "LOG-04",
+      "page_titre": "E-CIA Exam",
+      "headline": "Préparation complète à l’examen CIA en français",
+      "categorie": "1 000 Q&R / partie · Parties 1, 2 & 3",
+      "duree_cible_secondes": 30,
+      "audio_nom_fichier": "E-CIA Exam.wav",
+      "script_audio": "Terminons avec E-CIA exam, conçu pour vous faire réussir la certification internationale CIA dès le premier essai. Plus besoin de traduire des centaines de pages en anglais : accédez à des cours clairs et synthétisés en français sur les parties un, deux et trois du programme officiel. Entraînez-vous ensuite dans les conditions réelles de l’examen grâce à un simulateur de mille questions-réponses commentées par partie, pour mesurer vos progrès et maîtriser chaque notion rapidement à votre rythme."
+    },
+    {
+      "numero": 5,
+      "id": "e-audit-manager",
+      "code": "LOG-05",
+      "page_titre": "E-Audit Plan",
+      "headline": "Plan annuel d’audit interne par les risques en 1 minute",
+      "categorie": "Plan annuel en 1 min · Normes 2010 & 9.4",
+      "duree_cible_secondes": 30,
+      "audio_nom_fichier": "E-Audit Plan.wav",
+      "script_audio": "Découvrez E-Audit Plan, votre module de pilotage pour bâtir le plan annuel d’audit en une minute au lieu d’un à deux mois. Importez directement vos cartographies des risques Excel existantes sans aucune ressaisie. E-Audit Plan cote, priorise et hiérarchise chaque risque selon sa criticité, formule votre plan annuel conforme aux normes vingt-dix et neuf point quatre du CRIPP, et justifie devant le Comité d’Audit le ciblage prioritaire des missions sur les zones critiques."
+    },
+    {
+      "numero": 6,
+      "id": "e-revision",
+      "code": "LOG-06",
+      "page_titre": "E-Audit Révision",
+      "headline": "Révision des comptes, audit comptable & contrôle interne comptable",
+      "categorie": "25 cycles · 253 feuilles · 966 contrôles",
+      "duree_cible_secondes": 30,
+      "audio_nom_fichier": "E-Audit Révision.wav",
+      "script_audio": "Voici E-revision, votre solution dédiée pour détecter les anomalies comptables avant le passage du commissaire aux comptes. Sur vingt-cinq cycles couvrant l’industrie, la banque et l’assurance, importez simplement votre balance pour générer automatiquement vos feuilles maîtresses, vos leadsheets et vos revues analytiques générales. Vos feuilles de test prêtes à l’emploi calculent chaque écart sur la trésorerie, les ventes, les stocks ou les immobilisations, tandis que votre manager suit l’avancement et valide chaque dossier directement en temps réel."
+    }
+  ]
+}

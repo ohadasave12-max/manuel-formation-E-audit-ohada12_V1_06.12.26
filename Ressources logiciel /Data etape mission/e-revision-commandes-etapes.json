@@ -1,0 +1,449 @@
+{
+  "metadata": {
+    "source": "DemarrerMenu.tsx",
+    "logiciel": "E-revision",
+    "structure": "logiciel -> phase -> etape (ou cycle -> test) -> mode choisi",
+    "total_phases": 3,
+    "total_etapes": 9,
+    "total_cycles": 4,
+    "total_tests": 28,
+    "note": "Document source tronqué à l'étape DD145 (Immobilisations) : les cycles et phases suivants ne sont pas inclus. Une commande par étape ou par test, avec des modes variés."
+  },
+  "logiciel": {
+    "id": "e-revision",
+    "label": "E-revision",
+    "phases": [
+      {
+        "id": "planification",
+        "label": "Planification",
+        "etapes": [
+          {
+            "id": "design",
+            "label": "Design",
+            "mode": {
+              "id": "methodo",
+              "label": "Methodo revision",
+              "command": "[Command] = Etape de mission\n[Processus] = rapprochements bancaires\n[test] : DD155\n[Etape précédente] = Prise de connaissance du domaine audite\n[Etape de mission] = Design\n[Modele] : Sous processus, Objectif de contrôle, Taches cle, Questionnaire identification risque, Assertion, Dispositif de maitrises des risques du client, Contrôle cle attendus, references documentaire, Anomalies, Conclusion\n[Directive] = Remplir toutes les colonnes en simulant des lignes satisfaisante t des lignes non satisfaisantes\n[Integration] = Design\n[Methodo revision] : Activate\n[Nb de lignes] = 10"
+            }
+          },
+          {
+            "id": "implementation",
+            "label": "Implementation",
+            "mode": {
+              "id": "demo",
+              "label": "Demo",
+              "command": "[Command] = Etape de mission\n[Processus] = rapprochements bancaires\n[test] : DD155\n[Etape précédente] = Design du contrôle interne\n[Etape de mission] = Implementation du contrôle interne\n[Integration] = Implementation_modelisation\n[Demo] = Activate\n[Nb de lignes] = 25"
+            }
+          },
+          {
+            "id": "evaluation-risque",
+            "label": "Evaluation risque",
+            "mode": {
+              "id": "guide-commandes",
+              "label": "Guide des commandes",
+              "command": "[Command] = Evaluation des risques\n[Processus] = Controle des rapprochements bancaires\n[Modele] : Sous processus, Taches cle, Assertion, risque, évaluation risque, probabilité, impact, controle audit\n[Matrice de criticite] = Matrice alphabetique - 4 niveau\n[Contexte de base]\n[Modelisation] : les informations des rapprochements bancaires\n[Integration] = Implementation_cartographie\n[Guide des commandes] : Activate\n[Nb de lignes] = 25"
+            }
+          },
+          {
+            "id": "feuille-couverture-implementation",
+            "label": "Feuille de couverture implementation",
+            "mode": {
+              "id": "normal",
+              "label": "Normal",
+              "command": "[Command] = Couverture\n[Processus] = Controle des rapprochements bancaires\n[Contrôle] = vérifier que les rapprochements bancaires ont été étables et approuvés sur la periode\n[Integration] = Implementation_programme_controle\n[Nb de lignes] = 25"
+            }
+          },
+          {
+            "id": "matrice-controle-comptes",
+            "label": "Matrice de contrôle des comptes",
+            "mode": {
+              "id": "tresorerie-r3",
+              "label": "Trésorerie - Risque 3",
+              "command": "[Command] : Programme_controle_comptes\n[Processus] : Trésorerie\n[Niveau de risque R] = 3\n[Assertion] = Validité, Exhaustivité, Comptabilisation, Séparation des périodes"
+            }
+          }
+        ]
+      },
+      {
+        "id": "revue-analytique",
+        "label": "Revue analytique",
+        "etapes": [
+          {
+            "id": "regles-methodes-comptables",
+            "label": "Règles et méthodes comptables",
+            "mode": {
+              "id": "normal",
+              "label": "Normal",
+              "command": "[Command] : Règles et méthodes comptables\n[Processus] : Trésorerie\n[Données de base] = pièce jointe"
+            }
+          },
+          {
+            "id": "lead-balance",
+            "label": "Lead balance",
+            "mode": {
+              "id": "normal",
+              "label": "Normal",
+              "command": "Lead_balance = Activate"
+            }
+          },
+          {
+            "id": "leadsheet",
+            "label": "Leadsheet",
+            "mode": {
+              "id": "demo",
+              "label": "Demo",
+              "command": "[Command] = Leadsheet\n[Processus] = Trésorerie\n[Données de base] = pièce jointe\n[Demo] = Activate"
+            }
+          },
+          {
+            "id": "revue-analytique-generale",
+            "label": "Revue analytique générale",
+            "mode": {
+              "id": "methodo",
+              "label": "Methodo revision",
+              "command": "[Command] = Revue analytique\n[Processus] = \n[Période] = \n[Objectif] = \n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Methodo revision] : Activate"
+            }
+          }
+        ]
+      },
+      {
+        "id": "programme-controle",
+        "label": "Programme de contrôle",
+        "cycles": [
+          {
+            "id": "cycle-tresorerie",
+            "label": "Trésorerie",
+            "tests": [
+              {
+                "id": "tresorerie-aa040",
+                "reference": "AA040",
+                "label": "Rapprochements",
+                "processus": "Trésorerie",
+                "mode": {
+                  "id": "normal",
+                  "label": "Normal",
+                  "command": "[Command] = /feuille couverture\n[Processus] = Trésorerie\n[test] = AA040\n[reference] = Rapprochements\n[Nb de lignes] = 10"
+                }
+              },
+              {
+                "id": "tresorerie-aa145",
+                "reference": "AA145",
+                "label": "Test sur les décaissements après la clôture",
+                "processus": "Trésorerie",
+                "mode": {
+                  "id": "papier-travail",
+                  "label": "Papier de travail",
+                  "command": "[Command] = /feuille couverture\n[Processus] = Trésorerie\n[test] = AA145\n[reference] = Test sur les décaissements après la clôture\n[Papier de travail] = Activate\n[Schéma de calcul] = Activate\n[Cross references- documentaire] = Activate\n[Signature worksheet] = Activate\n[Totalisation] = Activate\n[Revue manger] = Activate\n[Legendes] = Activate\n[Cross references verticale] = Activate\n[Cross references horizontale] = Activate\n[Cross references libre] = Activate\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Nb de lignes] = 10"
+                }
+              },
+              {
+                "id": "tresorerie-aa160",
+                "reference": "AA160",
+                "label": "Test sur les décaissements avant la clôture",
+                "processus": "Trésorerie",
+                "mode": {
+                  "id": "demo",
+                  "label": "Demo",
+                  "command": "[Command] = /feuille couverture\n[Processus] = Trésorerie\n[test] = AA160\n[reference] = Test sur les décaissements avant la clôture\n[Nb de lignes] = 10\n[Demo] = Activate"
+                }
+              },
+              {
+                "id": "tresorerie-aa200",
+                "reference": "AA200",
+                "label": "Caisse",
+                "processus": "Trésorerie",
+                "mode": {
+                  "id": "avance",
+                  "label": "Avancé",
+                  "command": "[Mode] = Avancé\n[Command] = /feuille couverture\n[Processus] = Trésorerie\n[test] = AA200\n[reference] = Caisse\n[Nb de lignes] = 10"
+                }
+              },
+              {
+                "id": "tresorerie-aa400",
+                "reference": "AA400",
+                "label": "Suspens Banque",
+                "processus": "Trésorerie",
+                "mode": {
+                  "id": "methodo",
+                  "label": "Methodo revision",
+                  "command": "[Mode] = Avancé\n[Methodo revision] : Activate\n[Command] = /feuille couverture\n[Processus] = Trésorerie\n[test] = AA400\n[reference] = Suspens Banque\n[Nb de lignes] = 10"
+                }
+              },
+              {
+                "id": "tresorerie-aa465",
+                "reference": "AA465",
+                "label": "Note de synthèse rapprochement",
+                "processus": "Trésorerie",
+                "mode": {
+                  "id": "guide-commandes",
+                  "label": "Guide des commandes",
+                  "command": "[Mode] = Avancé\n[Guide des commandes] : Activate\n[Command] = /feuille couverture\n[Processus] = Trésorerie\n[test] = AA465\n[reference] = Note de synthèse rapprochement\n[Nb de lignes] = 10"
+                }
+              }
+            ]
+          },
+          {
+            "id": "cycle-ventes",
+            "label": "Ventes",
+            "tests": [
+              {
+                "id": "ventes-bb040",
+                "reference": "BB040",
+                "label": "Rapprochement CA",
+                "processus": "VENTES",
+                "mode": {
+                  "id": "normal",
+                  "label": "Normal",
+                  "command": "[Command] = /feuille couverture\n[Processus] = VENTES\n[test] = BB040\n[reference] = Rapprochement CA\n[Nb de lignes] = 10"
+                }
+              },
+              {
+                "id": "ventes-bb145",
+                "reference": "BB145",
+                "label": "Test de séparation des exercices ventes",
+                "processus": "VENTES",
+                "mode": {
+                  "id": "papier-travail",
+                  "label": "Papier de travail",
+                  "command": "[Command] = /feuille couverture\n[Processus] = VENTES\n[test] = BB145\n[reference] = Test de séparation des exercices ventes\n[Papier de travail] = Activate\n[Schéma de calcul] = Activate\n[Cross references- documentaire] = Activate\n[Signature worksheet] = Activate\n[Totalisation] = Activate\n[Revue manger] = Activate\n[Legendes] = Activate\n[Cross references verticale] = Activate\n[Cross references horizontale] = Activate\n[Cross references libre] = Activate\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Nb de lignes] = 10"
+                }
+              },
+              {
+                "id": "ventes-bb160",
+                "reference": "BB160",
+                "label": "Test de séparation des exercices avoir",
+                "processus": "VENTES",
+                "mode": {
+                  "id": "demo",
+                  "label": "Demo",
+                  "command": "[Command] = /feuille couverture\n[Processus] = VENTES\n[test] = BB160\n[reference] = Test de séparation des exercices avoir\n[Nb de lignes] = 10\n[Demo] = Activate"
+                }
+              },
+              {
+                "id": "ventes-bb300",
+                "reference": "BB300",
+                "label": "Test de validation analytique",
+                "processus": "VENTES",
+                "mode": {
+                  "id": "avance",
+                  "label": "Avancé",
+                  "command": "[Mode] = Avancé\n[Command] = /feuille couverture\n[Processus] = VENTES\n[test] = BB300\n[reference] = Test de validation analytique\n[Nb de lignes] = 10"
+                }
+              },
+              {
+                "id": "ventes-bb545",
+                "reference": "BB545",
+                "label": "Note de synthèse Test de séparation des exercices",
+                "processus": "VENTES",
+                "mode": {
+                  "id": "methodo",
+                  "label": "Methodo revision",
+                  "command": "[Mode] = Avancé\n[Methodo revision] : Activate\n[Command] = /feuille couverture\n[Processus] = VENTES\n[test] = BB545\n[reference] = Note de synthèse Test de séparation des exercices\n[Nb de lignes] = 10"
+                }
+              },
+              {
+                "id": "ventes-bb30",
+                "reference": "BB30",
+                "label": "CA-TSE-TVA",
+                "processus": "VENTES",
+                "mode": {
+                  "id": "guide-commandes",
+                  "label": "Guide des commandes",
+                  "command": "[Mode] = Avancé\n[Guide des commandes] : Activate\n[Command] = /feuille couverture\n[Processus] = VENTES\n[test] = BB30\n[reference] = CA-TSE-TVA\n[Nb de lignes] = 10"
+                }
+              },
+              {
+                "id": "ventes-bb20",
+                "reference": "BB20",
+                "label": "Rapprochement de solde CA TVA_TSE",
+                "processus": "VENTES",
+                "mode": {
+                  "id": "normal",
+                  "label": "Normal",
+                  "command": "[Command] = /feuille couverture\n[Processus] = VENTES\n[test] = BB20\n[reference] = Rapprochement de solde CA TVA_TSE\n[Nb de lignes] = 10"
+                }
+              }
+            ]
+          },
+          {
+            "id": "cycle-stocks",
+            "label": "Stocks",
+            "tests": [
+              {
+                "id": "stocks-cc020",
+                "reference": "CC020",
+                "label": "Test sur la centralisation",
+                "processus": "Stock",
+                "mode": {
+                  "id": "papier-travail",
+                  "label": "Papier de travail",
+                  "command": "[Command] = /feuille couverture\n[Processus] = Stock\n[test] = CC020\n[reference] = Test sur la centralisation\n[Papier de travail] = Activate\n[Schéma de calcul] = Activate\n[Cross references- documentaire] = Activate\n[Signature worksheet] = Activate\n[Totalisation] = Activate\n[Revue manger] = Activate\n[Legendes] = Activate\n[Cross references verticale] = Activate\n[Cross references horizontale] = Activate\n[Cross references libre] = Activate\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Nb de lignes] = 10"
+                }
+              },
+              {
+                "id": "stocks-cc025",
+                "reference": "CC025",
+                "label": "Test Stock Phys_Théorique",
+                "processus": "Stock",
+                "mode": {
+                  "id": "demo",
+                  "label": "Demo",
+                  "command": "[Command] = /feuille couverture\n[Processus] = Stock\n[test] = CC025\n[reference] = Test Stock Phys_Théorique\n[Nb de lignes] = 10\n[Demo] = Activate"
+                }
+              },
+              {
+                "id": "stocks-cc030",
+                "reference": "CC030",
+                "label": "Test Stock Physi_Inventorié",
+                "processus": "Stock",
+                "mode": {
+                  "id": "avance",
+                  "label": "Avancé",
+                  "command": "[Mode] = Avancé\n[Command] = /feuille couverture\n[Processus] = Stock\n[test] = CC030\n[reference] = Test Stock Physi_Inventorié\n[Nb de lignes] = 10"
+                }
+              },
+              {
+                "id": "stocks-cc035",
+                "reference": "CC035",
+                "label": "Test Stock PV_Valorisé",
+                "processus": "Stock",
+                "mode": {
+                  "id": "methodo",
+                  "label": "Methodo revision",
+                  "command": "[Mode] = Avancé\n[Methodo revision] : Activate\n[Command] = /feuille couverture\n[Processus] = Stock\n[test] = CC035\n[reference] = Test Stock PV_Valorisé\n[Nb de lignes] = 10"
+                }
+              },
+              {
+                "id": "stocks-cc040",
+                "reference": "CC040",
+                "label": "Rapprochement de solde BG AAchier stock",
+                "processus": "Stock",
+                "mode": {
+                  "id": "guide-commandes",
+                  "label": "Guide des commandes",
+                  "command": "[Mode] = Avancé\n[Guide des commandes] : Activate\n[Command] = /feuille couverture\n[Processus] = Stock\n[test] = CC040\n[reference] = Rapprochement de solde BG AAchier stock\n[Nb de lignes] = 10"
+                }
+              },
+              {
+                "id": "stocks-cc104",
+                "reference": "CC104",
+                "label": "Test la variation stock",
+                "processus": "Stock",
+                "mode": {
+                  "id": "normal",
+                  "label": "Normal",
+                  "command": "[Command] = /feuille couverture\n[Processus] = Stock\n[test] = CC104\n[reference] = Test la variation stock\n[Nb de lignes] = 10"
+                }
+              },
+              {
+                "id": "stocks-cc120",
+                "reference": "CC120",
+                "label": "Rapprochement de solde Valorisation",
+                "processus": "Stock",
+                "mode": {
+                  "id": "papier-travail",
+                  "label": "Papier de travail",
+                  "command": "[Command] = /feuille couverture\n[Processus] = Stock\n[test] = CC120\n[reference] = Rapprochement de solde Valorisation\n[Papier de travail] = Activate\n[Schéma de calcul] = Activate\n[Cross references- documentaire] = Activate\n[Signature worksheet] = Activate\n[Totalisation] = Activate\n[Revue manger] = Activate\n[Legendes] = Activate\n[Cross references verticale] = Activate\n[Cross references horizontale] = Activate\n[Cross references libre] = Activate\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Nb de lignes] = 10"
+                }
+              },
+              {
+                "id": "stocks-cc145",
+                "reference": "CC145",
+                "label": "Valorisation en CUMP AAN",
+                "processus": "Stock",
+                "mode": {
+                  "id": "demo",
+                  "label": "Demo",
+                  "command": "[Command] = /feuille couverture\n[Processus] = Stock\n[test] = CC145\n[reference] = Valorisation en CUMP AAN\n[Nb de lignes] = 10\n[Demo] = Activate"
+                }
+              },
+              {
+                "id": "stocks-cc300",
+                "reference": "CC300",
+                "label": "Provisions Dépréciation",
+                "processus": "Stock",
+                "mode": {
+                  "id": "avance",
+                  "label": "Avancé",
+                  "command": "[Mode] = Avancé\n[Command] = /feuille couverture\n[Processus] = Stock\n[test] = CC300\n[reference] = Provisions Dépréciation\n[Nb de lignes] = 10"
+                }
+              }
+            ]
+          },
+          {
+            "id": "cycle-immobilisations",
+            "label": "Immobilisations",
+            "tests": [
+              {
+                "id": "immobilisations-dd040",
+                "reference": "DD040",
+                "label": "Tableau Mouv immobilisations",
+                "processus": "IMMOBILISATIONS",
+                "mode": {
+                  "id": "methodo",
+                  "label": "Methodo revision",
+                  "command": "[Mode] = Avancé\n[Methodo revision] : Activate\n[Command] = /feuille couverture\n[Processus] = IMMOBILISATIONS\n[test] = DD040\n[reference] = Tableau Mouv immobilisations\n[Nb de lignes] = 10"
+                }
+              },
+              {
+                "id": "immobilisations-dd043",
+                "reference": "DD043",
+                "label": "Tableau mouv Dotations",
+                "processus": "IMMOBILISATIONS",
+                "mode": {
+                  "id": "guide-commandes",
+                  "label": "Guide des commandes",
+                  "command": "[Mode] = Avancé\n[Guide des commandes] : Activate\n[Command] = /feuille couverture\n[Processus] = IMMOBILISATIONS\n[test] = DD043\n[reference] = Tableau mouv Dotations\n[Nb de lignes] = 10"
+                }
+              },
+              {
+                "id": "immobilisations-dd045",
+                "reference": "DD045",
+                "label": "Rapprochement de solde BG AAchier immob",
+                "processus": "IMMOBILISATIONS",
+                "mode": {
+                  "id": "normal",
+                  "label": "Normal",
+                  "command": "[Command] = /feuille couverture\n[Processus] = IMMOBILISATIONS\n[test] = DD045\n[reference] = Rapprochement de solde BG AAchier immob\n[Nb de lignes] = 10"
+                }
+              },
+              {
+                "id": "immobilisations-dd104",
+                "reference": "DD104",
+                "label": "Test acquisitions",
+                "processus": "IMMOBILISATIONS",
+                "mode": {
+                  "id": "papier-travail",
+                  "label": "Papier de travail",
+                  "command": "[Command] = /feuille couverture\n[Processus] = IMMOBILISATIONS\n[test] = DD104\n[reference] = Test acquisitions\n[Papier de travail] = Activate\n[Schéma de calcul] = Activate\n[Cross references- documentaire] = Activate\n[Signature worksheet] = Activate\n[Totalisation] = Activate\n[Revue manger] = Activate\n[Legendes] = Activate\n[Cross references verticale] = Activate\n[Cross references horizontale] = Activate\n[Cross references libre] = Activate\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Nb de lignes] = 10"
+                }
+              },
+              {
+                "id": "immobilisations-dd120",
+                "reference": "DD120",
+                "label": "Test sur les cessions",
+                "processus": "IMMOBILISATIONS",
+                "mode": {
+                  "id": "demo",
+                  "label": "Demo",
+                  "command": "[Command] = /feuille couverture\n[Processus] = IMMOBILISATIONS\n[test] = DD120\n[reference] = Test sur les cessions\n[Nb de lignes] = 10\n[Demo] = Activate"
+                }
+              },
+              {
+                "id": "immobilisations-dd145",
+                "reference": "DD145",
+                "label": "Test dotation aux amortissements",
+                "processus": "IMMOBILISATIONS",
+                "mode": {
+                  "id": "avance",
+                  "label": "Avancé",
+                  "command": "[Mode] = Avancé\n[Command] = /feuille couverture\n[Processus] = IMMOBILISATIONS\n[test] = DD145\n[reference] = Test dotation aux amortissements\n[Nb de lignes] = 10"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,526 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ============================================================================
+   Thème Sombre global (identique au style sombre Hero / QCM / FAQ)
+   ============================================================================ */
+html.theme-dark,
+html.theme-dark body,
+.theme-dark,
+.theme-dark .bg-\[\#F1F5F9\],
+.theme-dark .bg-\[\#F8FAFC\] {
+  background-color: #141414;
+  color: #f5f5f5;
+}
+
+.theme-dark .bg-white {
+  background-color: #1e1e1e;
+}
+
+.theme-dark .bg-white\/95 {
+  background-color: rgba(30, 30, 30, 0.95);
+}
+
+.theme-dark .bg-white\/50 {
+  background-color: rgba(30, 30, 30, 0.7);
+}
+
+.theme-dark .bg-slate-50 {
+  background-color: #18181b;
+}
+
+.theme-dark .bg-slate-50\/80,
+.theme-dark .bg-slate-50\/70,
+.theme-dark .bg-slate-50\/60,
+.theme-dark .bg-slate-50\/50,
+.theme-dark .bg-slate-50\/40 {
+  background-color: rgba(20, 20, 20, 0.72);
+}
+
+.theme-dark .bg-slate-100 {
+  background-color: #141414;
+}
+
+.theme-dark .bg-slate-900 {
+  background-color: #0d0d0d;
+}
+
+.theme-dark button.bg-slate-900,
+.theme-dark a.bg-slate-900 {
+  background-color: #262626;
+  border-color: #3a3a3a;
+}
+
+.theme-dark .bg-slate-900\/85 {
+  background-color: rgba(13, 13, 13, 0.9);
+}
+
+.theme-dark .bg-slate-800 {
+  background-color: #262626;
+}
+
+.theme-dark .border-slate-200,
+.theme-dark .border-slate-200\/90,
+.theme-dark .border-slate-200\/40,
+.theme-dark .border-slate-300 {
+  border-color: #2c2c2c;
+}
+
+.theme-dark .border-slate-100 {
+  border-color: #262626;
+}
+
+.theme-dark .border-slate-700 {
+  border-color: #3a3a3a;
+}
+
+.theme-dark .divide-slate-200 > :not(:last-child) {
+  border-color: #2c2c2c;
+}
+
+.theme-dark .divide-slate-100 > :not(:last-child) {
+  border-color: #262626;
+}
+
+.theme-dark .text-slate-900 {
+  color: #f5f5f5;
+}
+
+.theme-dark .text-slate-800 {
+  color: #e5e5e5;
+}
+
+.theme-dark .text-slate-700 {
+  color: #d4d4d4;
+}
+
+.theme-dark .text-slate-600 {
+  color: #a8a8a8;
+}
+
+.theme-dark .text-slate-500 {
+  color: #a1a1aa;
+}
+
+.theme-dark .text-slate-400 {
+  color: #737373;
+}
+
+.theme-dark .text-\[\#8B0000\] {
+  color: #f472b6;
+}
+
+.theme-dark .bg-\[\#8B0000\] {
+  background-color: #ec4899;
+}
+
+.theme-dark .border-\[\#8B0000\] {
+  border-color: #ec4899;
+}
+
+.theme-dark .border-\[\#700000\] {
+  border-color: #db2777;
+}
+
+.theme-dark .bg-rose-50,
+.theme-dark .bg-rose-50\/80,
+.theme-dark .bg-rose-50\/70,
+.theme-dark .bg-rose-50\/60,
+.theme-dark .bg-rose-50\/50,
+.theme-dark .bg-rose-50\/40 {
+  background-color: rgba(236, 72, 153, 0.14);
+}
+
+.theme-dark .bg-rose-100\/70,
+.theme-dark .bg-rose-200 {
+  background-color: rgba(236, 72, 153, 0.22);
+}
+
+.theme-dark .border-rose-200,
+.theme-dark .border-rose-300 {
+  border-color: rgba(236, 72, 153, 0.45);
+}
+
+.theme-dark .text-rose-700,
+.theme-dark .text-rose-800 {
+  color: #fecdd3;
+}
+
+.theme-dark .text-rose-600 {
+  color: #fda4af;
+}
+
+.theme-dark .bg-amber-50,
+.theme-dark .bg-amber-50\/70,
+.theme-dark .bg-amber-50\/60 {
+  background-color: rgba(245, 158, 11, 0.12);
+}
+
+.theme-dark .border-amber-200 {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.theme-dark .text-amber-950 {
+  color: #fef3c7;
+}
+
+.theme-dark .text-amber-700 {
+  color: #fbbf24;
+}
+
+.theme-dark .bg-emerald-50,
+.theme-dark .bg-emerald-50\/70,
+.theme-dark .bg-emerald-50\/50 {
+  background-color: rgba(16, 185, 129, 0.12);
+}
+
+.theme-dark .border-emerald-200,
+.theme-dark .border-emerald-300 {
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.theme-dark .text-emerald-950,
+.theme-dark .text-emerald-800 {
+  color: #d1fae5;
+}
+
+.theme-dark .text-emerald-700 {
+  color: #34d399;
+}
+
+.theme-dark input:focus,
+.theme-dark textarea:focus,
+.theme-dark select:focus {
+  background-color: #141414;
+  color: #f5f5f5;
+  border-color: #ec4899;
+}
+
+.theme-dark .hover\:bg-slate-50:hover,
+.theme-dark .hover\:bg-slate-50\/70:hover,
+.theme-dark .hover\:bg-slate-50\/80:hover,
+.theme-dark .hover\:bg-slate-100:hover,
+.theme-dark .hover\:bg-slate-200:hover,
+.theme-dark .hover\:bg-white:hover {
+  background-color: #262626;
+}
+
+.theme-dark .hover\:bg-\[\#700000\]:hover {
+  background-color: #db2777;
+}
+
+.theme-dark .hover\:bg-\[\#8B0000\]:hover {
+  background-color: #ec4899;
+}
+
+.theme-dark .hover\:bg-rose-50:hover,
+.theme-dark .hover\:bg-rose-50\/50:hover,
+.theme-dark .hover\:bg-rose-50\/60:hover,
+.theme-dark .hover\:bg-rose-50\/70:hover {
+  background-color: rgba(236, 72, 153, 0.16);
+}
+
+.theme-dark .hover\:bg-emerald-100:hover {
+  background-color: rgba(16, 185, 129, 0.22);
+}
+
+.theme-dark .hover\:text-slate-900:hover,
+.theme-dark .hover\:text-slate-700:hover {
+  color: #ffffff;
+}
+
+.theme-dark .hover\:text-\[\#8B0000\]:hover {
+  color: #f472b6;
+}
+
+.theme-dark .hover\:border-slate-300:hover {
+  border-color: #404040;
+}
+
+.theme-dark .hover\:border-\[\#8B0000\]:hover {
+  border-color: #ec4899;
+}
+
+.theme-dark .hover\:border-\[\#8B0000\]\/40:hover {
+  border-color: rgba(236, 72, 153, 0.5);
+}
+
+/* ============================================================================
+   Thème Clair appliqué aux écrans Hero / QCM / FAQ plein écran
+   ============================================================================ */
+.theme-light-overlay,
+.theme-light-overlay .bg-\[\#141414\] {
+  background-color: #F1F5F9;
+  color: #0f172a;
+}
+
+.theme-light-overlay .bg-\[\#1e1e1e\] {
+  background-color: #ffffff;
+}
+
+.theme-light-overlay .bg-\[\#141414\]\/85,
+.theme-light-overlay .bg-\[\#141414\]\/80,
+.theme-light-overlay .bg-\[\#141414\]\/60,
+.theme-light-overlay .bg-\[\#141414\]\/40 {
+  background-color: #f8fafc;
+}
+
+.theme-light-overlay .bg-\[\#262626\],
+.theme-light-overlay .bg-\[\#2c2c2c\] {
+  background-color: #f1f5f9;
+}
+
+.theme-light-overlay .bg-\[\#3a3a3a\] {
+  background-color: #cbd5e1;
+}
+
+.theme-light-overlay .bg-\[\#f5f5f5\] {
+  background-color: #8B0000;
+}
+
+.theme-light-overlay .border-\[\#2c2c2c\],
+.theme-light-overlay .border-\[\#262626\] {
+  border-color: #e2e8f0;
+}
+
+.theme-light-overlay .border-\[\#3a3a3a\] {
+  border-color: #cbd5e1;
+}
+
+.theme-light-overlay .border-\[\#ec4899\] {
+  border-color: #8B0000;
+}
+
+.theme-light-overlay .text-\[\#f5f5f5\],
+.theme-light-overlay .text-\[\#e5e5e5\] {
+  color: #0f172a;
+}
+
+.theme-light-overlay .text-\[\#d4d4d4\] {
+  color: #334155;
+}
+
+.theme-light-overlay .text-\[\#a8a8a8\],
+.theme-light-overlay .text-\[\#8a8a8a\],
+.theme-light-overlay .text-\[\#737373\] {
+  color: #64748b;
+}
+
+.theme-light-overlay .text-\[\#ec4899\] {
+  color: #8B0000;
+}
+
+.theme-light-overlay .bg-\[\#ec4899\] {
+  background-color: #8B0000;
+}
+
+.theme-light-overlay .bg-\[\#ec4899\] .text-white,
+.theme-light-overlay .bg-\[\#ec4899\].text-white {
+  color: #ffffff;
+}
+
+.theme-light-overlay .bg-\[\#ec4899\]\/15 {
+  background-color: rgba(139, 0, 0, 0.08);
+}
+
+.theme-light-overlay .bg-emerald-950,
+.theme-light-overlay .bg-emerald-950\/60 {
+  background-color: #ecfdf5;
+}
+
+.theme-light-overlay .border-emerald-500\/70 {
+  border-color: #6ee7b7;
+}
+
+.theme-light-overlay .text-emerald-100 {
+  color: #064e3b;
+}
+
+.theme-light-overlay .text-emerald-400 {
+  color: #047857;
+}
+
+.theme-light-overlay .bg-rose-950,
+.theme-light-overlay .bg-rose-950\/60 {
+  background-color: #fff1f2;
+}
+
+.theme-light-overlay .border-rose-500\/70 {
+  border-color: #fda4af;
+}
+
+.theme-light-overlay .text-rose-100 {
+  color: #881337;
+}
+
+.theme-light-overlay .text-rose-400 {
+  color: #8B0000;
+}
+
+.theme-light-overlay .bg-\[\#0d0d0d\] {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  border-color: #1e293b;
+}
+
+.theme-light-overlay .bg-\[\#0d0d0d\] .text-\[\#e5e5e5\] {
+  color: #e2e8f0;
+}
+
+.theme-light-overlay .bg-\[\#0d0d0d\] .text-\[\#ec4899\] {
+  color: #f472b6;
+}
+
+.theme-light-overlay .bg-\[\#0d0d0d\] .bg-\[\#1e1e1e\] {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.theme-light-overlay .bg-\[\#0d0d0d\] .border-\[\#262626\] {
+  border-color: #1e293b;
+}
+
+.theme-light-overlay .hover\:bg-\[\#2c2c2c\]:hover,
+.theme-light-overlay .hover\:bg-\[\#262626\]:hover,
+.theme-light-overlay .hover\:bg-\[\#242424\]:hover {
+  background-color: #e2e8f0;
+}
+
+.theme-light-overlay .hover\:bg-\[\#525252\]:hover {
+  background-color: #94a3b8;
+}
+
+.theme-light-overlay .hover\:bg-\[\#ec4899\]:hover {
+  background-color: #8B0000;
+}
+
+.theme-light-overlay .hover\:bg-\[\#db2777\]:hover {
+  background-color: #700000;
+}
+
+.theme-light-overlay .hover\:border-\[\#ec4899\]:hover {
+  border-color: #8B0000;
+}
+
+.theme-light-overlay .hover\:border-\[\#f5f5f5\]:hover,
+.theme-light-overlay .hover\:border-\[\#525252\]:hover {
+  border-color: #94a3b8;
+}
+
+.theme-light-overlay .hover\:text-white:hover {
+  color: #0f172a;
+}
+
+.theme-light-overlay .hover\:bg-\[\#ec4899\].hover\:text-white:hover,
+.theme-light-overlay .group:hover .group-hover\:bg-\[\#ec4899\].group-hover\:text-white {
+  background-color: #8B0000;
+  color: #ffffff;
+}
+
+/* ============================================================================
+   Feuilles livrables E-audit : fond blanc & en-tête rouge bordeaux uniforme quel que soit le thème
+   ============================================================================ */
+.eaudit-deliverable-sheet,
+.theme-dark .eaudit-deliverable-sheet,
+.theme-light-overlay .eaudit-deliverable-sheet {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.eaudit-deliverable-sheet .eaudit-thead-primary,
+.eaudit-deliverable-sheet .eaudit-thead-primary th,
+.theme-dark .eaudit-deliverable-sheet .eaudit-thead-primary,
+.theme-dark .eaudit-deliverable-sheet .eaudit-thead-primary th,
+.theme-light-overlay .eaudit-deliverable-sheet .eaudit-thead-primary,
+.theme-light-overlay .eaudit-deliverable-sheet .eaudit-thead-primary th,
+.eaudit-deliverable-sheet .eaudit-thead-secondary,
+.eaudit-deliverable-sheet .eaudit-thead-secondary th,
+.theme-dark .eaudit-deliverable-sheet .eaudit-thead-secondary,
+.theme-dark .eaudit-deliverable-sheet .eaudit-thead-secondary th,
+.theme-light-overlay .eaudit-deliverable-sheet .eaudit-thead-secondary,
+.theme-light-overlay .eaudit-deliverable-sheet .eaudit-thead-secondary th {
+  background-color: #72081D;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.eaudit-deliverable-sheet .eaudit-tbody-divider > :not(:last-child),
+.theme-dark .eaudit-deliverable-sheet .eaudit-tbody-divider > :not(:last-child),
+.theme-light-overlay .eaudit-deliverable-sheet .eaudit-tbody-divider > :not(:last-child) {
+  border-color: #e2e8f0;
+}
+
+.eaudit-deliverable-sheet .eaudit-tbody-row,
+.theme-dark .eaudit-deliverable-sheet .eaudit-tbody-row,
+.theme-light-overlay .eaudit-deliverable-sheet .eaudit-tbody-row {
+  background-color: #ffffff;
+  color: #1e293b;
+}
+
+.eaudit-deliverable-sheet .eaudit-tbody-row:hover,
+.theme-dark .eaudit-deliverable-sheet .eaudit-tbody-row:hover,
+.theme-light-overlay .eaudit-deliverable-sheet .eaudit-tbody-row:hover {
+  background-color: #f8fafc;
+}
+
+.eaudit-deliverable-sheet .eaudit-cell-border,
+.theme-dark .eaudit-deliverable-sheet .eaudit-cell-border,
+.theme-light-overlay .eaudit-deliverable-sheet .eaudit-cell-border {
+  border-color: #e2e8f0;
+}
+
+.eaudit-deliverable-sheet .eaudit-cell-label,
+.theme-dark .eaudit-deliverable-sheet .eaudit-cell-label,
+.theme-light-overlay .eaudit-deliverable-sheet .eaudit-cell-label {
+  color: #475569;
+  border-color: #e2e8f0;
+}
+
+.eaudit-deliverable-sheet .eaudit-cell-value,
+.theme-dark .eaudit-deliverable-sheet .eaudit-cell-value,
+.theme-light-overlay .eaudit-deliverable-sheet .eaudit-cell-value {
+  color: #0f172a;
+}
+
+.eaudit-deliverable-sheet .eaudit-cell-no,
+.theme-dark .eaudit-deliverable-sheet .eaudit-cell-no,
+.theme-light-overlay .eaudit-deliverable-sheet .eaudit-cell-no {
+  color: #72081D;
+  border-color: #e2e8f0;
+}
+
+.eaudit-deliverable-sheet .eaudit-cell-text,
+.theme-dark .eaudit-deliverable-sheet .eaudit-cell-text,
+.theme-light-overlay .eaudit-deliverable-sheet .eaudit-cell-text {
+  color: #1e293b;
+  border-color: #e2e8f0;
+}
+

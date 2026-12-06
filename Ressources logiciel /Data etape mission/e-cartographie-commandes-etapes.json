@@ -1,0 +1,76 @@
+{
+  "metadata": {
+    "source": "DemarrerMenu.tsx",
+    "logiciel": "E-cartographie",
+    "structure": "logiciel -> phase -> etape -> mode choisi",
+    "total_phases": 1,
+    "total_etapes": 6,
+    "note": "Une commande par étape de mission, avec des modes variés."
+  },
+  "logiciel": {
+    "id": "e-cartographie",
+    "label": "E-cartographie",
+    "phases": [
+      {
+        "id": "analyse-risques",
+        "label": "Analyse des risques",
+        "etapes": [
+          {
+            "id": "cartographie-processus",
+            "label": "Cartographie des processus",
+            "mode": {
+              "id": "avance",
+              "label": "Avancé",
+              "command": "[Command] = Etape de mission\n[Cycle] = Tresorerie\n[Processus] = rapprochements bancaires\n[Etape précédente] = Prise de connaissance\n[Etape de mission] = Cartographie des processus\n[Modele] = Cycle, processus, sous processus, operations\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Nb de lignes] = 50"
+            }
+          },
+          {
+            "id": "question-identification-risques",
+            "label": "Question Identification des risques",
+            "mode": {
+              "id": "methodo",
+              "label": "Methodo audit",
+              "command": "[Command] = Etape de mission\n[Processus] = rapprochements bancaires\n[Etape précédente] = Cartographie des processus\n[Etape de mission] = Question Identification des risques\n[Modele] : Processus, sous processus, Questionnaire Identification des risques, Dispositif de maitrise des risques attendus\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n- [Methodo audit] : Activate\n[Nb de lignes] = 50"
+            }
+          },
+          {
+            "id": "identification-risques",
+            "label": "Identification des risques",
+            "mode": {
+              "id": "guide-commandes",
+              "label": "Guide des commandes",
+              "command": "[Command] = Etape de mission\n[Processus] = rapprochements bancaires\n[Etape précédente] = Question Identification des risques\n[Etape de mission] = Identification des risques\n[Modele] : sous processus, Point de controle, risque\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Guide des commandes] : Activate\n[Nb de lignes] = 50"
+            }
+          },
+          {
+            "id": "evaluation-risques",
+            "label": "Évaluation des risques",
+            "mode": {
+              "id": "database",
+              "label": "Database",
+              "command": "[Command] = Etape de mission\n[Processus] = rapprochements bancaires\n[Etape précédente] = Identification des risques\n[Etape de mission] = Evaluation des risques\n[Modele] = Point de controle, risque, évaluation risque, probabilité, impact\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Router] = Database\n[User_id] = ohada\n[Database] = workspace_02\n[Nb de lignes] = 50"
+            }
+          },
+          {
+            "id": "plan-action-couverture",
+            "label": "Plan d'action de couverture des risques",
+            "mode": {
+              "id": "document",
+              "label": "Document",
+              "command": "[Command] = Etape de mission\n[Processus] = rapprochements bancaires\n[Etape précédente] = Evaluation des risques\n[Etape de mission] = Plan d'action de couverture des risques\n[Modele] = Point de controle, risque, évaluation risque, probabilité, impact, Plan d'action de couverture des risques\n[Variable 1] = Contenu de [Variable 1]\n[Variable 2] = Contenu de [Variable 2]\n[Router] = Document\n[Nb de lignes] = 50"
+            }
+          },
+          {
+            "id": "mise-a-jour-cartographie",
+            "label": "Mise à jour cartographie N-1",
+            "mode": {
+              "id": "normal",
+              "label": "Normal",
+              "command": "[Command] = Etape de mission\n[Processus] = rapprochements bancaires\n[Etape précédente] = Cartographie des risques N-1\n[Etape de mission] = Cartographie des risques\n[Modele] = Point de controle, risque, évaluation risque, probabilité, impact, controle audit\n[Extension] = objectif de controle, document\n[Nb de lignes] = 50"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "QCM_no": 1,
+    "Logiciel": "E-audit pro",
+    "Phase": "Phase de préparation",
+    "Etape_de_mission": "Collecte documentaire",
+    "Norme_CRIPP": "Norme 13.1 - Communication relative à la mission",
+    "Cible_concernee": "Chef de mission audit interne, Auditeur interne senior",
+    "Etude_de_cas": "Moussa, Chef de mission à Abidjan, lance l'audit des « rapprochements bancaires » dans une banque commerciale.\n\nIl vient de valider la cartographie des risques et veut préparer rapidement la liste des pièces à demander aux services financiers.\n\nIl souhaite un tableau standard de 30 lignes avec les colonnes Processus, document, Direction et operationnel.",
+    "Question": "Quelle commande Moussa doit-il envoyer dans E-audit pro ?",
+    "Choix_de_reponses": {
+      "A": "[Command] = Etape de mission\n[Processus] = rapprochements bancaires\n[Etape précédente] = Cartographie des risques\n[Etape de mission] = Collecte documentaire\n[Modele] : Processus, document, Direction, operationnel\n[Nb de lignes] = 30",
+      "B": "[Command] = Etape de mission\n[Processus] = rapprochements bancaires\n[Etape précédente] = Collecte documentaire\n[Etape de mission] = Questionnaire prise de connaissance\n[Modele] : Processus, document, Direction, operationnel\n[Nb de lignes] = 30",
+      "C": "[Command] = Couverture\n[Processus] = rapprochements bancaires\n[Contrôle] = Collecte documentaire\n[Nb de lignes] = 30",
+      "D": "[Command] = Etape de mission\n[Processus] = rapprochements bancaires\n[Etape précédente] = Cartographie des risques\n[Etape de mission] = Collecte documentaire\n[Router] = Document\n[Nb de lignes] = 10"
+    },
+    "Bonne_reponse": "A",
+    "Analyse_des_autres_choix": {
+      "Choix B": "Incorrect : [Etape de mission] lance le Questionnaire prise de connaissance au lieu de la Collecte documentaire.",
+      "Choix C": "Incorrect : [Command] = Couverture sert aux tests chiffrés en Phase de réalisation, pas à demander des pièces.",
+      "Choix D": "Incorrect : il manque le [Modele] à 4 colonnes demandé, [Nb de lignes] est à 10 au lieu de 30 et aucun fichier n'est joint pour [Router] = Document."
+    },
+    "Explication_variables_bonne_reponse": [
+      {"Commande no": 1, "Etape de mission": "Collecte documentaire", "Commande": "[Command]", "Quoi": "C'est l'ordre qui demande à E-audit pro de générer une étape structurée de préparation.", "Pourquoi": "Cela lance tout de suite la bonne démarche sans repartir d'un tableau vierge.", "Comment": "Clique sur Démarrer > E-audit pro > Phase de préparation > Collecte documentaire > Normal, ou tape [Command] = Etape de mission.", "Correlation avec les autres Commandes": "Il déclenche l'étape nommée dans [Etape de mission] à la suite de [Etape précédente]."},
+      {"Commande no": 1, "Etape de mission": "Collecte documentaire", "Commande": "[Processus]", "Quoi": "C'est le sujet précis audité, ici les « rapprochements bancaires ».", "Pourquoi": "Le logiciel cible uniquement les pièces utiles à la banque et à la trésorerie au lieu de lister des documents trop généraux.", "Comment": "Tu inscris « rapprochements bancaires » après [Processus] =.", "Correlation avec les autres Commandes": "Le [Processus] alimente les colonnes du [Modele] pour la Collecte documentaire."},
+      {"Commande no": 1, "Etape de mission": "Collecte documentaire", "Commande": "[Etape précédente]", "Quoi": "C'est l'étape déjà réalisée juste avant, ici la « Cartographie des risques ».", "Pourquoi": "La demande de pièces doit s'appuyer sur les risques déjà repérés pour éviter les oublis.", "Comment": "Tu indiques le nom exact de l'étape précédente : Cartographie des risques.", "Correlation avec les autres Commandes": "Elle assure la continuité logique du dossier vers [Etape de mission]."},
+      {"Commande no": 1, "Etape de mission": "Collecte documentaire", "Commande": "[Etape de mission]", "Quoi": "C'est le nom de l'étape à produire maintenant : « Collecte documentaire ».", "Pourquoi": "Elle produit une liste claire

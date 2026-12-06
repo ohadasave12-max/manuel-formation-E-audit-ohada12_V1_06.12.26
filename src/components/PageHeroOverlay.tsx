@@ -1,0 +1,898 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Copy,
+  Maximize2,
+  Minimize2,
+  Moon,
+  Settings,
+  Sun,
+  Terminal,
+  X,
+} from 'lucide-react';
+import { useScreenRecorder } from '../contexts/ScreenRecorderContext';
+import {
+  ELEARNING_HERO_DATA,
+  ELEARNING_HERO_STEPS_DATA,
+  getElearningAudioUrl,
+  getHeroSlideElearning,
+  getHeroStepElearning,
+} from '../data/elearningData';
+import { HERO_SLIDES, HeroExplorerStep } from '../data/heroSlidesData';
+import { SlideAudioTrack, useSlideAudioPlayer } from '../hooks/useSlideAudioPlayer';
+import { ElearningAudioBar } from './ElearningAudioBar';
+import { MissionStepDataView } from './MissionStepDataView';
+
+interface PageHeroOverlayProps {
+  isOpen: boolean;
+  theme?: 'light' | 'dark';
+  onToggleTheme?: () => void;
+  onClose: () => void;
+}
+
+export function PageHeroOverlay({
+  isOpen,
+  theme = 'dark',
+  onToggleTheme,
+  onClose,
+}: PageHeroOverlayProps) {
+  const {
+    fullscreenAuto,
+    toggleFullscreenAuto,
+    isFullscreen,
+    toggleFullscreenManual,
+    applyAutoFullscreenForView,
+    registerFullscreenHost,
+    updateRecordingContext,
+    switchSettings,
+    setSettingsModalOpen,
+  } = useScreenRecorder();
+
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [explorerOpen, setExplorerOpen] = useState(false);
+  const [explorerSlideIndex, setExplorerSlideIndex] = useState(0);
+  const [explorerStepIndex, setExplorerStepIndex] = useState(0);
+  const [copiedStepCommand, setCopiedStepCommand] = useState(false);
+  const [elearningEnabled, setElearningEnabled] = useState(
+    () => switchSettings.elearning.defaultEnabled
+  );
+  const [autoAdvance, setAutoAdvance] = useState(
+    () => switchSettings.autoSlide.defaultEnabled
+  );
+  const [showTranscript, setShowTranscript] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+  const detailScrollRef = useRef<HTMLDivElement | null>(null);
+  const overlayRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      setElearningEnabled(switchSettings.elearning.defaultEnabled);
+      setAutoAdvance(switchSettings.autoSlide.defaultEnabled);
+    }
+  }, [
+    isOpen,
+    switchSettings.elearning.defaultEnabled,
+    switchSettings.autoSlide.defaultEnabled,
+  ]);
+
+  const totalSlides = HERO_SLIDES.length;
+  const activeSlide = HERO_SLIDES[slideIndex] ?? HERO_SLIDES[0];
+  const explorerSlide = HERO_SLIDES[explorerSlideIndex] ?? HERO_SLIDES[0];
+  const activeExplorerStep: HeroExplorerStep | undefined =
+    explorerSlide.explorerSteps[explorerStepIndex];
+
+  const mainSlideElearning = getHeroSlideElearning(activeSlide.id);
+  const mainTrack: SlideAudioTrack | null = useMemo(() => {
+    if (!mainSlideElearning) return null;
+    return {
+      id: mainSlideElearning.id,
+      title: mainSlideElearning.page_titre,
+      audioUrl: getElearningAudioUrl(ELEARNING_HERO_DATA, mainSlideElearning),
+      speechText: mainSlideElearning.script_audio,
+      targetDurationSec: mainSlideElearning.duree_cible_secondes,
+    };
+  }, [mainSlideElearning]);
+
+  const explorerStepElearning = activeExplorerStep
+    ? getHeroStepElearning(explorerSlide.id, activeExplorerStep.title)
+    : undefined;
+  const explorerTrack: SlideAudioTrack | null = useMemo(() => {
+    if (!explorerStepElearning) return null;
+    return {
+      id: explorerStepElearning.id,
+      title: explorerStepElearning.page_titre,
+      audioUrl: getElearningAudioUrl(ELEARNING_HERO_STEPS_DATA, explorerStepElearning),
+      speechText: explorerStepElearning.script_audio,
+      targetDurationSec: explorerStepElearning.duree_cible_secondes,
+    };
+  }, [explorerStepElearning]);
+
+  const handleMainAudioEnded = useCallback(() => {
+    setSlideIndex((prev) => (prev < totalSlides - 1 ? prev + 1 : prev));
+  }, [totalSlides]);
+
+  const handleExplorerAudioEnded = useCallback(() => {
+    setExplorerStepIndex((prev) =>
+      prev < explorerSlide.explorerSteps.length - 1 ? prev + 1 : prev
+    );
+  }, [explorerSlide.explorerSteps.length]);
+
+  const mainPlayer = useSlideAudioPlayer({
+    track: mainTrack,
+    enabled: isOpen && !explorerOpen && elearningEnabled,
+    autoAdvance,
+    onEnded: handleMainAudioEnded,
+  });
+
+  const explorerPlayer = useSlideAudioPlayer({
+    track: explorerTrack,
+    enabled: isOpen && explorerOpen && elearningEnabled,
+    autoAdvance,
+    onEnded: handleExplorerAudioEnded,
+  });
+
+  const goToSlide = (target: number) => {
+    const clamped = Math.max(0, Math.min(totalSlides - 1, target));
+    setSlideIndex(clamped);
+  };
+
+  const openExplorer = (forSlideIdx: number) => {
+    setExplorerSlideIndex(forSlideIdx);
+    setExplorerStepIndex(0);
+    setExplorerOpen(true);
+  };
+
+  const handleToggleFullscreen = useCallback(() => {
+    toggleFullscreenManual();
+  }, [toggleFullscreenManual]);
+
+  useEffect(() => {
+    if (isOpen) {
+      applyAutoFullscreenForView();
+      registerFullscreenHost(overlayRef.current);
+    } else {
+      registerFullscreenHost(null);
+      if (typeof document !== 'undefined' && document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+    return () => {
+      registerFullscreenHost(null);
+    };
+  }, [isOpen, applyAutoFullscreenForView, registerFullscreenHost]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    if (explorerOpen && activeExplorerStep) {
+      updateRecordingContext('Page Hero · Étapes de mission', activeExplorerStep.title);
+    } else {
+      updateRecordingContext('Page Hero', activeSlide.tag);
+    }
+  }, [isOpen, explorerOpen, activeExplorerStep, activeSlide.tag, updateRecordingContext]);
+
+  useEffect(() => {
+    setCopiedStepCommand(false);
+    if (detailScrollRef.current) {
+      detailScrollRef.current.scrollTop = 0;
+    }
+  }, [explorerOpen, explorerSlideIndex, explorerStepIndex]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const targetTag = (e.target as HTMLElement | null)?.tagName;
+      const isTyping =
+        targetTag === 'INPUT' || targetTag === 'TEXTAREA' || targetTag === 'SELECT';
+
+      if (explorerOpen) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          setExplorerOpen(false);
+        } else if (
+          !isTyping &&
+          e.key === 'ArrowRight' &&
+          explorerStepIndex < explorerSlide.explorerSteps.length - 1
+        ) {
+          e.preventDefault();
+          setExplorerStepIndex((prev) => prev + 1);
+        } else if (!isTyping && e.key === 'ArrowLeft' && explorerStepIndex > 0) {
+          e.preventDefault();
+          setExplorerStepIndex((prev) => prev - 1);
+        }
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        if (isFullscreen) {
+          handleToggleFullscreen();
+        } else {
+          onClose();
+        }
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setSlideIndex((prev) => Math.min(totalSlides - 1, prev + 1));
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setSlideIndex((prev) => Math.max(0, prev - 1));
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, explorerOpen, explorerStepIndex, explorerSlide.explorerSteps.length, totalSlides, isFullscreen, handleToggleFullscreen, onClose]);
+
+  if (!isOpen) return null;
+
+  // Group explorer steps by phase while preserving order
+  const groupedPhases: { phase: string; items: { step: HeroExplorerStep; index: number }[] }[] = [];
+  explorerSlide.explorerSteps.forEach((step, idx) => {
+    const lastGroup = groupedPhases[groupedPhases.length - 1];
+    if (!lastGroup || lastGroup.phase !== step.phase) {
+      groupedPhases.push({ phase: step.phase, items: [{ step, index: idx }] });
+    } else {
+      lastGroup.items.push({ step, index: idx });
+    }
+  });
+
+  return (
+    <div
+      ref={overlayRef}
+      className={`fixed inset-0 z-50 overflow-y-auto bg-[#141414] text-[#f5f5f5] ${
+        theme === 'light' ? 'theme-light-overlay' : ''
+      }`}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Bienvenue sur E-audit Suite — Présentation Hero"
+    >
+      <div
+        className={`mx-auto flex min-h-dvh flex-col items-center justify-between transition-all ${
+          isFullscreen
+            ? 'w-full max-w-none px-3 pt-2.5 pb-3 sm:px-6 sm:pt-3 sm:pb-4'
+            : 'max-w-[1320px] px-4 pt-5 pb-8 sm:px-8 sm:pt-6'
+        }`}
+      >
+        {/* Top Row: Centered Brand + Theme Switch + Close */}
+        <div className="flex w-full items-center justify-between gap-4">
+          <div className="hidden w-52 sm:block" aria-hidden="true" />
+
+          <div className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-[#f5f5f5]">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[#8B0000] to-[#ec4899] text-base font-bold text-white">
+              E
+            </span>
+            <span className="whitespace-nowrap">E-audit Suite</span>
+          </div>
+
+          <div className="flex w-auto items-center justify-end gap-2 sm:w-64">
+            <button
+              type="button"
+              onClick={() => setSettingsModalOpen(true)}
+              aria-label="Ouvrir les paramètres des switchs"
+              title="Paramètres des switchs des menus coulissants"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3 py-2 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
+            >
+              <Settings className="h-3.5 w-3.5 text-[#ec4899]" />
+              <span className="hidden sm:inline">Paramètres</span>
+            </button>
+
+            {onToggleTheme && (
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                aria-label={theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'}
+                title={theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3 py-2 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
+              >
+                {theme === 'dark' ? (
+                  <>
+                    <Sun className="h-3.5 w-3.5 text-[#ec4899]" />
+                    <span className="hidden sm:inline">Clair</span>
+                  </>
+                ) : (
+                  <>
+                    <Moon className="h-3.5 w-3.5 text-[#ec4899]" />
+                    <span className="hidden sm:inline">Sombre</span>
+                  </>
+                )}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3.5 py-2 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] hover:text-white whitespace-nowrap shrink-0"
+            >
+              <X className="h-3.5 w-3.5" />
+              <span>Fermer</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Progress Bars */}
+        <div
+          className={`mt-2.5 flex w-full max-w-[520px] gap-2 transition-opacity ${
+            explorerOpen ? 'pointer-events-none opacity-30' : ''
+          }`}
+          role="tablist"
+          aria-label="Progression de la présentation"
+        >
+          {HERO_SLIDES.map((s, idx) => (
+            <button
+              key={s.id}
+              type="button"
+              role="tab"
+              aria-selected={idx === slideIndex}
+              aria-label={`${s.tag} (Étape ${idx + 1} sur ${totalSlides})`}
+              onClick={() => goToSlide(idx)}
+              className={`h-1.5 flex-1 cursor-pointer rounded-sm transition-colors ${
+                idx === slideIndex ? 'bg-[#f5f5f5]' : 'bg-[#3a3a3a] hover:bg-[#525252]'
+              }`}
+            />
+          ))}
+        </div>
+
+        <p
+          className={`mt-1.5 text-xs font-medium text-[#a8a8a8] tabular-nums transition-opacity ${
+            explorerOpen ? 'pointer-events-none opacity-30' : ''
+          }`}
+        >
+          Étape {slideIndex + 1} sur {totalSlides}
+        </p>
+
+        {/* E-learning Audio-Slide Controls Bar */}
+        <div
+          className={`mt-2 w-full transition-opacity ${
+            isFullscreen ? 'max-w-none' : 'max-w-[1160px]'
+          } ${explorerOpen ? 'pointer-events-none opacity-30' : ''}`}
+        >
+          <ElearningAudioBar
+            compact={isFullscreen}
+            elearningEnabled={elearningEnabled}
+            onToggleElearning={() => setElearningEnabled((prev) => !prev)}
+            autoAdvance={autoAdvance}
+            onToggleAutoAdvance={() => setAutoAdvance((prev) => !prev)}
+            isFullscreen={isFullscreen}
+            onToggleFullscreen={handleToggleFullscreen}
+            player={mainPlayer}
+            trackTitle={activeSlide.tag}
+            showTranscript={showTranscript}
+            onToggleTranscript={() => setShowTranscript((prev) => !prev)}
+          />
+
+          {elearningEnabled && showTranscript && mainSlideElearning && (
+            <div className="mt-2 rounded-xl border border-[#2c2c2c] bg-[#1e1e1e] px-4 py-2.5 text-xs leading-relaxed text-[#d4d4d4]">
+              <span className="font-semibold text-[#ec4899]">
+                Script présentation ({mainSlideElearning.page_titre}) :
+              </span>{' '}
+              {mainSlideElearning.script_audio}
+            </div>
+          )}
+        </div>
+
+        {/* Main Carousel Stage */}
+        <div
+          className={`relative mt-2.5 flex w-full flex-1 min-h-0 flex-col ${
+            isFullscreen ? 'max-w-none' : 'max-w-[1160px] justify-center'
+          }`}
+        >
+          <button
+            type="button"
+            disabled={slideIndex === 0}
+            onClick={() => goToSlide(slideIndex - 1)}
+            aria-label="Diapositive précédente"
+            className={`absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2c2c2c] bg-[#1e1e1e]/90 text-[#f5f5f5] shadow-lg transition-colors md:inline-flex ${
+              isFullscreen ? 'left-3 md:left-4' : '-left-2 md:-left-5'
+            } ${
+              slideIndex === 0
+                ? 'cursor-not-allowed opacity-35'
+                : 'hover:border-[#ec4899] hover:bg-[#ec4899] hover:text-white'
+            } ${explorerOpen ? 'pointer-events-none opacity-30' : ''}`}
+          >
+            <ArrowLeft className="h-5 w-5" />
+          </button>
+
+          <div
+            className={`flex flex-col overflow-hidden rounded-2xl border border-[#2c2c2c] bg-[#1e1e1e] ${
+              isFullscreen ? 'flex-1 min-h-0' : ''
+            }`}
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0].clientX;
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartX.current === null) return;
+              const diff = e.changedTouches[0].clientX - touchStartX.current;
+              if (Math.abs(diff) > 50) {
+                goToSlide(slideIndex + (diff < 0 ? 1 : -1));
+              }
+              touchStartX.current = null;
+            }}
+          >
+            <div
+              className={`flex transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+                isFullscreen ? 'flex-1 min-h-0 items-stretch' : ''
+              }`}
+              style={{ transform: `translateX(-${slideIndex * 100}%)` }}
+            >
+              {HERO_SLIDES.map((slide, idx) => (
+                <section
+                  key={slide.id}
+                  className={`grid w-full shrink-0 grid-cols-1 md:grid-cols-2 ${
+                    isFullscreen
+                      ? 'min-h-full md:min-h-[500px]'
+                      : 'min-h-[420px] md:min-h-[465px]'
+                  }`}
+                >
+                  <div className="relative min-h-[240px] bg-[#141414]">
+                    <img
+                      src={slide.imagePath}
+                      alt={slide.imageAlt}
+                      referrerPolicy="no-referrer"
+                      className="h-60 w-full object-cover md:h-full"
+                    />
+                  </div>
+
+                  <div
+                    className={`flex flex-col justify-center ${
+                      isFullscreen
+                        ? 'gap-3.5 p-6 sm:p-10 lg:px-14'
+                        : 'gap-2.5 p-5 sm:p-7 lg:px-10'
+                    }`}
+                  >
+                    <span
+                      className={`font-bold tracking-wider text-[#ec4899] uppercase ${
+                        isFullscreen ? 'text-xs sm:text-sm' : 'text-xs'
+                      }`}
+                    >
+                      {slide.tag}
+                    </span>
+
+                    <h2
+                      className={`text-balance leading-tight font-bold text-[#f5f5f5] ${
+                        isFullscreen
+                          ? 'text-2xl sm:text-3xl lg:text-[34px]'
+                          : 'text-xl sm:text-2xl lg:text-[27px]'
+                      }`}
+                    >
+                      {slide.headline}
+                    </h2>
+
+                    <p
+                      className={`leading-relaxed text-[#a8a8a8] ${
+                        isFullscreen ? 'text-sm sm:text-base lg:text-[17px]' : 'text-sm'
+                      }`}
+                    >
+                      {slide.description}
+                    </p>
+
+                    <ul className={isFullscreen ? 'space-y-2.5' : 'space-y-1.5'}>
+                      {slide.bullets.map((item) => (
+                        <li
+                          key={item}
+                          className={`flex items-start gap-2.5 leading-snug text-[#e5e5e5] ${
+                            isFullscreen ? 'text-sm lg:text-base' : 'text-xs sm:text-sm'
+                          }`}
+                        >
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#ec4899]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {slide.statValue && slide.statLabel && (
+                      <div className="inline-flex items-baseline gap-2 self-start rounded-xl border border-[#2c2c2c] bg-[#141414]/60 px-4 py-2 text-xs text-[#a8a8a8] sm:text-sm">
+                        <strong
+                          className={`whitespace-nowrap font-bold text-[#f5f5f5] tabular-nums ${
+                            isFullscreen ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl'
+                          }`}
+                        >
+                          {slide.statValue}
+                        </strong>
+                        <span>{slide.statLabel}</span>
+                      </div>
+                    )}
+
+                    <div className="mt-1 flex flex-wrap items-center gap-3">
+                      {slide.showStartCta && (
+                        <button
+                          type="button"
+                          onClick={onClose}
+                          className={`rounded-lg bg-[#ec4899] font-bold text-white transition-colors hover:bg-[#db2777] whitespace-nowrap shrink-0 ${
+                            isFullscreen
+                              ? 'px-5 py-2.5 text-sm sm:px-6 sm:py-3'
+                              : 'px-4 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm'
+                          }`}
+                        >
+                          Commencer avec E-audit
+                        </button>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => openExplorer(idx)}
+                        className={`inline-flex items-center gap-2 rounded-lg border border-[#ec4899] font-bold text-[#f5f5f5] transition-colors hover:bg-[#ec4899] hover:text-white whitespace-nowrap shrink-0 ${
+                          isFullscreen
+                            ? 'px-5 py-2.5 text-xs sm:text-sm sm:py-3'
+                            : 'px-4 py-2 text-xs sm:py-2.5'
+                        }`}
+                      >
+                        <span>{slide.browseLabel}</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </section>
+              ))}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            disabled={slideIndex === totalSlides - 1}
+            onClick={() => goToSlide(slideIndex + 1)}
+            aria-label="Diapositive suivante"
+            className={`absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2c2c2c] bg-[#1e1e1e]/90 text-[#f5f5f5] shadow-lg transition-colors md:inline-flex ${
+              isFullscreen ? 'right-3 md:right-4' : '-right-2 md:-right-5'
+            } ${
+              slideIndex === totalSlides - 1
+                ? 'cursor-not-allowed opacity-35'
+                : 'hover:border-[#ec4899] hover:bg-[#ec4899] hover:text-white'
+            } ${explorerOpen ? 'pointer-events-none opacity-30' : ''}`}
+          >
+            <ArrowRight className="h-5 w-5" />
+          </button>
+
+          {/* Explorer Modal Panel (when user clicks "Parcourir les ...") */}
+          {explorerOpen && activeExplorerStep && (
+            <div
+              className={`fixed z-50 mx-auto flex flex-col overflow-hidden border border-[#2c2c2c] bg-[#1e1e1e] shadow-[0_0_0_100vmax_rgba(0,0,0,0.72)] ${
+                isFullscreen
+                  ? 'inset-0 max-w-none rounded-none'
+                  : 'inset-3 max-w-[1440px] rounded-2xl sm:inset-6'
+              }`}
+              role="dialog"
+              aria-modal="true"
+              aria-label={`${explorerSlide.tag} — ${explorerSlide.explorerTitle}`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2c2c2c] px-5 py-4 sm:px-6">
+                <div>
+                  <span className="block text-xs font-bold tracking-wider text-[#ec4899] uppercase">
+                    {explorerSlide.tag}
+                  </span>
+                  <h3 className="text-base font-bold text-[#f5f5f5] sm:text-lg">
+                    {explorerSlide.explorerTitle}
+                  </h3>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setExplorerOpen(false)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-transparent px-3.5 py-2 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                    <span>Retour à la présentation</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#ec4899] px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#db2777] whitespace-nowrap shrink-0"
+                  >
+                    <span>Accéder aux cours</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid min-h-0 flex-1 grid-cols-1 md:grid-cols-[260px_1fr]">
+                <aside className="max-h-44 overflow-y-auto border-b border-[#2c2c2c] p-3 md:max-h-none md:border-r md:border-b-0">
+                  {groupedPhases.map((group) => (
+                    <div key={group.phase} className="mb-3 last:mb-0">
+                      <h4 className="px-2.5 py-1.5 text-[11px] font-semibold tracking-wider text-[#a8a8a8] uppercase">
+                        {group.phase}
+                      </h4>
+                      <div className="space-y-0.5">
+                        {group.items.map(({ step, index }) => {
+                          const isSelected = index === explorerStepIndex;
+                          return (
+                            <button
+                              key={`${step.phase}-${step.title}-${index}`}
+                              type="button"
+                              onClick={() => setExplorerStepIndex(index)}
+                              className={`block w-full rounded-lg px-2.5 py-2 text-left text-xs transition-colors ${
+                                isSelected
+                                  ? 'bg-[#ec4899] font-bold text-white'
+                                  : 'text-[#f5f5f5] hover:bg-[#2c2c2c]'
+                              }`}
+                            >
+                              {step.title}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </aside>
+
+                <div
+                  ref={detailScrollRef}
+                  className="flex flex-col gap-4 overflow-y-auto p-5 sm:p-7"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#a8a8a8]">
+                      <span>{activeExplorerStep.phase}</span>
+                      {activeExplorerStep.norm && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="font-semibold text-[#ec4899]">
+                            {activeExplorerStep.norm}
+                          </span>
+                        </>
+                      )}
+                    </div>
+                    <h4 className="mt-1 text-xl font-bold text-[#f5f5f5]">
+                      {activeExplorerStep.title}
+                    </h4>
+                  </div>
+
+                  <p className="text-sm leading-relaxed text-[#d4d4d4]">
+                    {activeExplorerStep.description}
+                  </p>
+
+                  <div className="rounded-xl border border-[#2c2c2c] bg-[#141414] px-4 py-3 text-sm text-[#e5e5e5]">
+                    <strong className="font-semibold text-[#ec4899]">Votre gain :</strong>{' '}
+                    {activeExplorerStep.gain}
+                  </div>
+
+                  {explorerTrack && (
+                    <div className="space-y-2">
+                      <ElearningAudioBar
+                        compact
+                        elearningEnabled={elearningEnabled}
+                        onToggleElearning={() => setElearningEnabled((prev) => !prev)}
+                        autoAdvance={autoAdvance}
+                        onToggleAutoAdvance={() => setAutoAdvance((prev) => !prev)}
+                        isFullscreen={isFullscreen}
+                        onToggleFullscreen={handleToggleFullscreen}
+                        player={explorerPlayer}
+                        trackTitle={activeExplorerStep.title}
+                        showTranscript={showTranscript}
+                        onToggleTranscript={() => setShowTranscript((prev) => !prev)}
+                      />
+                      {elearningEnabled && showTranscript && (
+                        <div className="rounded-xl border border-[#2c2c2c] bg-[#141414]/60 px-4 py-2.5 text-xs leading-relaxed text-[#d4d4d4]">
+                          <span className="font-semibold text-[#ec4899]">Script audio :</span>{' '}
+                          {explorerTrack.speechText}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {activeExplorerStep.stepDataId ? (
+                    <MissionStepDataView dataId={activeExplorerStep.stepDataId} />
+                  ) : activeExplorerStep.imagePath ? (
+                    <div className="space-y-1.5">
+                      <div className="overflow-hidden rounded-xl border border-[#2c2c2c] bg-white">
+                        <img
+                          src={activeExplorerStep.imagePath}
+                          alt={`Capture du résultat : ${activeExplorerStep.title}`}
+                          referrerPolicy="no-referrer"
+                          className="w-full object-contain"
+                        />
+                      </div>
+                      <p className="text-xs text-[#a8a8a8]">Capture réelle du logiciel</p>
+                    </div>
+                  ) : null}
+
+                  {!activeExplorerStep.stepDataId && activeExplorerStep.command && (
+                    <div className="shrink-0 rounded-lg border border-[#2c2c2c] bg-[#0d0d0d] p-4 sm:p-5 text-[#f5f5f5]">
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#262626] pb-2.5">
+                        <div className="flex items-center gap-2">
+                          <Terminal className="h-4 w-4 text-[#ec4899]" />
+                          <span className="text-xs font-bold tracking-wide text-[#ec4899] uppercase">
+                            Commande utilisée pour élaborer cette étape de mission
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (
+                              activeExplorerStep.command &&
+                              typeof navigator !== 'undefined' &&
+                              navigator.clipboard
+                            ) {
+                              navigator.clipboard.writeText(activeExplorerStep.command);
+                            }
+                            setCopiedStepCommand(true);
+                            window.setTimeout(() => setCopiedStepCommand(false), 2000);
+                          }}
+                          className="inline-flex items-center gap-1.5 rounded-md border border-[#2c2c2c] bg-[#1e1e1e] px-3 py-1.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
+                        >
+                          {copiedStepCommand ? (
+                            <>
+                              <Check className="h-3.5 w-3.5 text-emerald-400" />
+                              <span>Copié</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3.5 w-3.5" />
+                              <span>Copier la commande</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                      <pre className="overflow-x-auto whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-[#e5e5e5] sm:text-[13px]">
+                        {activeExplorerStep.command}
+                      </pre>
+                    </div>
+                  )}
+
+                  <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#2c2c2c] pt-4">
+                    <button
+                      type="button"
+                      disabled={explorerStepIndex === 0}
+                      onClick={() => setExplorerStepIndex((prev) => Math.max(0, prev - 1))}
+                      className={`inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] px-3.5 py-2 text-xs font-medium text-[#f5f5f5] transition-colors whitespace-nowrap shrink-0 ${
+                        explorerStepIndex === 0
+                          ? 'cursor-not-allowed opacity-35'
+                          : 'hover:border-[#ec4899]'
+                      }`}
+                    >
+                      <ArrowLeft className="h-3.5 w-3.5" />
+                      <span>Étape précédente</span>
+                    </button>
+
+                    <span className="font-mono text-xs text-[#a8a8a8] tabular-nums">
+                      {explorerStepIndex + 1} / {explorerSlide.explorerSteps.length}
+                    </span>
+
+                    <button
+                      type="button"
+                      disabled={explorerStepIndex === explorerSlide.explorerSteps.length - 1}
+                      onClick={() =>
+                        setExplorerStepIndex((prev) =>
+                          Math.min(explorerSlide.explorerSteps.length - 1, prev + 1)
+                        )
+                      }
+                      className={`inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] px-3.5 py-2 text-xs font-medium text-[#f5f5f5] transition-colors whitespace-nowrap shrink-0 ${
+                        explorerStepIndex === explorerSlide.explorerSteps.length - 1
+                          ? 'cursor-not-allowed opacity-35'
+                          : 'hover:border-[#ec4899]'
+                      }`}
+                    >
+                      <span>Étape suivante</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Bottom Footer Controls */}
+        <div
+          className={`mt-3 flex w-full flex-wrap items-center justify-between gap-2.5 transition-opacity ${
+            isFullscreen ? 'max-w-none' : 'max-w-[1160px]'
+          } ${explorerOpen ? 'pointer-events-none opacity-30' : ''}`}
+        >
+          <button
+            type="button"
+            disabled={slideIndex === 0}
+            onClick={() => goToSlide(slideIndex - 1)}
+            className={`rounded-lg border border-[#2c2c2c] px-5 py-2.5 text-sm font-medium text-[#f5f5f5] transition-colors whitespace-nowrap shrink-0 ${
+              slideIndex === 0 ? 'cursor-not-allowed opacity-35' : 'hover:border-[#ec4899]'
+            }`}
+          >
+            Retour
+          </button>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {switchSettings.autoSlide.visible && (
+              <label
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3.5 py-2.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0 ${
+                  !elearningEnabled ? 'pointer-events-none opacity-45' : ''
+                }`}
+                title="Basculer entre le défilement automatique à la fin de l'audio et le mode manuel"
+              >
+                <input
+                  type="checkbox"
+                  checked={autoAdvance}
+                  disabled={!elearningEnabled}
+                  onChange={() => setAutoAdvance((prev) => !prev)}
+                  className="sr-only"
+                />
+                <span
+                  className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
+                    autoAdvance && elearningEnabled ? 'bg-[#ec4899]' : 'bg-[#3a3a3a]'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
+                      autoAdvance && elearningEnabled ? 'translate-x-3.5' : 'translate-x-0.5'
+                    }`}
+                  />
+                </span>
+                <span>Auto</span>
+              </label>
+            )}
+
+            {switchSettings.fullscreenAuto.visible && (
+              <label
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3 py-2.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
+                title="Activer ou désactiver le passage automatique en plein écran"
+              >
+                <input
+                  type="checkbox"
+                  checked={fullscreenAuto}
+                  onChange={toggleFullscreenAuto}
+                  className="sr-only"
+                />
+                <span
+                  className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
+                    fullscreenAuto ? 'bg-[#ec4899]' : 'bg-[#3a3a3a]'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
+                      fullscreenAuto ? 'translate-x-3.5' : 'translate-x-0.5'
+                    }`}
+                  />
+                </span>
+                <span>Plein écran auto</span>
+              </label>
+            )}
+
+            {switchSettings.fullscreenManual.visible && (
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isFullscreen}
+                onClick={handleToggleFullscreen}
+                title={
+                  isFullscreen
+                    ? 'Désactiver le plein écran (mode normal)'
+                    : 'Activer le mode plein écran'
+                }
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  isFullscreen
+                    ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#f5f5f5]'
+                    : 'border-[#2c2c2c] bg-[#1e1e1e] text-[#f5f5f5] hover:border-[#ec4899]'
+                }`}
+              >
+                {isFullscreen ? (
+                  <Minimize2 className="h-3.5 w-3.5 text-[#ec4899]" />
+                ) : (
+                  <Maximize2 className="h-3.5 w-3.5 text-[#ec4899]" />
+                )}
+                <span>{isFullscreen ? 'Mode normal' : 'Plein écran'}</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-lg border border-[#2c2c2c] px-4 py-2.5 text-sm font-medium text-[#d4d4d4] transition-colors hover:border-[#f5f5f5] hover:text-white whitespace-nowrap shrink-0"
+            >
+              Accéder à la formation
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (slideIndex === totalSlides - 1) {
+                  onClose();
+                } else {
+                  goToSlide(slideIndex + 1);
+                }
+              }}
+              className="rounded-lg bg-[#ec4899] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#db2777] whitespace-nowrap shrink-0"
+            >
+              {slideIndex === totalSlides - 1 ? 'Terminer' : 'Suivant'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

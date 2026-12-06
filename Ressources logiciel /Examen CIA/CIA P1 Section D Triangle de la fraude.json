@@ -1,0 +1,227 @@
+[
+  {
+    "Question": "Selon le glossaire des Normes internationales d'audit interne, quel élément est indispensable pour qualifier un acte de fraude ?",
+    "Response A": "Un montant significatif au regard du seuil de matérialité",
+    "Response B": "Le caractère intentionnel de l'acte",
+    "Response C": "Une condamnation prononcée par un tribunal",
+    "Response D": "La participation d'au moins deux personnes",
+    "Bonne reponse": "Le caractère intentionnel de l'acte",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. L'intention distingue la fraude de l'erreur. La tromperie, la dissimulation ou la falsification en sont des manifestations. Pourquoi les autres sont écartées : A : La matérialité sert à hiérarchiser, pas à définir : une fraude de faible montant reste une fraude. C : La qualification juridique relève de la justice et n'est pas une condition de la définition d'audit. D : La collusion est possible mais une personne seule peut frauder. Référence liée (Glossaire, « Fraude ») : « Tout acte intentionnel caractérisé par la tromperie, la dissimulation, la malhonnêteté ». La définition vise aussi le détournement d'actifs ou d'informations, la falsification et la trahison de la confiance, par des personnes ou des organisations, pour un avantage illégitime ou illégal."
+  },
+  {
+    "Question": "Un comptable saisit deux fois la même facture par inattention ; le fournisseur est payé en double. Aucun avantage n'était recherché. Comment qualifier initialement la situation, sous réserve des vérifications ?",
+    "Response A": "Une fraude, car l'organisation subit une perte",
+    "Response B": "Une fraude, car un contrôle a été défaillant",
+    "Response C": "Une corruption, car un tiers a bénéficié du paiement",
+    "Response D": "Une erreur, car aucun élément n'indique une intention de tromper",
+    "Bonne reponse": "Une erreur, car aucun élément n'indique une intention de tromper",
+    "Commentaire des reponses": "La bonne réponse est la réponse D. Sans intention, il s'agit d'une erreur. L'auditeur vérifie néanmoins les indices (récurrence, lien avec le fournisseur) avant de conclure. Pourquoi les autres sont écartées : A : Une perte ne suffit pas : les erreurs causent aussi des pertes. B : La défaillance d'un contrôle crée une opportunité mais ne prouve pas l'intention. C : La corruption suppose un abus de pouvoir ou une entente en échange d'un avantage. Référence liée (Norme 4.3 Scepticisme professionnel) : « Evaluer de manière critique la fiabilité de l’information ». La norme demande aussi de la curiosité et la recherche d'éléments probants supplémentaires face à des informations incohérentes ou trompeuses."
+  },
+  {
+    "Question": "Un responsable antidate des bons de réception pour masquer des livraisons jamais effectuées par un fournisseur ami. Quelles caractéristiques de la fraude sont les plus directement illustrées ?",
+    "Response A": "La falsification et la dissimulation au service d'une tromperie intentionnelle",
+    "Response B": "La négligence et le défaut de supervision",
+    "Response C": "Le non-respect involontaire d'une procédure",
+    "Response D": "Une prise de risque dépassant l'appétence de l'organisation",
+    "Bonne reponse": "La falsification et la dissimulation au service d'une tromperie intentionnelle",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. Antidater est une falsification ; masquer l'absence de livraison est une dissimulation. L'acte est délibéré. Pourquoi les autres sont écartées : B : Le défaut de supervision peut expliquer l'opportunité, mais l'acte lui-même est volontaire. C : La manipulation des dates est délibérée. D : L'appétence concerne les risques acceptés pour atteindre les objectifs, non la tromperie. Référence liée (Glossaire, « Fraude ») : « Tout acte intentionnel caractérisé par la tromperie, la dissimulation, la malhonnêteté ». La définition vise aussi le détournement d'actifs ou d'informations, la falsification et la trahison de la confiance, par des personnes ou des organisations, pour un avantage illégitime ou illégal."
+  },
+  {
+    "Question": "Un administrateur système copie la base clients pour la vendre à un concurrent, sans détourner d'argent. Quelle analyse est correcte ?",
+    "Response A": "Ce n'est pas une fraude, faute de perte de trésorerie",
+    "Response B": "C'est uniquement un incident de cybersécurité sans intention frauduleuse",
+    "Response C": "Il peut s'agir d'une fraude, car la définition couvre le détournement d'informations",
+    "Response D": "C'est une fraude seulement si l'auteur est un cadre dirigeant",
+    "Bonne reponse": "Il peut s'agir d'une fraude, car la définition couvre le détournement d'informations",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. La fraude ne se limite pas aux actifs financiers : l'information est expressément visée, de même que la trahison de la confiance. Pourquoi les autres sont écartées : A : La définition ne se limite pas à la trésorerie. B : La copie en vue d'une vente est intentionnelle. D : Le niveau hiérarchique n'intervient pas dans la définition. Référence liée (Glossaire, « Fraude ») : « Tout acte intentionnel caractérisé par la tromperie, la dissimulation, la malhonnêteté ». La définition vise aussi le détournement d'actifs ou d'informations, la falsification et la trahison de la confiance, par des personnes ou des organisations, pour un avantage illégitime ou illégal."
+  },
+  {
+    "Question": "Pour accroître le chiffre d'affaires et conserver un contrat bancaire de l'entreprise, la direction commerciale enregistre des ventes fictives sans enrichissement personnel direct. Quelle affirmation est exacte ?",
+    "Response A": "Il n'y a pas fraude car aucun individu ne s'enrichit",
+    "Response B": "Il s'agit d'une gestion agressive mais acceptable",
+    "Response C": "Il ne peut s'agir que d'une erreur de séparation des exercices",
+    "Response D": "L'acte peut constituer une fraude, l'avantage illégitime pouvant profiter à l'entreprise",
+    "Bonne reponse": "L'acte peut constituer une fraude, l'avantage illégitime pouvant profiter à l'entreprise",
+    "Commentaire des reponses": "La bonne réponse est la réponse D. Le glossaire vise un avantage au profit des auteurs ou de leur entreprise. Pourquoi les autres sont écartées : A : L'enrichissement personnel n'est pas obligatoire. B : Des ventes fictives sont une tromperie délibérée. C : Les ventes sont inventées, non mal datées par inadvertance. Référence liée (Glossaire, « Fraude ») : « Tout acte intentionnel caractérisé par la tromperie, la dissimulation, la malhonnêteté ». La définition vise aussi le détournement d'actifs ou d'informations, la falsification et la trahison de la confiance, par des personnes ou des organisations, pour un avantage illégitime ou illégal."
+  },
+  {
+    "Question": "Qui peut commettre une fraude au sens des Normes ?",
+    "Response A": "Uniquement les salariés",
+    "Response B": "Des personnes ou des organisations, internes ou externes à l'entité victime",
+    "Response C": "Uniquement les personnes ayant accès à la trésorerie",
+    "Response D": "Uniquement les membres de la direction",
+    "Bonne reponse": "Des personnes ou des organisations, internes ou externes à l'entité victime",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Le glossaire mentionne les personnes et les organisations ; salariés, dirigeants, fournisseurs ou clients peuvent être impliqués. Pourquoi les autres sont écartées : A : Les tiers peuvent aussi frauder. C : La fraude peut porter sur des informations ou des documents. D : La direction est un auteur possible parmi d'autres. Référence liée (Glossaire, « Fraude ») : « Tout acte intentionnel caractérisé par la tromperie, la dissimulation, la malhonnêteté ». La définition vise aussi le détournement d'actifs ou d'informations, la falsification et la trahison de la confiance, par des personnes ou des organisations, pour un avantage illégitime ou illégal."
+  },
+  {
+    "Question": "Un auditeur constate des anomalies compatibles avec une fraude, mais l'intention n'est pas établie. Quelle formulation est la plus appropriée dans ses documents de travail ?",
+    "Response A": "Conclure à la fraude et nommer l'auteur présumé",
+    "Response B": "Classer les anomalies en erreurs tant qu'il n'y a pas d'aveux",
+    "Response C": "Décrire les faits observés comme des indices à approfondir, sans affirmer la culpabilité",
+    "Response D": "Ne rien documenter avant la fin d'une éventuelle enquête",
+    "Bonne reponse": "Décrire les faits observés comme des indices à approfondir, sans affirmer la culpabilité",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. Le scepticisme conduit à rechercher d'autres éléments probants ; l'intention ne se présume pas. Pourquoi les autres sont écartées : A : Conclure avant d'avoir des preuves expose à une accusation infondée. B : Cela revient à abandonner le scepticisme professionnel. D : Les observations doivent être documentées en temps utile. Référence liée (Norme 4.3 Scepticisme professionnel) : « Evaluer de manière critique la fiabilité de l’information ». La norme demande aussi de la curiosité et la recherche d'éléments probants supplémentaires face à des informations incohérentes ou trompeuses."
+  },
+  {
+    "Question": "Lors de la planification d'une mission sur les achats, que doit faire l'auditeur au regard de la fraude ?",
+    "Response A": "Prendre en compte les risques de fraude propres à l'activité dans l'évaluation des risques de la mission",
+    "Response B": "Attendre une alerte avant d'envisager la fraude",
+    "Response C": "Confier toute la question de la fraude au service juridique",
+    "Response D": "Garantir qu'aucune fraude n'existe dans le processus",
+    "Bonne reponse": "Prendre en compte les risques de fraude propres à l'activité dans l'évaluation des risques de la mission",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. La prise en compte de la fraude fait partie de l'identification des risques à examiner. Pourquoi les autres sont écartées : B : L'exigence s'applique sans attendre d'alerte. C : L'auditeur ne peut se décharger de cette évaluation. D : L'audit ne fournit pas de garantie absolue. Référence liée (Norme 13.2 Évaluation des risques dans le cadre de la mission) : « Prendre en compte les risques spécifiques liés à la fraude ». Cette exigence s'applique à l'identification des risques à examiner pendant la planification."
+  },
+  {
+    "Question": "Un chef de mission affirme : « Notre conscience professionnelle nous impose de détecter toutes les fraudes. » Quelle réponse est la plus juste ?",
+    "Response A": "L'affirmation est exacte, toute fraude non détectée constituant une non-conformité",
+    "Response B": "La fraude n'entre pas dans la conscience professionnelle",
+    "Response C": "Seul le responsable de l'audit interne est concerné par la fraude",
+    "Response D": "Elle impose d'évaluer la probabilité de fraude avec diligence, sans exiger l'infaillibilité",
+    "Bonne reponse": "Elle impose d'évaluer la probabilité de fraude avec diligence, sans exiger l'infaillibilité",
+    "Commentaire des reponses": "La bonne réponse est la réponse D. Les Normes attendent diligence, jugement et scepticisme, mais pas l'infaillibilité. Pourquoi les autres sont écartées : A : Une fraude non détectée ne prouve pas à elle seule une non-conformité. B : La probabilité de fraude y figure expressément. C : Chaque auditeur doit exercer sa conscience professionnelle. Référence liée (Norme 4.2 Conscience professionnelle) : « La probabilité d’erreurs significatives, de fraude, de non-conformité ». C'est l'un des éléments que l'auditeur doit évaluer pour exercer sa conscience professionnelle."
+  },
+  {
+    "Question": "Quelles sont les trois composantes du triangle de la fraude ?",
+    "Response A": "Intention, capacité et dissimulation",
+    "Response B": "Pression (besoin), opportunité et rationalisation",
+    "Response C": "Probabilité, impact et vélocité",
+    "Response D": "Prévention, détection et correction",
+    "Bonne reponse": "Pression (besoin), opportunité et rationalisation",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Ce modèle, issu des travaux de Donald Cressey, est celui retenu au programme CIA. Pourquoi les autres sont écartées : A : La capacité appartient au modèle étendu dit « losange de la fraude ». C : Ce sont des critères d'évaluation des risques. D : Ce sont des types de réponses de contrôle. Référence liée (Norme 3.1 Compétence (mise en œuvre)) : « Les risques omniprésents, tels que la fraude ». La fraude figure parmi les domaines dans lesquels l'auditeur devrait développer ses compétences."
+  },
+  {
+    "Question": "Un caissier endetté par des frais médicaux urgents envisage de prélever des espèces. Quelle composante les dettes illustrent-elles ?",
+    "Response A": "La pression",
+    "Response B": "L'opportunité",
+    "Response C": "La rationalisation",
+    "Response D": "La capacité",
+    "Bonne reponse": "La pression",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. Un besoin financier pressant, perçu comme impossible à partager, constitue la pression ou motivation. Pourquoi les autres sont écartées : B : L'opportunité serait l'accès non surveillé à la caisse. C : La rationalisation serait la justification morale qu'il se donne. D : La capacité ne fait pas partie du triangle classique. Référence liée (Norme 4.2 Conscience professionnelle) : « La probabilité d’erreurs significatives, de fraude, de non-conformité ». C'est l'un des éléments que l'auditeur doit évaluer pour exercer sa conscience professionnelle."
+  },
+  {
+    "Question": "Une même personne crée les fournisseurs, saisit les factures et valide les virements. Quelle composante du triangle est principalement renforcée ?",
+    "Response A": "La pression",
+    "Response B": "La rationalisation",
+    "Response C": "L'opportunité",
+    "Response D": "L'appétence au risque",
+    "Bonne reponse": "L'opportunité",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. Le cumul de fonctions incompatibles permet de commettre et de dissimuler l'acte. Pourquoi les autres sont écartées : A : Le cumul ne crée pas en soi un besoin. B : Il ne fournit pas la justification morale. D : Ce n'est pas une composante du triangle. Référence liée (Norme 13.2 Évaluation des risques dans le cadre de la mission) : « Prendre en compte les risques spécifiques liés à la fraude ». Cette exigence s'applique à l'identification des risques à examiner pendant la planification."
+  },
+  {
+    "Question": "« J'emprunte cet argent, je le rembourserai avec ma prime. » Que traduit cette phrase ?",
+    "Response A": "Une pression",
+    "Response B": "Une opportunité",
+    "Response C": "Une autorisation implicite",
+    "Response D": "Une rationalisation",
+    "Bonne reponse": "Une rationalisation",
+    "Commentaire des reponses": "La bonne réponse est la réponse D. L'auteur redéfinit un détournement en emprunt pour préserver son image d'honnêteté. Pourquoi les autres sont écartées : A : La phrase justifie l'acte ; elle ne décrit pas le besoin. B : Elle ne décrit aucune faiblesse de contrôle. C : Aucune personne habilitée n'a autorisé le prélèvement. Référence liée (Glossaire, « Fraude ») : « Tout acte intentionnel caractérisé par la tromperie, la dissimulation, la malhonnêteté ». La définition vise aussi le détournement d'actifs ou d'informations, la falsification et la trahison de la confiance, par des personnes ou des organisations, pour un avantage illégitime ou illégal."
+  },
+  {
+    "Question": "Sur quelle composante du triangle l'organisation exerce-t-elle généralement l'influence la plus directe grâce au contrôle interne ?",
+    "Response A": "La pression personnelle",
+    "Response B": "L'opportunité",
+    "Response C": "La rationalisation individuelle",
+    "Response D": "Les trois composantes de manière identique",
+    "Bonne reponse": "L'opportunité",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Séparation des tâches, habilitations, rapprochements et supervision réduisent directement les occasions. Pourquoi les autres sont écartées : A : Les difficultés privées échappent largement à l'organisation. C : La culture et l'exemplarité l'influencent, mais moins directement. D : Les leviers et leur portée diffèrent. Référence liée (Norme 13.2 Évaluation des risques dans le cadre de la mission) : « Prendre en compte les risques spécifiques liés à la fraude ». Cette exigence s'applique à l'identification des risques à examiner pendant la planification."
+  },
+  {
+    "Question": "Des objectifs de vente irréalistes conditionnent le maintien en poste des commerciaux. Quel facteur de fraude est le plus évident ?",
+    "Response A": "Une opportunité liée aux habilitations",
+    "Response B": "Une rationalisation fondée sur un sentiment d'injustice",
+    "Response C": "Une pression liée à la performance",
+    "Response D": "Une dissimulation par falsification",
+    "Bonne reponse": "Une pression liée à la performance",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. La menace sur l'emploi incite à manipuler les résultats. Pourquoi les autres sont écartées : A : Aucune faiblesse d'accès n'est décrite. B : Elle pourrait apparaître ensuite mais n'est pas décrite. D : Aucune falsification n'est encore signalée. Référence liée (Norme 4.2 Conscience professionnelle) : « La probabilité d’erreurs significatives, de fraude, de non-conformité ». C'est l'un des éléments que l'auditeur doit évaluer pour exercer sa conscience professionnelle."
+  },
+  {
+    "Question": "Un employé privé de promotion déclare : « L'entreprise me doit bien cela », puis gonfle ses notes de frais. Cette déclaration relève de :",
+    "Response A": "La rationalisation",
+    "Response B": "L'opportunité",
+    "Response C": "La pression financière",
+    "Response D": "La capacité technique",
+    "Bonne reponse": "La rationalisation",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. Le sentiment d'injustice sert ici à légitimer l'acte à ses propres yeux. Pourquoi les autres sont écartées : B : L'opportunité tiendrait à l'absence de vérification des justificatifs. C : Aucun besoin d'argent n'est mentionné. D : La phrase ne porte pas sur un savoir-faire. Référence liée (Norme 1.2 Attentes éthiques de l’organisation) : « signaler cette préoccupation conformément aux politiques et procédures applicables ». Cela concerne tout comportement contraire aux attentes éthiques de l'organisation."
+  },
+  {
+    "Question": "La direction contourne régulièrement les contrôles qu'elle impose aux autres. Quel effet combiné est le plus probable ?",
+    "Response A": "Une diminution de l'opportunité, la direction surveillant de près",
+    "Response B": "Aucun effet tant que les procédures sont écrites",
+    "Response C": "Un effet limité à la pression financière des salariés",
+    "Response D": "Davantage d'opportunités et une rationalisation facilitée chez les collaborateurs",
+    "Bonne reponse": "Davantage d'opportunités et une rationalisation facilitée chez les collaborateurs",
+    "Commentaire des reponses": "La bonne réponse est la réponse D. Le contournement ouvre des brèches et le mauvais exemple banalise les écarts. Pourquoi les autres sont écartées : A : Le contournement affaiblit les contrôles. B : Une procédure non appliquée ne protège pas. C : Le comportement ne modifie pas d'abord leurs besoins d'argent. Référence liée (Norme 1.2 Attentes éthiques de l’organisation) : « signaler cette préoccupation conformément aux politiques et procédures applicables ». Cela concerne tout comportement contraire aux attentes éthiques de l'organisation."
+  },
+  {
+    "Question": "Pour réduire principalement la rationalisation, quelle action est la plus adaptée ?",
+    "Response A": "Ajouter un rapprochement bancaire quotidien",
+    "Response B": "Restreindre les droits d'accès à l'ERP",
+    "Response C": "Promouvoir une culture éthique avec l'exemplarité de la direction et des sanctions cohérentes",
+    "Response D": "Augmenter la taille des échantillons d'audit",
+    "Bonne reponse": "Promouvoir une culture éthique avec l'exemplarité de la direction et des sanctions cohérentes",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. Des règles claires et appliquées à tous rendent plus difficile l'auto-justification. Pourquoi les autres sont écartées : A : Il agit surtout sur la détection et l'opportunité. B : Cette mesure réduit l'opportunité. D : Elle renforce les tests sans traiter l'attitude. Référence liée (Norme 1.2 Attentes éthiques de l’organisation) : « signaler cette préoccupation conformément aux politiques et procédures applicables ». Cela concerne tout comportement contraire aux attentes éthiques de l'organisation."
+  },
+  {
+    "Question": "Un auditeur observe un train de vie soudain très supérieur au salaire d'un acheteur. Quelle interprétation est la plus rigoureuse ?",
+    "Response A": "La preuve d'une corruption",
+    "Response B": "Un signal d'alerte à analyser avec d'autres éléments, qui ne prouve pas la fraude",
+    "Response C": "La preuve que les trois composantes sont réunies",
+    "Response D": "Un élément privé à ignorer dans tous les cas",
+    "Bonne reponse": "Un signal d'alerte à analyser avec d'autres éléments, qui ne prouve pas la fraude",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Un signal d'alerte oriente les travaux ; des explications légitimes sont possibles. Pourquoi les autres sont écartées : A : Un indice comportemental n'est pas une preuve. C : Il ne renseigne pas à lui seul sur les trois composantes. D : L'ignorer manquerait de scepticisme ; il faut l'analyser avec discrétion. Référence liée (Norme 14.1 Collecte d’informations) : « Les auditeurs internes font preuve de scepticisme professionnel pour en apprécier la fiabilité. ». L'information est plus fiable lorsqu'elle est obtenue directement ou d'une source indépendante, et corroborée."
+  },
+  {
+    "Question": "Lors d'un test, un directeur affirme que des signatures manquantes sont « normales » et que tout est conforme. Que doit faire l'auditeur ?",
+    "Response A": "Accepter l'explication en raison de la position du directeur",
+    "Response B": "Accuser immédiatement le directeur de fraude",
+    "Response C": "Retirer les opérations concernées de l'échantillon",
+    "Response D": "Chercher des éléments probants indépendants pour corroborer ou infirmer l'explication",
+    "Bonne reponse": "Chercher des éléments probants indépendants pour corroborer ou infirmer l'explication",
+    "Commentaire des reponses": "La bonne réponse est la réponse D. Une déclaration de la direction doit être étayée, surtout lorsqu'elle porte sur un contournement possible. Pourquoi les autres sont écartées : A : La position hiérarchique ne remplace pas la preuve. B : Rien n'établit encore l'intention. C : Cela masquerait l'anomalie. Référence liée (Norme 4.3 Scepticisme professionnel) : « Evaluer de manière critique la fiabilité de l’information ». La norme demande aussi de la curiosité et la recherche d'éléments probants supplémentaires face à des informations incohérentes ou trompeuses."
+  },
+  {
+    "Question": "Dans une trésorerie, on relève : un salarié surendetté, un accès unique aux virements et le discours « ce n'est qu'une avance ». Quelle association est correcte ?",
+    "Response A": "Surendettement = pression ; accès unique = opportunité ; « avance » = rationalisation",
+    "Response B": "Surendettement = rationalisation ; accès unique = pression ; « avance » = opportunité",
+    "Response C": "Surendettement = opportunité ; accès unique = rationalisation ; « avance » = pression",
+    "Response D": "Les trois faits relèvent de la seule opportunité",
+    "Bonne reponse": "Surendettement = pression ; accès unique = opportunité ; « avance » = rationalisation",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. Chaque fait correspond à une composante distincte : le risque est élevé, sans que la fraude soit prouvée. Pourquoi les autres sont écartées : B : Les trois associations sont inversées. C : Un besoin n'est pas une occasion, et un accès n'est pas une justification. D : Le besoin et la justification sont des composantes distinctes. Référence liée (Norme 14.3 Évaluation des constats) : « la probabilité d’occurrence du risque en question et de l’impact ». Ces deux critères servent à apprécier le caractère significatif ; la cause racine est recherchée avec la direction lorsque c'est possible."
+  },
+  {
+    "Question": "Face à une faiblesse de séparation des tâches non compensée, comment l'auditeur apprécie-t-il l'importance du risque de fraude ?",
+    "Response A": "En se fondant seulement sur l'ancienneté du salarié",
+    "Response B": "En attendant la constatation d'une perte",
+    "Response C": "En évaluant la probabilité d'occurrence et l'impact, compte tenu des contrôles existants",
+    "Response D": "En le classant faible si aucune plainte n'a été reçue",
+    "Bonne reponse": "En évaluant la probabilité d'occurrence et l'impact, compte tenu des contrôles existants",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. L'opportunité accroît la probabilité ; l'évaluation porte sur le risque résiduel et son impact. Pourquoi les autres sont écartées : A : La confiance liée à l'ancienneté n'est pas un contrôle. B : Un risque s'apprécie avant sa réalisation. D : L'absence de plainte ne démontre pas la maîtrise. Référence liée (Norme 14.3 Évaluation des constats) : « la probabilité d’occurrence du risque en question et de l’impact ». Ces deux critères servent à apprécier le caractère significatif ; la cause racine est recherchée avec la direction lorsque c'est possible."
+  },
+  {
+    "Question": "Un auditeur découvre des indices sérieux de factures fictives. Son responsable de mission souhaite omettre le sujet pour préserver la relation avec l'audité. Quelle conduite est conforme ?",
+    "Response A": "Omettre le sujet jusqu'à la prochaine mission",
+    "Response B": "Documenter les faits et les faire remonter selon la méthodologie, jusqu'au responsable de l'audit interne si nécessaire",
+    "Response C": "Diffuser l'information à tout le personnel",
+    "Response D": "Mener seul des interrogatoires accusatoires",
+    "Bonne reponse": "Documenter les faits et les faire remonter selon la méthodologie, jusqu'au responsable de l'audit interne si nécessaire",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Taire un fait matériel est contraire à l'honnêteté et au courage professionnel. La remontée suit les canaux prévus. Pourquoi les autres sont écartées : A : L'omission prive l'organisation d'une information importante. C : Cela viole la confidentialité et peut compromettre une enquête. D : Les investigations exigent compétences, mandat et protocole. Référence liée (Norme 1.1 Honnêteté et courage professionnel) : « révéler tous les faits matériels dont ils ont connaissance ». Cela vise les faits qui, non révélés, pourraient empêcher l'organisation de décider en connaissance de cause."
+  },
+  {
+    "Question": "Une fraude présumée enfreint la réglementation applicable. Quel principe guide le signalement par les auditeurs internes ?",
+    "Response A": "Signaler aux personnes ou entités habilitées à agir, conformément aux lois et aux politiques",
+    "Response B": "Prévenir systématiquement la presse",
+    "Response C": "Informer uniquement la personne soupçonnée",
+    "Response D": "Ne signaler qu'après un jugement définitif",
+    "Bonne reponse": "Signaler aux personnes ou entités habilitées à agir, conformément aux lois et aux politiques",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. Le destinataire dépend de son autorité et du cadre légal ; le juridique peut être consulté. Pourquoi les autres sont écartées : B : La divulgation publique n'est pas le canal prévu. C : Cela risque la destruction de preuves. D : Attendre empêcherait toute action appropriée. Référence liée (Norme 1.3 Aspects légaux et comportements éthiques) : « signaler ces incidents aux personnes ou aux entités qui ont l’autorité ». Le signalement des violations légales suit les lois, règlements, politiques et procédures applicables."
+  },
+  {
+    "Question": "Une fraude survient malgré des contrôles bien conçus : deux salariés, chacun chargé de vérifier l'autre, s'entendent. Quelle conclusion est la plus pertinente ?",
+    "Response A": "La séparation des tâches est inutile",
+    "Response B": "Il n'y a pas fraude puisque les contrôles existaient",
+    "Response C": "La collusion supprime la pression et la rationalisation",
+    "Response D": "La collusion a créé une opportunité en neutralisant la séparation des tâches",
+    "Bonne reponse": "La collusion a créé une opportunité en neutralisant la séparation des tâches",
+    "Commentaire des reponses": "La bonne réponse est la réponse D. Un contrôle fournit une assurance raisonnable ; l'entente entre acteurs en constitue une limite connue. Pourquoi les autres sont écartées : A : Elle reste utile mais doit être complétée par supervision, rotation et analyses. B : L'existence de contrôles n'efface pas l'acte intentionnel. C : Elle agit sur l'opportunité, sans faire disparaître les autres facteurs. Référence liée (Norme 4.2 Conscience professionnelle) : « La probabilité d’erreurs significatives, de fraude, de non-conformité ». C'est l'un des éléments que l'auditeur doit évaluer pour exercer sa conscience professionnelle."
+  }
+]

@@ -1,0 +1,480 @@
+{
+  "Sous-section A": "Le Modèle des Trois Lignes de l'IIA : Rôles Respectifs de la Direction et de l'Audit Interne",
+  "Sub-items": [
+    {
+      "Sub-item A1": "Des Trois Lignes de Défense au Modèle des Trois Lignes",
+      "Items": [
+        {
+          "Item A1.1": "Définition du Modèle",
+          "Rubrique": "quoi",
+          "Contenu": "Le Modèle des trois lignes de l'IIA (version 2020) est un cadre de gouvernance qui précise les rôles et responsabilités de l'organe de gouvernance, de la direction (première et deuxième lignes) et de l'audit interne (troisième ligne) afin de créer et de protéger la valeur."
+        },
+        {
+          "Item A1.2": "Évolution Historique",
+          "Rubrique": "tenant et aboutissants",
+          "Contenu": "Le modèle de 2013 parlait de « trois lignes de défense », centré sur la protection contre les risques. La version 2020 abandonne ce mot : elle valorise la création de valeur, la collaboration et l'alignement des rôles plutôt qu'une simple hiérarchie de contrôles.\n\nÀ l'examen, ne confondez pas l'ancien vocabulaire et le modèle actuel."
+        },
+        {
+          "Item A1.3": "Objectif Central",
+          "Rubrique": "pourquoi",
+          "Contenu": "Le Modèle aide à structurer les rôles pour que l'organisation atteigne ses objectifs, gère ses risques et crée de la valeur. Il s'applique à toute organisation, quels que soient sa taille, son secteur ou sa forme juridique, et s'adapte à ses spécificités."
+        },
+        {
+          "Item A1.4": "Portée Pratique",
+          "Rubrique": "point clé",
+          "Contenu": "Le Modèle est un guide d'adaptation, non une structure à reproduire à l'identique. Chaque organisation l'ajuste à son contexte ; une petite structure peut regrouper plusieurs rôles, à condition de préserver l'indépendance de l'audit interne."
+        },
+        {
+          "Item A1.5": "Lien avec les Normes 2025",
+          "Rubrique": "norme",
+          "Contenu": "Les Normes mondiales d'audit interne 2025 s'inscrivent dans la logique du Modèle : l'audit est une fonction indépendante qui rend compte au Conseil. Le Domaine I (Mission de l'audit interne) rappelle qu'il renforce le succès de l'organisation par une assurance et des conseils indépendants."
+        }
+      ]
+    },
+    {
+      "Sub-item A2": "Les Six Principes du Modèle",
+      "Items": [
+        {
+          "Item A2.1": "Principes 1 à 3",
+          "Rubrique": "principe",
+          "Contenu": "Principe 1 : la gouvernance exige des structures et des processus appropriés. Principe 2 : l'organe de gouvernance assure l'intégrité, le leadership et la transparence. Principe 3 : la direction, par ses première et deuxième lignes, gère les risques et atteint les objectifs de l'organisation."
+        },
+        {
+          "Item A2.2": "Principes 4 à 6",
+          "Rubrique": "principe",
+          "Contenu": "Principe 4 : l'audit interne fournit assurance et conseils indépendants et objectifs. Principe 5 : il est indépendant de la direction. Principe 6 : tous les rôles s'alignent sur les priorités des parties prenantes grâce à la collaboration, la coopération et la communication."
+        },
+        {
+          "Item A2.3": "Principe 1 en Détail",
+          "Rubrique": "quoi",
+          "Contenu": "La gouvernance suppose des structures et processus permettant : la redevabilité de l'organe de gouvernance envers les parties prenantes, les actions de la direction (dont la gestion des risques) pour atteindre les objectifs, et l'assurance et le conseil d'une fonction indépendante."
+        },
+        {
+          "Item A2.4": "Principe 6 : Création de Valeur",
+          "Rubrique": "corrélation logique",
+          "Contenu": "Le sixième principe relie tous les rôles à la création et à la protection de valeur : les activités doivent s'aligner sur les priorités des parties prenantes, grâce à une communication transparente et une coordination constante entre les lignes."
+        },
+        {
+          "Item A2.5": "Mémorisation des Principes",
+          "Rubrique": "Astuces pour l'examen",
+          "Contenu": "Logique en six temps : gouvernance, organe de gouvernance, direction, audit (assurance), indépendance, valeur. Les principes 4 et 5 concernent exclusivement l'audit interne ; le principe 3 concerne la direction, c'est-à-dire les première et deuxième lignes."
+        }
+      ]
+    },
+    {
+      "Sub-item A3": "Le Rôle de l'Organe de Gouvernance",
+      "Items": [
+        {
+          "Item A3.1": "Responsabilité Suprême",
+          "Rubrique": "acteurs clés",
+          "Contenu": "L'organe de gouvernance (Conseil d'administration, comité d'audit) répond devant les parties prenantes de la supervision de l'organisation. Il fixe les attentes d'intégrité et de leadership, définit la direction stratégique et garantit la transparence de l'information."
+        },
+        {
+          "Item A3.2": "Chaîne de Redevabilité",
+          "Rubrique": "tenant et aboutissants",
+          "Contenu": "Il délègue à la direction la responsabilité d'atteindre les objectifs et lui alloue les ressources. Il établit l'audit interne, lui garantit indépendance et autorité, et reçoit de lui une assurance objective.\n\nIl se situe au sommet de la chaîne de redevabilité : ce n'est pas une ligne opérationnelle."
+        },
+        {
+          "Item A3.3": "Trois Mots-Clés",
+          "Rubrique": "point clé",
+          "Contenu": "Trois mots-clés pour l'organe de gouvernance : intégrité (culture éthique), leadership (orientation stratégique) et transparence (information fiable aux parties prenantes). Ils reviennent souvent aux questions de l'examen CIA."
+        },
+        {
+          "Item A3.4": "Relation avec l'Audit",
+          "Rubrique": "exigence norme",
+          "Contenu": "Norme 8.1 (Relation avec le Conseil) : le RAI communique et interagit directement avec le Conseil. Celui-ci approuve notamment la charte d'audit interne et le plan d'audit, et supervise la fonction pour préserver son indépendance."
+        },
+        {
+          "Item A3.5": "Gouvernance et Direction",
+          "Rubrique": "erreur",
+          "Contenu": "Ne confondez pas organe de gouvernance et direction générale. Le Conseil supervise ; la direction exécute. Dans le Modèle, la direction regroupe les première et deuxième lignes, et l'organe de gouvernance n'en fait pas partie."
+        }
+      ]
+    },
+    {
+      "Sub-item A4": "Première Ligne : la Direction Opérationnelle",
+      "Items": [
+        {
+          "Item A4.1": "Définition de la Première Ligne",
+          "Rubrique": "quoi",
+          "Contenu": "La première ligne regroupe les rôles de direction qui fournissent les produits et services aux clients et gèrent les risques au quotidien : managers opérationnels et leurs équipes. Ils sont les propriétaires des risques liés à leurs activités."
+        },
+        {
+          "Item A4.2": "Responsabilités Concrètes",
+          "Rubrique": "point clé",
+          "Contenu": "Elle dialogue en continu avec l'organe de gouvernance, conduit les activités, conçoit et exploite les dispositifs de maîtrise, et veille au respect des exigences légales, réglementaires et éthiques.\n\nLa maîtrise des risques commence donc au niveau des opérations, pas à l'audit."
+        },
+        {
+          "Item A4.3": "Exemples Concrets",
+          "Rubrique": "illustration",
+          "Contenu": "Exemples de première ligne : chef d'agence bancaire, responsable de production, directeur des achats, responsable de la paie. Chacun applique des contrôles dans ses processus (double validation, rapprochements, séparation des tâches)."
+        },
+        {
+          "Item A4.4": "Contrôles Intégrés",
+          "Rubrique": "corrélation logique",
+          "Contenu": "Les contrôles de première ligne sont intégrés aux opérations : préventifs (autorisations), détectifs (rapprochements) ou correctifs. L'audit évalue leur conception et leur efficacité, mais ne les exploite pas."
+        },
+        {
+          "Item A4.5": "Propriété du Contrôle",
+          "Rubrique": "erreur",
+          "Contenu": "Erreur courante : penser que l'audit interne porte la responsabilité des contrôles. Le contrôle interne est l'affaire des managers opérationnels ; l'audit en évalue l'efficacité de manière indépendante."
+        }
+      ]
+    },
+    {
+      "Sub-item A5": "Deuxième Ligne : Support et Surveillance des Risques",
+      "Items": [
+        {
+          "Item A5.1": "Définition de la Deuxième Ligne",
+          "Rubrique": "quoi",
+          "Contenu": "La deuxième ligne regroupe des rôles de direction qui assistent la première ligne dans la gestion des risques : expertise, soutien, suivi et remise en question. Exemples : gestion des risques, conformité, contrôle de gestion, qualité, sécurité de l'information."
+        },
+        {
+          "Item A5.2": "Statut et Limites",
+          "Rubrique": "point clé",
+          "Contenu": "Elle peut être fusionnée avec la première ligne ou séparée. Certains rôles sont spécialisés, mais restent managériaux : ils rendent compte à la direction, non à l'audit.\n\nLa responsabilité de la gestion des risques n'est pas transférée à la deuxième ligne."
+        },
+        {
+          "Item A5.3": "Rôles Typiques",
+          "Rubrique": "quoi",
+          "Contenu": "Rôles de deuxième ligne : élaborer les cadres et politiques de gestion des risques, conseiller et former la première ligne, surveiller la conformité, analyser les expositions et rendre compte à la direction de l'efficacité de la gestion des risques."
+        },
+        {
+          "Item A5.4": "Objectivité Relative",
+          "Rubrique": "point clé",
+          "Contenu": "Les fonctions de deuxième ligne peuvent avoir une certaine distance vis-à-vis de la première ligne, mais elles font partie de la direction. Leur objectivité n'équivaut pas à l'indépendance de l'audit, qui rend compte à l'organe de gouvernance."
+        },
+        {
+          "Item A5.5": "Exemples Concrets",
+          "Rubrique": "illustration",
+          "Contenu": "Exemples : le responsable de la conformité qui surveille le respect de la réglementation, le gestionnaire de risques qui consolide la cartographie, le contrôleur de gestion qui analyse les écarts budgétaires."
+        },
+        {
+          "Item A5.6": "Réflexe d'Examen",
+          "Rubrique": "Astuces pour l'examen",
+          "Contenu": "Une question du type « qui anime le cadre de gestion des risques ? » appelle la deuxième ligne ; « qui l'évalue de manière indépendante ? » appelle la troisième ligne. Distinguez toujours animer et évaluer."
+        }
+      ]
+    },
+    {
+      "Sub-item A6": "Troisième Ligne : l'Audit Interne",
+      "Items": [
+        {
+          "Item A6.1": "Définition de la Troisième Ligne",
+          "Rubrique": "quoi",
+          "Contenu": "L'audit interne fournit une assurance et des conseils indépendants et objectifs sur l'adéquation et l'efficacité de la gouvernance et de la gestion des risques. Il s'appuie sur un esprit critique et sur des méthodes rigoureuses pour évaluer l'ensemble des dispositifs."
+        },
+        {
+          "Item A6.2": "Reddition de Comptes",
+          "Rubrique": "acteurs clés",
+          "Contenu": "Il rend compte à l'organe de gouvernance de ses constats et de ses conclusions, et communique ses recommandations à la direction.\n\nIl contribue ainsi à l'amélioration continue et renforce la confiance des parties prenantes dans la gouvernance et le contrôle."
+        },
+        {
+          "Item A6.3": "Assurance et Conseil",
+          "Rubrique": "point clé",
+          "Contenu": "L'audit interne fournit deux types de services : l'assurance (évaluation objective d'éléments probants) et le conseil (avis, accompagnement), tout en préservant son indépendance et son objectivité. Les deux relèvent de la charte."
+        },
+        {
+          "Item A6.4": "Approche par les Risques",
+          "Rubrique": "corrélation logique",
+          "Contenu": "Le plan d'audit s'appuie sur une évaluation des risques de l'organisation (Norme 9.4, Plan d'audit interne). Il tient compte des attentes du Conseil et de la direction générale, et il est approuvé par le Conseil."
+        },
+        {
+          "Item A6.5": "Accès Illimité",
+          "Rubrique": "tenant et aboutissants",
+          "Contenu": "Pour remplir sa mission, l'audit dispose d'un accès illimité aux données, au personnel et aux actifs, garanti par la charte. Cet accès est la contrepartie de sa responsabilité devant le Conseil et suppose un strict devoir de confidentialité."
+        },
+        {
+          "Item A6.6": "Singularité de la Troisième Ligne",
+          "Rubrique": "synthèse détaillé",
+          "Contenu": "La troisième ligne se distingue par son indépendance à l'égard des responsabilités de la direction, son rattachement à l'organe de gouvernance et sa vue d'ensemble de l'organisation, au-delà des silos opérationnels."
+        }
+      ]
+    },
+    {
+      "Sub-item A7": "Rôles Respectifs de la Direction et de l'Audit",
+      "Items": [
+        {
+          "Item A7.1": "Responsabilité de la Direction",
+          "Rubrique": "principe",
+          "Contenu": "La direction est responsable de l'atteinte des objectifs : elle identifie, évalue, traite et pilote les risques, conçoit et exploite les contrôles, et met en œuvre les plans d'action. Elle assume les résultats et les risques qu'elle accepte."
+        },
+        {
+          "Item A7.2": "Responsabilité de l'Audit",
+          "Rubrique": "synthèse détaillé",
+          "Contenu": "L'audit interne ne gère pas les risques et ne conçoit pas les contrôles à la place de la direction. Il évalue de manière indépendante et formule constats et recommandations ; la direction décide et met en œuvre les actions (Norme 14.4).\n\nRègle d'or : la direction agit, l'audit évalue."
+        },
+        {
+          "Item A7.3": "Tableau Comparatif",
+          "Rubrique": "synthèse détaillé",
+          "Contenu": "Direction : gère le risque, conçoit les contrôles, décide et agit, rend compte des résultats. Audit : évalue indépendamment, recommande, informe le Conseil, ne décide pas à la place de la direction.\n\nLes rôles sont complémentaires : l'audit ne remplace pas le contrôle managérial."
+        },
+        {
+          "Item A7.4": "Cycle des Plans d'Action",
+          "Rubrique": "procédure",
+          "Contenu": "Après un constat, l'audit recommande ou collabore avec la direction (Norme 14.4). La direction s'engage sur un plan et un calendrier, puis l'audit confirme la mise en œuvre selon une approche fondée sur les risques (Norme 15.2)."
+        },
+        {
+          "Item A7.5": "Gestion du Désaccord",
+          "Rubrique": "procédure",
+          "Contenu": "En cas de désaccord sur les résultats, le RAI et la direction générale cherchent un consensus ; chaque partie peut aussi formaliser sa position par une déclaration annexée à la communication des résultats définitifs (Norme 14.4)."
+        },
+        {
+          "Item A7.6": "Juge et Partie",
+          "Rubrique": "erreur",
+          "Contenu": "Piège : l'auditeur qui rédige lui-même la procédure corrigée ou exécute l'action devient juge et partie. Il peut conseiller, mais la mise en œuvre incombe toujours à la direction."
+        }
+      ]
+    },
+    {
+      "Sub-item A8": "Indépendance de l'Audit vis-à-vis de la Direction",
+      "Items": [
+        {
+          "Item A8.1": "Cadre Normatif",
+          "Rubrique": "norme",
+          "Contenu": "Selon les Normes mondiales d'audit interne 2025 (Principe 7, Norme 7.1 Indépendance organisationnelle), le responsable de l'audit interne (RAI) rend compte fonctionnellement au Conseil, afin d'exercer son mandat sans ingérence de la direction."
+        },
+        {
+          "Item A8.2": "Indépendance et Collaboration",
+          "Rubrique": "corrélation logique",
+          "Contenu": "L'indépendance correspond au principe 5 du Modèle. Elle n'interdit pas la collaboration, mais l'audit ne doit jamais assumer de responsabilités managériales.\n\nSi le RAI exerce des rôles hors audit interne, des mesures de sauvegarde doivent être définies et documentées (Norme 7.1)."
+        },
+        {
+          "Item A8.3": "Double Rattachement",
+          "Rubrique": "point clé",
+          "Contenu": "Pratique courante : rattachement fonctionnel au Conseil et administratif à la direction générale. Le fonctionnel porte sur la charte, le plan et la performance du RAI ; l'administratif sur la logistique quotidienne."
+        },
+        {
+          "Item A8.4": "Objectivité Individuelle",
+          "Rubrique": "norme",
+          "Contenu": "Norme 2.1 (Objectivité individuelle) : chaque auditeur adopte une attitude impartiale et évite les conflits d'intérêts. L'indépendance organisationnelle protège la fonction ; l'objectivité protège le jugement de chaque auditeur."
+        },
+        {
+          "Item A8.5": "Menaces Typiques",
+          "Rubrique": "point clé",
+          "Contenu": "Menaces fréquentes : limitation de périmètre, pression sur le contenu des rapports, contrôle du budget par la direction, conflits d'intérêts. Elles doivent être communiquées au Conseil, garant de l'indépendance de la fonction."
+        }
+      ]
+    },
+    {
+      "Sub-item A9": "Relations et Collaboration entre les Lignes",
+      "Items": [
+        {
+          "Item A9.1": "Principe d'Alignement",
+          "Rubrique": "principe",
+          "Contenu": "Le Modèle insiste sur l'alignement : communication régulière, coopération et collaboration entre toutes les lignes évitent les doublons, les lacunes et les incohérences dans la maîtrise des risques, et soutiennent les objectifs de l'organisation."
+        },
+        {
+          "Item A9.2": "Flux d'Information",
+          "Rubrique": "procédure",
+          "Contenu": "La direction rend compte à l'organe de gouvernance de ses résultats et de la gestion des risques ; l'audit lui rend compte de façon indépendante.\n\nL'audit partage ses constats avec la direction et noue des relations constructives (Norme 11.1, Établir des relations et communiquer avec les parties prenantes)."
+        },
+        {
+          "Item A9.3": "Réunions de Coordination",
+          "Rubrique": "procédure",
+          "Contenu": "Bonne pratique : réunions périodiques entre audit, gestion des risques et conformité pour partager analyses de risques et calendriers, et éviter la fatigue d'audit des opérationnels face à des sollicitations multiples."
+        },
+        {
+          "Item A9.4": "Qualité de la Communication",
+          "Rubrique": "norme",
+          "Contenu": "Norme 11.2 (Communication efficace) : les informations doivent être exactes, objectives, claires, concises, constructives, complètes et émises en temps utile. Ces critères valent aussi pour les échanges avec les autres lignes."
+        },
+        {
+          "Item A9.5": "Frontières Préservées",
+          "Rubrique": "point clé",
+          "Contenu": "La collaboration n'efface pas les frontières. L'audit peut utiliser les cartographies de la deuxième ligne, mais conserve son jugement propre et ne reprend pas ses conclusions sans les évaluer."
+        },
+        {
+          "Item A9.6": "Climat de Confiance",
+          "Rubrique": "tenant et aboutissants",
+          "Contenu": "Une relation de confiance entre l'audit et la direction favorise la mise en œuvre des recommandations. La direction doit voir l'audit comme un partenaire d'amélioration, non comme un contrôleur hostile."
+        }
+      ]
+    },
+    {
+      "Sub-item A10": "Coordination avec les Autres Prestataires d'Assurance",
+      "Items": [
+        {
+          "Item A10.1": "Exigence de Coordination",
+          "Rubrique": "norme",
+          "Contenu": "La Norme 9.5 impose au RAI de coordonner les activités d'assurance avec les autres prestataires internes et externes, et d'envisager de s'appuyer sur leurs travaux, afin d'éviter les doublons et d'assurer une couverture adéquate des risques."
+        },
+        {
+          "Item A10.2": "Prestataires Externes",
+          "Rubrique": "point clé",
+          "Contenu": "Les prestataires externes (commissaires aux comptes, régulateurs, certificateurs) sont hors des trois lignes, mais contribuent à l'assurance globale. Une cartographie de l'assurance combinée facilite cette coordination.\n\nL'audit reste responsable de ses propres conclusions, même s'il s'appuie sur autrui."
+        },
+        {
+          "Item A10.3": "Carte d'Assurance",
+          "Rubrique": "procédure",
+          "Contenu": "Étapes : 1. recenser les risques majeurs ; 2. identifier les prestataires d'assurance par risque (lignes internes et externes) ; 3. évaluer leur qualité ; 4. repérer doublons et zones non couvertes ; 5. ajuster le plan d'audit."
+        },
+        {
+          "Item A10.4": "Recours aux Travaux d'Autrui",
+          "Rubrique": "point clé",
+          "Contenu": "Avant de s'appuyer sur les travaux d'un autre prestataire, le RAI évalue sa compétence, son objectivité et la qualité de ses travaux. S'il s'y appuie, il reste responsable de ses propres conclusions."
+        },
+        {
+          "Item A10.5": "Illustration de Recours",
+          "Rubrique": "illustration",
+          "Contenu": "Un audit de la sécurité informatique peut s'appuyer sur le rapport récent d'un certificateur externe et sur les tests de la deuxième ligne.\n\nL'auditeur vérifie leur périmètre et leur qualité avant d'alléger ses propres travaux."
+        }
+      ]
+    },
+    {
+      "Sub-item A11": "Charte, Mandat et Soutien : Ancrer le Rôle de l'Audit",
+      "Items": [
+        {
+          "Item A11.1": "Documents Fondateurs",
+          "Rubrique": "norme",
+          "Contenu": "Les Normes 2025 (Norme 6.1 Mandat, Norme 6.2 Charte d'audit interne) formalisent l'autorité, le rôle et les responsabilités de l'audit interne. La Norme 6.3 prévoit le soutien du Conseil et de la direction générale."
+        },
+        {
+          "Item A11.2": "Traduction du Modèle",
+          "Rubrique": "exigence norme",
+          "Contenu": "La charte, approuvée par le Conseil, traduit le Modèle dans l'organisation : elle positionne l'audit en troisième ligne, définit son rattachement fonctionnel et son accès aux informations.\n\nLa direction générale facilite l'exercice du mandat ; elle n'en est pas la source."
+        },
+        {
+          "Item A11.3": "Contenu de la Charte",
+          "Rubrique": "quoi",
+          "Contenu": "La charte précise la mission de l'audit, son engagement à respecter les Normes, son autorité (accès illimité), son positionnement dans l'organisation et son rattachement au Conseil. Elle est revue régulièrement."
+        },
+        {
+          "Item A11.4": "Rôle de la Direction Générale",
+          "Rubrique": "acteurs clés",
+          "Contenu": "La direction générale soutient l'audit : elle communique son autorité, fournit les ressources et favorise l'accès aux informations. Erreur à éviter : croire qu'elle octroie le mandat, qui relève du Conseil."
+        },
+        {
+          "Item A11.5": "Mandat et Charte",
+          "Rubrique": "point clé",
+          "Contenu": "Le mandat est l'autorité et les responsabilités conférées à l'audit ; la charte est le document qui les formalise. Le Conseil approuve la charte, qui doit rester cohérente avec la mission de l'audit et les Normes."
+        }
+      ]
+    },
+    {
+      "Sub-item A12": "Acceptation des Risques et Redevabilité",
+      "Items": [
+        {
+          "Item A12.1": "Seuil de Tolérance",
+          "Rubrique": "norme",
+          "Contenu": "Selon la Norme 11.5 (Communication relative à l'acceptation des risques), si la direction a accepté un risque supérieur au seuil de tolérance, le RAI en discute avec elle ; si le désaccord persiste, il en informe le Conseil."
+        },
+        {
+          "Item A12.2": "Répartition des Décisions",
+          "Rubrique": "tenant et aboutissants",
+          "Contenu": "Accepter un risque est une décision de la direction, pas de l'audit. Le rôle de l'audit est d'alerter et de garantir que l'organe de gouvernance dispose de l'information.\n\nNorme 15.2 : l'audit suit la mise en œuvre des plans d'action et, en cas de retard, en informe le RAI."
+        },
+        {
+          "Item A12.3": "Séquence d'Escalade",
+          "Rubrique": "procédure",
+          "Contenu": "Face à un risque excessif accepté : 1. documenter le constat ; 2. en discuter avec la direction ; 3. si le désaccord persiste, informer le Conseil. Le RAI ne se contente pas d'entériner la position de la direction."
+        },
+        {
+          "Item A12.4": "Système de Suivi",
+          "Rubrique": "exigence norme",
+          "Contenu": "Un système de suivi (tableur, base de données, outil dédié) permet de piloter les plans d'action et de communiquer leur état d'avancement au Conseil et à la direction générale (Norme 15.2)."
+        },
+        {
+          "Item A12.5": "Communication des Résultats",
+          "Rubrique": "norme",
+          "Contenu": "Les résultats sont communiqués aux parties concernées avec les conclusions, les recommandations et les plans d'action (Norme 11.3, Communication des résultats), ce qui permet au Conseil d'exercer sa supervision."
+        }
+      ]
+    },
+    {
+      "Sub-item A13": "Pièges et Zones Grises du Modèle",
+      "Items": [
+        {
+          "Item A13.1": "Confusion des Lignes",
+          "Rubrique": "erreur",
+          "Contenu": "Erreur classique : croire que l'audit interne fait partie de la gestion opérationnelle des risques. Il est la troisième ligne, distincte de la direction, et assumer des décisions managériales compromet son objectivité.\n\nConfondre deuxième ligne et audit est une autre erreur fréquente."
+        },
+        {
+          "Item A13.2": "Missions de Conseil",
+          "Rubrique": "point clé",
+          "Contenu": "L'audit peut fournir des conseils sans prendre de décisions de gestion. L'objectivité est présumée altérée s'il évalue, dans les 12 mois, une activité dont il avait la responsabilité (Norme 2.2).\n\nLa direction conserve toujours la décision finale."
+        },
+        {
+          "Item A13.3": "Petites Structures",
+          "Rubrique": "tenant et aboutissants",
+          "Contenu": "Dans une petite organisation, une même personne peut cumuler première et deuxième lignes. Le Modèle admet cette souplesse, mais l'audit doit rester indépendant et ne pas porter de responsabilités de gestion des risques."
+        },
+        {
+          "Item A13.4": "Audit Externalisé",
+          "Rubrique": "point clé",
+          "Contenu": "Si tout ou partie de l'audit est externalisé, le RAI reste responsable de la fonction et de la supervision des missions. Le prestataire doit respecter les Normes et l'indépendance, et le contrat doit garantir l'accès."
+        },
+        {
+          "Item A13.5": "Contexte de Groupe",
+          "Rubrique": "tenant et aboutissants",
+          "Contenu": "Dans un groupe, plusieurs fonctions d'audit peuvent coexister. Le Modèle s'applique à chaque niveau ; la coordination passe par le responsable de l'audit groupe, sans confondre les responsabilités de chaque entité."
+        }
+      ]
+    },
+    {
+      "Sub-item A14": "Illustration pour l'Auditeur Senior : le Risque de Crédit",
+      "Items": [
+        {
+          "Item A14.1": "Répartition des Rôles",
+          "Rubrique": "étude de cas",
+          "Contenu": "Dans une banque, le directeur des crédits (1re ligne) octroie les prêts. La fonction de contrôle des risques de crédit (2e ligne) fixe les limites et surveille les dépassements.\n\nL'audit interne (3e ligne) évalue indépendamment l'adéquation et l'efficacité du dispositif et en rend compte au Conseil."
+        },
+        {
+          "Item A14.2": "Réaction de l'Audit",
+          "Rubrique": "illustration",
+          "Contenu": "Face à des dépassements de limites non traités, l'audit émet un constat et une recommandation. Il n'approuve ni ne refuse les crédits : la direction corrige ses pratiques.\n\nSi elle accepte durablement un risque excessif, le RAI applique la Norme 11.5 et alerte le Conseil."
+        },
+        {
+          "Item A14.3": "Cas de la Caisse",
+          "Rubrique": "étude de cas",
+          "Contenu": "Dans une filiale, le caissier et le chef comptable (1re ligne) appliquent les arrêtés de caisse. Le contrôle de gestion (2e ligne) suit les écarts.\n\nL'audit (3e ligne) teste de manière indépendante la fiabilité du dispositif et rend compte au Conseil."
+        },
+        {
+          "Item A14.4": "Cas de Conflit",
+          "Rubrique": "étude de cas",
+          "Contenu": "Le directeur financier demande à l'audit de valider un nouveau processus qu'il a conçu. L'audit peut conseiller sur les contrôles à prévoir, mais ne l'approuve pas.\n\nIl l'évaluera ensuite de manière indépendante, afin de préserver son objectivité."
+        },
+        {
+          "Item A14.5": "Questions de l'Auditeur Senior",
+          "Rubrique": "procédure",
+          "Contenu": "Questions clés : qui possède le risque ? qui le surveille ? qui l'évalue de façon indépendante ? À qui l'audit rend-il compte ? Les rôles sont-ils documentés et connus de tous ?"
+        },
+        {
+          "Item A14.6": "Audit de Gouvernance",
+          "Rubrique": "illustration",
+          "Contenu": "Un audit de gouvernance peut évaluer si les rôles des trois lignes sont clairs, documentés et alignés sur la charte. Constats typiques : chevauchement entre deuxième ligne et audit, ou absence de rapport direct de l'audit au Conseil."
+        }
+      ]
+    },
+    {
+      "Sub-item A15": "Synthèse et Astuces pour l'Examen CIA",
+      "Items": [
+        {
+          "Item A15.1": "Tableau de Mémorisation",
+          "Rubrique": "à retenir",
+          "Contenu": "Conseil : redevabilité et supervision. 1re ligne : propriété et gestion des risques. 2e ligne : expertise, soutien et remise en question. 3e ligne : assurance indépendante et conseil. Prestataires externes : hors des trois lignes."
+        },
+        {
+          "Item A15.2": "Réflexes de Réponse",
+          "Rubrique": "Astuces pour l'examen",
+          "Contenu": "Si la question demande qui est responsable de la gestion d'un risque, répondez la direction (1re ligne). Si elle évoque l'assurance indépendante au Conseil, répondez l'audit interne.\n\nRejetez toute option où l'audit décide, met en œuvre ou approuve des contrôles à la place de la direction."
+        },
+        {
+          "Item A15.3": "Pièges Fréquents",
+          "Rubrique": "erreur",
+          "Contenu": "Pièges : donner à l'audit un rôle de décision ; placer l'audit dans la direction ; croire que les prestataires externes forment une ligne ; oublier que le Conseil n'est pas une ligne. Relisez toujours la formulation précise de la question."
+        },
+        {
+          "Item A15.4": "Mots-Clés à Repérer",
+          "Rubrique": "Astuces pour l'examen",
+          "Contenu": "« Indépendant et objectif » = audit. « Propriétaire du risque » = 1re ligne. « Expertise, soutien, remise en question » = 2e ligne. « Redevabilité » = organe de gouvernance. « Création de valeur » = principe 6."
+        },
+        {
+          "Item A15.5": "Méthode d'Élimination",
+          "Rubrique": "Astuces pour l'examen",
+          "Contenu": "Question type : quel rôle relève de la deuxième ligne ? Éliminez d'abord les réponses d'exécution opérationnelle (1re ligne), puis celles d'assurance indépendante (3e ligne), puis celles de supervision du Conseil."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "Collecte documentaire": "Première étape d’E-audit pro : la collecte documentaire. Avant même de rencontrer l’audité, vous générez la liste complète des pièces à demander, comme le manuel de procédures de caisse, les brouillards ou les procès-verbaux d’inventaire. Fini les oublis sur le terrain : votre demande de documents est prête en quelques secondes."
+  },
+  {
+    "Questionnaire de prise de connaissance": "Deuxième étape : le questionnaire de prise de connaissance. E-audit pro formule immédiatement les bonnes questions à poser aux opérationnels pour comprendre les plafonds d’encaisse, les accès au coffre et la séparation des tâches avant d’aller sur le terrain. Vous partez avec une trame structurée, sans jamais subir la page blanche."
+  },
+  {
+    "Cartographie des processus": "Troisième étape : la cartographie des processus. Le logiciel découpe votre périmètre de bout en bout, du cycle trésorerie jusqu’aux sous-processus et opérations élémentaires comme l’ouverture du coffre ou la remise en banque. Ainsi, toute votre équipe d’audit partage exactement le même référentiel opérationnel."
+  },
+  {
+    "Cartographie des risques": "Quatrième étape, conforme à la norme treize point deux : la cartographie des risques. Pour chaque tâche clé, E-audit pro identifie les risques, évalue leur probabilité et leur impact, et affiche une criticité en couleurs du vert au rouge. Vous visualisez en un coup d’œil où concentrer vos efforts."
+  },
+  {
+    "Référentiel de contrôle interne": "Cinquième étape : le référentiel de contrôle interne. Pour chaque opération du processus, le logiciel aligne automatiquement l’objectif de contrôle, le risque couvert et les contrôles clés attendus. Vous disposez instantanément d’un référentiel complet et rigoureux, sans aucune recherche fastidieuse."
+  },
+  {
+    "Rapport d’orientation": "Sixième étape : le rapport d’orientation. E-audit pro synthétise noir sur blanc les objectifs généraux et spécifiques de la mission ainsi que les zones prioritaires retenues. Votre mission est clairement cadrée et validée avant même le démarrage des travaux sur le terrain."
+  },
+  {
+    "Programme de travail": "Septième étape, norme treize point six : le programme de travail. Chaque point de contrôle est directement relié au risque correspondant, à la vérification à effectuer et aux documents probants à collecter. Vous obtenez en quelques secondes un programme complet, entièrement tourné vers les risques."
+  },
+  {
+    "Feuille de couverture": "Passons à la phase de réalisation avec la feuille de couverture, norme quatorze point six. C’est ici que le test se calcule automatiquement : écart entre solde physique et théorique, assertion concernée, pointage des contrôles et conclusion. Vous repérez immédiatement les opérations satisfaisantes et les anomalies critiques."
+  },
+  {
+    "FRAP": "En phase de conclusion, place à la FRAP, norme quatorze point trois. À partir de l’anomalie relevée lors de vos tests, E-audit pro rédige automatiquement l’intitulé, le constat chiffré, les causes, les conséquences et la recommandation. Une feuille de révélation complète est prête en quelques secondes."
+  },
+  {
+    "Synthèse des FRAP": "Dixième étape, norme quatorze point deux : la synthèse des FRAP. Toutes les feuilles d’anomalies de votre mission sont consolidées dans un tableau unique hiérarchisé par criticité. Vous bénéficiez d’une vision panoramique claire avant même d’entamer la rédaction du rapport."
+  },
+  {
+    "Rapport provisoire": "Onzième étape, norme quatorze point cinq : le rapport provisoire. Le logiciel assemble intitulé, observation, constat, risque et recommandation, tout en intégrant une colonne dédiée aux réponses et plans d’action de l’audité. Votre document est prêt à être transmis pour contradiction."
+  },
+  {
+    "Réunion de clôture": "Douzième étape, norme onze point trois : la réunion de clôture. E-audit pro prépare le support structuré qui présente chaque constat clé et permet de consigner les validations ou objections des responsables audités. Votre réunion de restitution se déroule dans la sérénité."
+  },
+  {
+    "Rapport final": "Treizième étape, norme quinze point un : le rapport final. Il reprend automatiquement le rapport provisoire enrichi des réponses définitives, des responsables désignés et des échéances retenues. Zéro ressaisie entre la version provisoire et le rapport définitif exportable en Word ou PDF."
+  },
+  {
+    "Suivi des recos": "Dernière étape d’E-audit pro, norme quinze point deux : le suivi des recommandations. Le tableau de bord de mise en œuvre est créé automatiquement à partir du rapport final, avec responsables, délais et statuts d’avancement, pour qu’aucune recommandation ne tombe dans l’oubli."
+  },
+  {
+    "Évaluer le dispositif de maîtrise des risques": "Première étape avec E-cartographie : vous évaluez le dispositif de maîtrise des risques déjà en place dans l’entité. En notant les contrôles existants face à chaque menace opérationnelle, vous posez un diagnostic clair et objectif, risque par risque."
+  },
+  {
+    "Calculer la criticité": "Deuxième étape : le calcul automatique de la criticité. À partir de vos cotations de probabilité et d’impact, E-cartographie exécute immédiatement la matrice de criticité nette et élimine tous les calculs manuels fastidieux."
+  },
+  {
+    "Générer la cartographie et le plan d’action": "Troisième étape : en une minute environ, le logiciel édite la cartographie complète des risques avec ses codes couleurs de criticité et son plan d’action associé, prêt à être partagé avec la direction."
+  },
+  {
+    "Générer le programme de travail": "Quatrième étape : E-cartographie transforme directement vos risques majeurs en programme de travail opérationnel. Chaque contrôle à réaliser est déduit des faiblesses identifiées, orientant vos auditeurs vers les vraies zones à risque."
+  },
+  {
+    "Importer votre cartographie Excel": "Passons à E-audit plan pour bâtir votre plan annuel. Vous disposez déjà d’une cartographie sous Excel ? Importez simplement votre fichier tel quel dans l’application, sans aucune ressaisie ni reformatage préalable."
+  },
+  {
+    "Coter et prioriser les risques": "E-audit plan cote et hiérarchise automatiquement l’ensemble des risques de votre organisation par ordre de priorité. Vous obtenez une justification chiffrée et objective pour chaque arbitrage devant le Comité d’Audit."
+  },
+  {
+    "Formuler le plan annuel d’audit": "En une minute au lieu d’un mois de préparation, E-audit plan formule votre plan annuel d’audit interne conformément à l’approche par les risques exigée par les normes internationales de l’IIA."
+  },
+  {
+    "Plan d’audit des risques critiques": "Enfin, vous générez un plan d’audit ciblé sur les risques critiques. Vos équipes concentrent immédiatement leurs ressources là où les anomalies financières ou opérationnelles ont la plus forte probabilité de survenir."
+  },
+  {
+    "Design": "Dans E-revision, la phase de planification commence par le Design des contrôles. Vous vérifiez si les procédures comptables en place sont correctement conçues pour prévenir les erreurs, avec une conclusion claire par sous-processus."
+  },
+  {
+    "Implémentation": "Deuxième étape : l’implémentation. Sur la base de pièces justificatives réelles, vous testez si les contrôles conçus fonctionnent effectivement au quotidien, en cohérence directe avec votre évaluation du Design."
+  },
+  {
+    "Évaluation du risque": "Troisième étape : l’évaluation du risque comptable. Les anomalies potentielles de chaque cycle sont cotées sur une matrice à quatre niveaux afin de cibler prioritairement les comptes les plus sensibles."
+  },
+  {
+    "Matrice de contrôle des comptes": "Quatrième étape : la matrice de contrôle des comptes. E-revision adapte automatiquement l’étendue de votre programme selon le niveau de risque R1, R2 ou R3 : plus le risque est élevé, plus le nombre d’assertions testées s’intensifie."
+  },
+  {
+    "Lead balance et leadsheet": "En revue analytique, vous importez simplement vos balances N et N moins 1. E-revision génère automatiquement vos tableaux de Lead Balance et vos leadsheets SYSCOHADA révisés, sans aucun montage manuel sous tableur."
+  },
+  {
+    "Revue analytique générale": "Grâce à la revue analytique générale, vous analysez en quelques secondes les variations significatives entre exercices et identifiez immédiatement les soldes comptables qui méritent des tests substantifs approfondis."
+  },
+  {
+    "Trésorerie, Ventes, Stocks, Immobilisations": "Enfin, le programme de contrôle couvre vos cycles clés : trésorerie, ventes, stocks et immobilisations. Rapprochements bancaires, caisse, séparation des exercices ou valorisation des stocks : vos feuilles prêtes à l’emploi sont revues en temps réel par votre manager."
+  },
+  {
+    "Choisir le cycle et les risques": "Pour démarrer une campagne avec E-contrôle, vous sélectionnez simplement votre cycle opérationnel et vos risques au sein d’une bibliothèque de mille deux cents contrôles prêts à l’emploi, sans jamais partir d’une page blanche."
+  },
+  {
+    "Exécuter les contrôles de niveaux 1 et 2": "Vos collaborateurs exécutent ensuite les contrôles de premier niveau et de second niveau dans une interface unifiée. Toutes les vérifications quotidiennes ou mensuelles sont tracées avec régularité et preuves archivées."
+  },
+  {
+    "Rapport automatique": "À l’issue de vos campagnes, E-contrôle rédige automatiquement le rapport de surveillance permanente et vous permet de l’exporter immédiatement en format Word modifiable ou PDF figé."
+  },
+  {
+    "Tableau de bord et recommandations": "Enfin, le tableau de bord consolide vos indicateurs par agence, par mission et par contrôleur, tout en assurant le suivi automatique des recommandations pour garder la vue d’ensemble en temps réel."
+  },
+  {
+    "Partie 1": "La Partie 1 d’E-CIA exam porte sur les fondamentaux de l’audit interne. Grâce au cours synthétisé en français et aux mille questions-réponses commentées, vous assimilez l’essentiel rapidement et mesurez vos progrès à chaque session."
+  },
+  {
+    "Partie 2": "La Partie 2 vous plonge dans la pratique opérationnelle de l’audit interne : planification, conduite des travaux et communication des résultats. Entraînez-vous avec mille questions-réponses dans les conditions réelles de l’épreuve."
+  },
+  {
+    "Partie 3": "La Partie 3 couvre les connaissances de gestion des affaires et de systèmes d’information indispensables à l’auditeur interne. Toujours en français avec mille questions-réponses ciblées, pour décrocher votre certification dès le premier essai."
+  }
+]

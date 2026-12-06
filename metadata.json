@@ -1,0 +1,6 @@
+{
+  "name": "E-audit — Manuel de Formation Interactif",
+  "description": "Guide d'onboarding et sommaire interactif du manuel de formation de la suite E-audit : logiciels, phases de mission, commandes, paramètres et livrables.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

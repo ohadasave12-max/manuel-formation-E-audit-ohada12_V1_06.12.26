@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_name": "e-audit-elearning-module",
+  "schema_version": "1.0.0",
+  "description": "Format JSON réutilisable pour exporter les pages et sous-pages de la plateforme E-audit (Page Hero, Cours, FAQ, Études de cas, Interface) en scripts audio E-learning synchronisés aux slides.",
+  "arborescence_attendue": {
+    "racine": "Ressources logiciel /Module vidéo E-learning",
+    "convention_section": "<Nom de la Section>/",
+    "sous_dossiers": [
+      "scripts/ : fichiers .json contenant les métadonnées, la configuration TTS et la liste des slides avec script_audio et audio_nom_fichier",
+      "audio/ : fichiers .wav nommés exactement d'après le titre de la page, sous-page ou section liée (et sous-dossier audio/etapes/ pour les sous-pages explorateur)"
+    ],
+    "miroir_web_public": "/public/audio/<section_slug>/"
+  },
+  "champs_racine": {
+    "titre": "Titre complet du module E-learning",
+    "version": "1.0",
+    "section": "Identifiant technique de la section (ex: page-hero, cours-suite, faq)",
+    "section_label": "Nom affiché du dossier de section (ex: Page Hero)",
+    "description": "Objectif pédagogique et contexte du module",
+    "dossier_scripts": "Chemin relatif vers le dossier scripts/",
+    "dossier_audio": "Chemin relatif vers le dossier audio/",
+    "dossier_public_web": "Chemin URL servi par Vite (/audio/...)",
+    "audio_config": {
+      "model_prefere": "gemini-3.8-flash-tts",
+      "model_fallback": ["gemini-3.8-flash-lite-tts", "gemini-2.5-flash-preview-tts"],
+      "voice_name": "Zephyr",
+      "style": "Présentation démo client professionnelle en français",
+      "format": "wav",
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "bits_per_sample": 16
+    },
+    "total_slides": 0,
+    "slides": [
+      {
+        "numero": 1,
+        "id": "identifiant-unique-slide",
+        "code": "CODE-01",
+        "parent_slide_id": "optionnel pour les sous-pages",
+        "parent_page_titre": "optionnel pour les sous-pages",
+        "phase": "optionnel (ex: Phase de préparation)",
+        "norme": "optionnel (ex: Norme 13.2)",
+        "page_titre": "Titre exact de la page ou sous-page liée",
+        "headline": "Accroche principale affichée sur la slide",
+        "categorie": "Catégorie ou étiquette métier",
+        "duree_cible_secondes": 30,
+        "audio_nom_fichier": "<Titre exact>.wav",
+        "audio_sous_dossier": "optionnel (ex: etapes)",
+        "script_audio": "Texte oral naturel destiné à la synthèse vocale (sans syntaxe markdown).",
+        "points_cles_demo": ["Point clé 1", "Point clé 2"]
+      }
+    ]
+  }
+}
