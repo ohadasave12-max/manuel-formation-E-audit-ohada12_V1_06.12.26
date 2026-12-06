@@ -38,6 +38,7 @@ export function GeminiLiveDock() {
     clearTranscripts,
     panelExpanded,
     setPanelExpanded,
+    lastToolActivity,
     reconnectSession,
     sendTextPrompt,
   } = useGeminiLive();
@@ -208,6 +209,15 @@ export function GeminiLiveDock() {
                 {visionEnabled ? 'Écran visible' : 'Audio seul'}
               </span>
             </div>
+
+            {lastToolActivity && (
+              <div className="flex items-center justify-between gap-2 rounded-md border border-slate-200 bg-slate-900 px-2.5 py-1 text-[10px] font-mono text-slate-100">
+                <span className="truncate">MCP · {lastToolActivity.name}</span>
+                <span className="shrink-0 text-slate-400 tabular-nums">
+                  {lastToolActivity.timeLabel}
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Error Banner */}

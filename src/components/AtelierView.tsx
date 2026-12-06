@@ -1,14 +1,25 @@
 import { useMemo, useState } from 'react';
-import { Check, Copy, Info, RotateCcw, SlidersHorizontal, Table2, Terminal } from 'lucide-react';
+import {
+  Check,
+  Copy,
+  Info,
+  MessageSquare,
+  RotateCcw,
+  SlidersHorizontal,
+  Terminal,
+} from 'lucide-react';
 import { ChapterId } from '../data/suiteData';
+import type { GeneratedCommand } from '../types/execution';
 import { CourseOverviewCard } from './CourseOverviewCard';
 import { CourseSlideItem, CourseSlideWindow } from './CourseSlideWindow';
+import { CommandExecutionView } from './execution/CommandExecutionView';
 
 interface AtelierViewProps {
   onSelectChapter: (id: ChapterId) => void;
   onMarkCompleted: (id: ChapterId) => void;
   onToggleComplete: (id: ChapterId) => void;
   isCompleted: boolean;
+  isDark?: boolean;
   slideOpen: boolean;
   activeSlideIndex: number;
   onOpenSlide: (index: number) => void;
@@ -249,11 +260,212 @@ interface ExplainedLine {
   meaning: string;
 }
 
+interface CommandBuilderState {
+  scenario: ScenarioKind;
+  processus: string;
+  selectedColumns: string[];
+  nbLignes: string;
+  ctrX: string;
+  natureTest: NatureTestOption;
+  router: RouterMode;
+  demo: boolean;
+  revue: boolean;
+  methodo: boolean;
+  directive: string;
+  customVar1Label: string;
+  customVar1Value: string;
+  customVar2Label: string;
+  customVar2Value: string;
+  frapAnomalie: string;
+  frapConstat: string;
+}
+
+function buildCommandFromState(cfg: CommandBuilderState): {
+  commandText: string;
+  explainedLines: ExplainedLine[];
+} {
+  const lines: ExplainedLine[] = [];
+
+  if (cfg.scenario === 'cartographie') {
+    lines.push({
+      line: '[Command] = /Cartographie des risques',
+      meaning:
+        'Demande au module E-Cartographie de générer une cartographie des risques selon la Norme 13.2.',
+    });
+  } else if (cfg.scenario === 'programme') {
+    lines.push({
+      line: '[Command] = Programme de travail',
+      meaning: 'Active la génération du programme de vérifications terrain conforme à la Norme 13.6.',
+    });
+  } else if (cfg.scenario === 'couverture') {
+    lines.push({
+      line: '[Command] = Couverture',
+      meaning:
+        'Prépare une feuille de couverture (feuille de test) reliant pièces, écarts, assertions et conclusions.',
+    });
+  } else if (cfg.scenario === 'frap') {
+    lines.push({
+      line: '[Command] = /Frap',
+      meaning:
+        'Rédige une Feuille de Révélation et d’Analyse de Problème structurée selon la Norme 14.3.',
+    });
+  } else if (cfg.scenario === 'design_dd155') {
+    lines.push({
+      line: '[Command] = Etape de revision',
+      meaning: 'Lance la phase Planification d’E-révision pour évaluer la conception du contrôle interne.',
+    });
+    lines.push({
+      line: '[Etape] = Design\n[Ref] = DD155',
+      meaning:
+        'Vérifie d’abord si la procédure théorique est bien conçue avant de passer à l’Implémentation.',
+    });
+  } else if (cfg.scenario === 'revision_cc145') {
+    lines.push({
+      line: '[Command] = /feuille couverture',
+      meaning: 'Ouvre le modèle de révision des comptes E-Audit Révision.',
+    });
+    lines.push({
+      line: '[test] = CC145\n[reference] = Valorisation en CUMP',
+      meaning: 'Sélectionne le test normalisé CC145 du cycle Stocks (Coût Unitaire Moyen Pondéré).',
+    });
+  } else {
+    lines.push({
+      line: '[Command] = /feuille couverture',
+      meaning: 'Ouvre le modèle de révision des comptes E-Audit Révision.',
+    });
+    lines.push({
+      line: '[test] = DD040',
+      meaning: 'Sélectionne le test normalisé DD040 (Tableau des mouvements d’immobilisations).',
+    });
+  }
+
+  lines.push({
+    line: `[Processus] = ${cfg.processus || 'Sécurité trésorerie caisse'}`,
+    meaning: 'Cible exactement ce cycle ou processus métier dans le référentiel de contrôles.',
+  });
+
+  if (cfg.scenario === 'frap') {
+    lines.push({
+      line: '[Assertion] = validité, formalisation',
+      meaning: 'Relie l’anomalie aux assertions comptables ou de contrôle interne touchées.',
+    });
+    lines.push({
+      line: `[Anomalie] = ${cfg.frapAnomalie}`,
+      meaning: 'Résume la défaillance constatée pour orienter la formulation du problème.',
+    });
+    lines.push({
+      line: `[Constat] = ${cfg.frapConstat}`,
+      meaning: 'Fournit les faits mesurés et la période exacte sur lesquels E-audit bâtit la recommandation.',
+    });
+  } else if (
+    cfg.scenario === 'couverture' ||
+    cfg.scenario === 'revision_dd040' ||
+    cfg.scenario === 'revision_cc145'
+  ) {
+    lines.push({
+      line: `[Modele de test] = ${cfg.selectedColumns.join(', ')}`,
+      meaning: 'Impose les colonnes de données de gauche avant le calcul automatique de la colonne Écart.',
+    });
+    lines.push({
+      line: `[Nature de test] = ${cfg.natureTest}`,
+      meaning:
+        cfg.natureTest === 'Mouvement'
+          ? 'Active la formule automatique (D) = (A) + (B) - (C) puis Écart = (D) - (E).'
+          : cfg.natureTest === 'Rapprochement'
+            ? 'Calcule automatiquement l’Écart entre le solde comptable et la pièce justificative.'
+            : `Applique le schéma de contrôle arithmétique propre au test de type ${cfg.natureTest}.`,
+    });
+    lines.push({
+      line: `[CTR X] = ${cfg.ctrX}`,
+      meaning:
+        cfg.ctrX === 'contrôle'
+          ? 'Affiche l’intitulé complet de chaque contrôle en en-tête des colonnes de pointage.'
+          : `Prépare ${cfg.ctrX} colonnes de pointage (+, -, N/A) avant la Description et la Conclusion.`,
+    });
+  } else {
+    lines.push({
+      line: `[Modele] : ${cfg.selectedColumns.join(', ')}`,
+      meaning: 'Construit les en-têtes rouge bordeaux du tableau exactement dans cet ordre.',
+    });
+  }
+
+  if (cfg.router === 'Document') {
+    lines.push({
+      line: '[Document] = activate\n[Router] = Document',
+      meaning:
+        'Mode Document (max 2 documents, < 100 lignes Excel, < 5 pages Word/PDF) : exploite vos pièces jointes dans le Chat.',
+    });
+  } else if (cfg.router === 'Database') {
+    lines.push({
+      line: '[Database] = activate\n[Router] = Database',
+      meaning:
+        'Mode Database : connecte l’étape à de multiples documents volumineux déjà enregistrés dans votre espace Database.',
+    });
+  }
+
+  if (cfg.customVar1Label.trim() && cfg.customVar1Value.trim()) {
+    lines.push({
+      line: `[${cfg.customVar1Label.trim()}] = ${cfg.customVar1Value.trim()}`,
+      meaning: 'Variable personnalisée n° 1 ajoutée grâce au Mode Avancé.',
+    });
+  }
+
+  if (cfg.customVar2Label.trim() && cfg.customVar2Value.trim()) {
+    lines.push({
+      line: `[${cfg.customVar2Label.trim()}] = ${cfg.customVar2Value.trim()}`,
+      meaning: 'Variable personnalisée n° 2 ajoutée grâce au Mode Avancé.',
+    });
+  }
+
+  if (cfg.directive.trim()) {
+    lines.push({
+      line: `[Directive] = ${cfg.directive.trim()}`,
+      meaning: 'Oriente la sélection des contrôles ou la rédaction selon votre consigne prioritaire.',
+    });
+  }
+
+  if (cfg.demo) {
+    lines.push({
+      line: '[Demo] = Activate',
+      meaning:
+        'Remplit le tableau avec des exemples réalistes (cas conformes et anomalies) pour tester ou former.',
+    });
+  }
+
+  if (cfg.revue) {
+    lines.push({
+      line: '[Revue] = Activate',
+      meaning:
+        'Vérifie la cohérence entre Écart, Assertion, pointages (+ / -) et Conclusion avant revue manager.',
+    });
+  }
+
+  if (cfg.methodo) {
+    lines.push({
+      line: '[Methodo audit] : Activate',
+      meaning: 'Explique en 4 étapes la méthodologie manuelle et les repères CRIPP / IFACI.',
+    });
+  }
+
+  if (cfg.scenario !== 'frap') {
+    lines.push({
+      line: `[Nb de lignes] = ${cfg.nbLignes}`,
+      meaning: `Fixe la taille du tableau généré à ${cfg.nbLignes} lignes de travail.`,
+    });
+  }
+
+  return {
+    commandText: lines.map((l) => l.line).join('\n'),
+    explainedLines: lines,
+  };
+}
+
 export function AtelierView({
   onSelectChapter,
   onMarkCompleted,
   onToggleComplete,
   isCompleted,
+  isDark = false,
   slideOpen,
   activeSlideIndex,
   onOpenSlide,
@@ -336,190 +548,84 @@ export function AtelierView({
     }
   };
 
-  const { commandText, explainedLines } = useMemo(() => {
-    const lines: ExplainedLine[] = [];
+  const { commandText, explainedLines } = useMemo(
+    () =>
+      buildCommandFromState({
+        scenario,
+        processus,
+        selectedColumns,
+        nbLignes,
+        ctrX,
+        natureTest,
+        router,
+        demo,
+        revue,
+        methodo,
+        directive,
+        customVar1Label,
+        customVar1Value,
+        customVar2Label,
+        customVar2Value,
+        frapAnomalie,
+        frapConstat,
+      }),
+    [
+      scenario,
+      processus,
+      selectedColumns,
+      nbLignes,
+      ctrX,
+      natureTest,
+      router,
+      demo,
+      revue,
+      methodo,
+      directive,
+      customVar1Label,
+      customVar1Value,
+      customVar2Label,
+      customVar2Value,
+      frapAnomalie,
+      frapConstat,
+    ]
+  );
 
-    if (scenario === 'cartographie') {
-      lines.push({
-        line: '[Command] = /Cartographie des risques',
-        meaning: 'Demande au module E-Cartographie de générer une cartographie des risques selon la Norme 13.2.',
-      });
-    } else if (scenario === 'programme') {
-      lines.push({
-        line: '[Command] = Programme de travail',
-        meaning: 'Active la génération du programme de vérifications terrain conforme à la Norme 13.6.',
-      });
-    } else if (scenario === 'couverture') {
-      lines.push({
-        line: '[Command] = Couverture',
-        meaning: 'Prépare une feuille de couverture (feuille de test) reliant pièces, écarts, assertions et conclusions.',
-      });
-    } else if (scenario === 'frap') {
-      lines.push({
-        line: '[Command] = /Frap',
-        meaning: 'Rédige une Feuille de Révélation et d’Analyse de Problème structurée selon la Norme 14.3.',
-      });
-    } else if (scenario === 'design_dd155') {
-      lines.push({
-        line: '[Command] = Etape de revision',
-        meaning: 'Lance la phase Planification d’E-révision pour évaluer la conception du contrôle interne.',
-      });
-      lines.push({
-        line: '[Etape] = Design\n[Ref] = DD155',
-        meaning: 'Vérifie d’abord si la procédure théorique est bien conçue avant de passer à l’Implémentation.',
-      });
-    } else if (scenario === 'revision_cc145') {
-      lines.push({
-        line: '[Command] = /feuille couverture',
-        meaning: 'Ouvre le modèle de révision des comptes E-Audit Révision.',
-      });
-      lines.push({
-        line: '[test] = CC145\n[reference] = Valorisation en CUMP',
-        meaning: 'Sélectionne le test normalisé CC145 du cycle Stocks (Coût Unitaire Moyen Pondéré).',
-      });
-    } else {
-      lines.push({
-        line: '[Command] = /feuille couverture',
-        meaning: 'Ouvre le modèle de révision des comptes E-Audit Révision.',
-      });
-      lines.push({
-        line: '[test] = DD040',
-        meaning: 'Sélectionne le test normalisé DD040 (Tableau des mouvements d’immobilisations).',
-      });
-    }
+  const executionCommands: GeneratedCommand[] = useMemo(() => {
+    const activeItem: GeneratedCommand = {
+      stepId: 'builder-active',
+      title: `Constructeur (${processus || scenario})`,
+      commandText,
+    };
 
-    lines.push({
-      line: `[Processus] = ${processus || 'Sécurité trésorerie caisse'}`,
-      meaning: 'Cible exactement ce cycle ou processus métier dans le référentiel de contrôles.',
+    const presetItems: GeneratedCommand[] = PRESETS.map((p) => {
+      const built = buildCommandFromState({
+        scenario: p.scenario,
+        processus: p.processus,
+        selectedColumns: p.columns,
+        nbLignes: p.nbLignes,
+        ctrX: p.ctrX,
+        natureTest: p.natureTest,
+        router: p.router,
+        demo: p.demo,
+        revue: p.revue,
+        methodo: p.methodo,
+        directive: p.directive,
+        customVar1Label: p.customVar1Label ?? '',
+        customVar1Value: p.customVar1Value ?? '',
+        customVar2Label: p.customVar2Label ?? '',
+        customVar2Value: p.customVar2Value ?? '',
+        frapAnomalie: p.frapAnomalie ?? 'Anomalie relevée',
+        frapConstat: p.frapConstat ?? 'Constat factuel documenté',
+      });
+      return {
+        stepId: p.id,
+        title: p.label,
+        commandText: built.commandText,
+      };
     });
 
-    if (scenario === 'frap') {
-      lines.push({
-        line: '[Assertion] = validité, formalisation',
-        meaning: 'Relie l’anomalie aux assertions comptables ou de contrôle interne touchées.',
-      });
-      lines.push({
-        line: `[Anomalie] = ${frapAnomalie}`,
-        meaning: 'Résume la défaillance constatée pour orienter la formulation du problème.',
-      });
-      lines.push({
-        line: `[Constat] = ${frapConstat}`,
-        meaning: 'Fournit les faits mesurés et la période exacte sur lesquels E-audit bâtit la recommandation.',
-      });
-    } else if (scenario === 'couverture' || scenario === 'revision_dd040' || scenario === 'revision_cc145') {
-      lines.push({
-        line: `[Modele de test] = ${selectedColumns.join(', ')}`,
-        meaning: 'Impose les colonnes de données de gauche avant le calcul automatique de la colonne Écart.',
-      });
-      lines.push({
-        line: `[Nature de test] = ${natureTest}`,
-        meaning:
-          natureTest === 'Mouvement'
-            ? 'Active la formule automatique (D) = (A) + (B) - (C) puis Écart = (D) - (E).'
-            : natureTest === 'Rapprochement'
-              ? 'Calcule automatiquement l’Écart entre le solde comptable et la pièce justificative.'
-              : `Applique le schéma de contrôle arithmétique propre au test de type ${natureTest}.`,
-      });
-      lines.push({
-        line: `[CTR X] = ${ctrX}`,
-        meaning:
-          ctrX === 'contrôle'
-            ? 'Affiche l’intitulé complet de chaque contrôle en en-tête des colonnes de pointage.'
-            : `Prépare ${ctrX} colonnes de pointage (+, -, N/A) avant la Description et la Conclusion.`,
-      });
-    } else {
-      lines.push({
-        line: `[Modele] : ${selectedColumns.join(', ')}`,
-        meaning: 'Construit les en-têtes rouge bordeaux du tableau exactement dans cet ordre.',
-      });
-    }
-
-    if (router === 'Document') {
-      lines.push({
-        line: '[Document] = activate\n[Router] = Document',
-        meaning:
-          'Mode Document (max 2 documents, < 100 lignes Excel, < 5 pages Word/PDF) : exploite vos pièces jointes dans le Chat.',
-      });
-    } else if (router === 'Database') {
-      lines.push({
-        line: '[Database] = activate\n[Router] = Database',
-        meaning:
-          'Mode Database : connecte l’étape à de multiples documents volumineux déjà enregistrés dans votre espace Database.',
-      });
-    }
-
-    if (customVar1Label.trim() && customVar1Value.trim()) {
-      lines.push({
-        line: `[${customVar1Label.trim()}] = ${customVar1Value.trim()}`,
-        meaning: 'Variable personnalisée n° 1 ajoutée grâce au Mode Avancé.',
-      });
-    }
-
-    if (customVar2Label.trim() && customVar2Value.trim()) {
-      lines.push({
-        line: `[${customVar2Label.trim()}] = ${customVar2Value.trim()}`,
-        meaning: 'Variable personnalisée n° 2 ajoutée grâce au Mode Avancé.',
-      });
-    }
-
-    if (directive.trim()) {
-      lines.push({
-        line: `[Directive] = ${directive.trim()}`,
-        meaning: 'Oriente la sélection des contrôles ou la rédaction selon votre consigne prioritaire.',
-      });
-    }
-
-    if (demo) {
-      lines.push({
-        line: '[Demo] = Activate',
-        meaning: 'Remplit le tableau avec des exemples réalistes (cas conformes et anomalies) pour tester ou former.',
-      });
-    }
-
-    if (revue) {
-      lines.push({
-        line: '[Revue] = Activate',
-        meaning: 'Vérifie la cohérence entre Écart, Assertion, pointages (+ / -) et Conclusion avant revue manager.',
-      });
-    }
-
-    if (methodo) {
-      lines.push({
-        line: '[Methodo audit] : Activate',
-        meaning: 'Explique en 4 étapes la méthodologie manuelle et les repères CRIPP / IFACI.',
-      });
-    }
-
-    if (scenario !== 'frap') {
-      lines.push({
-        line: `[Nb de lignes] = ${nbLignes}`,
-        meaning: `Fixe la taille du tableau généré à ${nbLignes} lignes de travail.`,
-      });
-    }
-
-    return {
-      commandText: lines.map((l) => l.line).join('\n'),
-      explainedLines: lines,
-    };
-  }, [
-    scenario,
-    processus,
-    selectedColumns,
-    nbLignes,
-    ctrX,
-    natureTest,
-    router,
-    demo,
-    revue,
-    methodo,
-    directive,
-    customVar1Label,
-    customVar1Value,
-    customVar2Label,
-    customVar2Value,
-    frapAnomalie,
-    frapConstat,
-  ]);
+    return [activeItem, ...presetItems];
+  }, [commandText, processus, scenario]);
 
   const handleCopy = async () => {
     try {
@@ -531,17 +637,13 @@ export function AtelierView({
     }
   };
 
-  const ctrCount = ctrX === 'contrôle' ? 3 : Number(ctrX);
-  const ctrHeaders =
-    ctrX === 'contrôle'
-      ? ['CTR 1 : Existance PV', 'CTR 2 : Double signature', 'CTR 3 : Accord BG']
-      : Array.from({ length: ctrCount }, (_, i) => `CTR ${i + 1}`);
-
   const slides: CourseSlideItem[] = [
     {
       id: 'atelier-builder',
       title: 'Constructeur de Commandes & Traduction en clair',
-      subtitle: 'Choisissez un cas pratique ou personnalisez vos paramètres puis passez à la Slide 2 pour voir le tableau',
+      subtitle:
+        'Choisissez un cas pratique ou personnalisez vos paramètres puis exécutez la commande dans la Slide 2 (Page intégrale Chat)',
+      keepMounted: true,
       content: (
         <div className="space-y-5">
           <div className="rounded-xl border border-slate-200 bg-white p-4">
@@ -836,23 +938,33 @@ export function AtelierView({
                     Commande prête pour le Chat E-audit
                   </h3>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#8B0000] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#700000] whitespace-nowrap shrink-0"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5" />
-                      <span>Copié</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>Copier</span>
-                    </>
-                  )}
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onChangeSlide(1)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#8B0000] px-3 py-1.5 text-xs font-semibold text-[#8B0000] transition-colors hover:bg-rose-50 whitespace-nowrap shrink-0"
+                  >
+                    <MessageSquare className="h-3.5 w-3.5" />
+                    <span>Exécuter dans le Chat</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#8B0000] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#700000] whitespace-nowrap shrink-0"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Copié</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Copier</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
 
               <pre className="overflow-x-auto rounded-lg bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100">
@@ -881,274 +993,19 @@ export function AtelierView({
       ),
     },
     {
-      id: 'atelier-apercu',
-      title: 'Aperçu simulé du livrable produit par E-audit',
-      subtitle: 'Visualisation en temps réel du tableau rouge bordeaux généré par votre commande',
+      id: 'atelier-chat-execution',
+      title: 'Page intégrale Chat — Atelier pratique (Exécution E-audit)',
+      subtitle:
+        'Exécutez vos commandes en direct : Menu Démarrer, workflows n8n, Menu Table (menu.js), Wide screen & assistance Gemini Live',
+      wideContent: true,
+      keepMounted: true,
       content: (
-        <div className="space-y-4">
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
-            <p className="text-xs font-semibold text-slate-700">Commande active :</p>
-            <pre className="mt-1.5 overflow-x-auto rounded-lg bg-slate-900 p-3 font-mono text-[11px] text-slate-100">
-              {commandText}
-            </pre>
-          </div>
-
-          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-3.5">
-              <div className="flex items-center gap-2">
-                <Table2 className="h-4 w-4 text-[#8B0000]" />
-                <h3 className="text-sm font-bold text-slate-900">
-                  Tableau généré dans E-audit
-                </h3>
-              </div>
-              <span className="text-xs text-slate-500 tabular-nums">
-                {scenario === 'frap' ? 'Fiche structurée Norme 14.3' : `${nbLignes} lignes demandées`}
-              </span>
-            </div>
-
-            <div className="overflow-x-auto p-4">
-              {scenario === 'couverture' ? (
-                <div className="space-y-3">
-                  <table className="w-full border-collapse text-left text-[11px]">
-                    <thead>
-                      <tr className="bg-[#8B0000] text-white">
-                        {selectedColumns.map((col) => (
-                          <th key={col} className="border border-[#700000] px-2.5 py-2 font-semibold whitespace-nowrap">
-                            {col}
-                          </th>
-                        ))}
-                        <th className="border border-[#700000] px-2.5 py-2 font-semibold">Écart</th>
-                        <th className="border border-[#700000] px-2.5 py-2 font-semibold">Assertion</th>
-                        {ctrHeaders.map((h) => (
-                          <th key={h} className="border border-[#700000] px-2.5 py-2 font-semibold whitespace-nowrap">
-                            {h}
-                          </th>
-                        ))}
-                        <th className="border border-[#700000] px-2.5 py-2 font-semibold">Description</th>
-                        <th className="border border-[#700000] px-2.5 py-2 font-semibold">Conclusion</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-200">
-                      <tr className="bg-white">
-                        <td className="border border-slate-200 px-2.5 py-2 tabular-nums">1</td>
-                        <td className="border border-slate-200 px-2.5 py-2 font-mono tabular-nums">571101</td>
-                        <td className="border border-slate-200 px-2.5 py-2">Siège Abidjan</td>
-                        <td className="border border-slate-200 px-2.5 py-2">Caisse Principale</td>
-                        <td className="border border-slate-200 px-2.5 py-2 tabular-nums">2 500 000</td>
-                        <td className="border border-slate-200 px-2.5 py-2 tabular-nums">
-                          {demo ? '2 500 000' : '—'}
-                        </td>
-                        <td className="border border-slate-200 px-2.5 py-2 font-semibold tabular-nums">
-                          {demo ? '0' : '—'}
-                        </td>
-                        <td className="border border-slate-200 px-2.5 py-2 text-slate-400">
-                          {demo ? '' : '—'}
-                        </td>
-                        {ctrHeaders.map((h) => (
-                          <td key={h} className="border border-slate-200 px-2.5 py-2 text-center font-bold text-emerald-700">
-                            {demo ? '+' : ''}
-                          </td>
-                        ))}
-                        <td className="border border-slate-200 px-2.5 py-2">
-                          {demo ? 'Solde conforme et PV signé' : 'En attente de test'}
-                        </td>
-                        <td className="border border-slate-200 px-2.5 py-2 font-semibold text-emerald-700">
-                          {demo ? 'Satisfaisant' : ''}
-                        </td>
-                      </tr>
-                      {demo && (
-                        <tr className="bg-rose-50/40">
-                          <td className="border border-slate-200 px-2.5 py-2 tabular-nums">2</td>
-                          <td className="border border-slate-200 px-2.5 py-2 font-mono tabular-nums">571102</td>
-                          <td className="border border-slate-200 px-2.5 py-2">Agence Cotonou</td>
-                          <td className="border border-slate-200 px-2.5 py-2">Caisse Dépenses</td>
-                          <td className="border border-slate-200 px-2.5 py-2 tabular-nums">150 000</td>
-                          <td className="border border-slate-200 px-2.5 py-2 tabular-nums">145 000</td>
-                          <td className="border border-slate-200 px-2.5 py-2 font-bold text-[#8B0000] tabular-nums">
-                            -5 000
-                          </td>
-                          <td className="border border-slate-200 px-2.5 py-2 font-medium text-[#8B0000]">
-                            Évaluation
-                          </td>
-                          {ctrHeaders.map((h, i) => (
-                            <td
-                              key={h}
-                              className={`border border-slate-200 px-2.5 py-2 text-center font-bold ${
-                                i === ctrHeaders.length - 1 ? 'text-[#8B0000]' : 'text-emerald-700'
-                              }`}
-                            >
-                              {i === ctrHeaders.length - 1 ? '-' : '+'}
-                            </td>
-                          ))}
-                          <td className="border border-slate-200 px-2.5 py-2">
-                            Manquant de caisse de 5 000 FCFA non justifié
-                          </td>
-                          <td className="border border-slate-200 px-2.5 py-2 font-semibold text-[#8B0000]">
-                            Non-satisfaisant
-                          </td>
-                        </tr>
-                      )}
-                    </tbody>
-                  </table>
-                  <p className="text-[11px] text-slate-600">
-                    Règle de contrôle automatique : lorsque l’Écart est égal à <strong className="text-slate-900">0</strong>,
-                    la colonne Assertion reste vide, tous les pointages CTR sont à <strong className="text-emerald-700">+</strong> et la Conclusion affiche <strong className="text-emerald-700">Satisfaisant</strong>.
-                  </p>
-                </div>
-              ) : scenario === 'revision_dd040' ? (
-                <div className="space-y-2">
-                  <div className="rounded bg-slate-100 px-3 py-1.5 font-mono text-[11px] font-semibold text-slate-800">
-                    Formule active : {natureTest} · (D) = (A) + (B) - (C) · Écart (F) = (D) - (E)
-                  </div>
-                  <table className="w-full border-collapse text-left text-[11px]">
-                    <thead>
-                      <tr className="bg-[#8B0000] text-white">
-                        <th className="border border-[#700000] px-2.5 py-2">Compte</th>
-                        <th className="border border-[#700000] px-2.5 py-2">Libellé</th>
-                        <th className="border border-[#700000] px-2.5 py-2">(A) Ouverture</th>
-                        <th className="border border-[#700000] px-2.5 py-2">(B) Acquisitions</th>
-                        <th className="border border-[#700000] px-2.5 py-2">(C) Cessions</th>
-                        <th className="border border-[#700000] px-2.5 py-2">(D) Théorique</th>
-                        <th className="border border-[#700000] px-2.5 py-2">(E) Clôture BG</th>
-                        <th className="border border-[#700000] px-2.5 py-2">(F) Écart</th>
-                        <th className="border border-[#700000] px-2.5 py-2">Conclusion</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-200">
-                      <tr>
-                        <td className="border border-slate-200 px-2.5 py-2 font-mono tabular-nums">215100</td>
-                        <td className="border border-slate-200 px-2.5 py-2">Matériel industriel</td>
-                        <td className="border border-slate-200 px-2.5 py-2 tabular-nums">45 000 000</td>
-                        <td className="border border-slate-200 px-2.5 py-2 tabular-nums">12 000 000</td>
-                        <td className="border border-slate-200 px-2.5 py-2 tabular-nums">2 000 000</td>
-                        <td className="border border-slate-200 px-2.5 py-2 font-semibold tabular-nums">55 000 000</td>
-                        <td className="border border-slate-200 px-2.5 py-2 tabular-nums">53 500 000</td>
-                        <td className="border border-slate-200 px-2.5 py-2 font-bold text-[#8B0000] tabular-nums">
-                          1 500 000
-                        </td>
-                        <td className="border border-slate-200 px-2.5 py-2 font-semibold text-[#8B0000]">
-                          Non-satisfaisant
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              ) : scenario === 'revision_cc145' ? (
-                <div className="space-y-2">
-                  <div className="rounded bg-slate-100 px-3 py-1.5 font-mono text-[11px] font-semibold text-slate-800">
-                    Cycle Stocks CC145 · Nature {natureTest} · Valorisation théorique = Qté × CUMP calculé
-                  </div>
-                  <table className="w-full border-collapse text-left text-[11px]">
-                    <thead>
-                      <tr className="bg-[#8B0000] text-white">
-                        <th className="border border-[#700000] px-2.5 py-2">Référence</th>
-                        <th className="border border-[#700000] px-2.5 py-2">Article</th>
-                        <th className="border border-[#700000] px-2.5 py-2">Qté</th>
-                        <th className="border border-[#700000] px-2.5 py-2">CUMP</th>
-                        <th className="border border-[#700000] px-2.5 py-2">Valo Théorique</th>
-                        <th className="border border-[#700000] px-2.5 py-2">Solde BG</th>
-                        <th className="border border-[#700000] px-2.5 py-2">Écart</th>
-                        <th className="border border-[#700000] px-2.5 py-2">Conclusion</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-200">
-                      <tr>
-                        <td className="border border-slate-200 px-2.5 py-2 font-mono tabular-nums">CC145-1</td>
-                        <td className="border border-slate-200 px-2.5 py-2">Stock Matières Premières A</td>
-                        <td className="border border-slate-200 px-2.5 py-2 tabular-nums">1 200</td>
-                        <td className="border border-slate-200 px-2.5 py-2 tabular-nums">4 500</td>
-                        <td className="border border-slate-200 px-2.5 py-2 font-semibold tabular-nums">5 400 000</td>
-                        <td className="border border-slate-200 px-2.5 py-2 tabular-nums">5 400 000</td>
-                        <td className="border border-slate-200 px-2.5 py-2 font-bold text-emerald-700 tabular-nums">0</td>
-                        <td className="border border-slate-200 px-2.5 py-2 font-semibold text-emerald-700">Satisfaisant</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              ) : scenario === 'frap' ? (
-                <table className="w-full border-collapse text-left text-xs">
-                  <thead>
-                    <tr className="bg-[#8B0000] text-white">
-                      <th className="w-44 border border-[#700000] px-3 py-2 font-semibold">Rubrique FRAP</th>
-                      <th className="border border-[#700000] px-3 py-2 font-semibold">Contenu généré</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200">
-                    <tr>
-                      <td className="border border-slate-200 px-3 py-2 font-semibold text-slate-900">Processus</td>
-                      <td className="border border-slate-200 px-3 py-2 text-slate-700">{processus}</td>
-                    </tr>
-                    <tr>
-                      <td className="border border-slate-200 px-3 py-2 font-semibold text-slate-900">
-                        Libellé de l’anomalie
-                      </td>
-                      <td className="border border-slate-200 px-3 py-2 font-semibold text-[#8B0000]">
-                        {frapAnomalie}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="border border-slate-200 px-3 py-2 font-semibold text-slate-900">
-                        Observation / Constat
-                      </td>
-                      <td className="border border-slate-200 px-3 py-2 text-slate-700">{frapConstat}</td>
-                    </tr>
-                    <tr>
-                      <td className="border border-slate-200 px-3 py-2 font-semibold text-slate-900">Risque</td>
-                      <td className="border border-slate-200 px-3 py-2 text-slate-700">
-                        {processus.toLowerCase().includes('caisse')
-                          ? 'Perte financière directe, détournement d’espèces non détecté ou défaillance du contrôle inopiné.'
-                          : 'Suspens anciens non apurés, erreurs bancaires non détectées ou fraude de trésorerie.'}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="border border-slate-200 px-3 py-2 font-semibold text-slate-900">Recommandation</td>
-                      <td className="border border-slate-200 px-3 py-2 text-slate-700">
-                        {processus.toLowerCase().includes('caisse')
-                          ? 'Procéder au remboursement ou à la régularisation immédiate de l’écart, puis instaurer un inventaire hebdomadaire signé contradictoirement.'
-                          : 'Instaurer un visa mensuel systématique du DAF avant le 10 du mois suivant avec archivage daté.'}
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              ) : (
-                <table className="w-full border-collapse text-left text-xs">
-                  <thead>
-                    <tr className="bg-[#8B0000] text-white">
-                      <th className="border border-[#700000] px-3 py-2 font-semibold">No</th>
-                      {selectedColumns.map((col) => (
-                        <th key={col} className="border border-[#700000] px-3 py-2 font-semibold">
-                          {col}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200">
-                    <tr>
-                      <td className="border border-slate-200 px-3 py-2 tabular-nums">1</td>
-                      {selectedColumns.map((col) => (
-                        <td key={col} className="border border-slate-200 px-3 py-2 text-slate-700">
-                          {col === 'Domaine' || col === 'Point de controle'
-                            ? `Contrôle ${processus}`
-                            : col === 'probabilité'
-                              ? '3'
-                              : col === 'impact'
-                                ? '4'
-                                : col === 'criticité'
-                                  ? '12'
-                                  : col === 'document'
-                                    ? 'PV d’inventaire signé, Brouillard de caisse'
-                                    : col === 'assertion'
-                                      ? 'Exhaustivité, Validité'
-                                      : `Contenu généré pour ${col}`}
-                        </td>
-                      ))}
-                    </tr>
-                  </tbody>
-                </table>
-              )}
-            </div>
-          </div>
-        </div>
+        <CommandExecutionView
+          commands={executionCommands}
+          n8nBaseUrl="https://2dl3ntnj.rpcld.co"
+          isDark={isDark}
+          onBackToCommands={() => onChangeSlide(0)}
+        />
       ),
     },
   ];

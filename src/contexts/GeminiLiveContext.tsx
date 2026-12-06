@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { domToCanvas } from 'modern-screenshot';
 import { useScreenRecorder } from './ScreenRecorderContext';
+import { triggerFileDownload } from '../utils/atelierTemplatesBridge';
 import { float32ToPcm16Base64, pcm16Base64ToFloat32 } from '../utils/pcmAudio';
 
 export type GeminiLiveModelProfile =
@@ -79,8 +80,10 @@ interface GeminiLiveContextValue {
   panelExpanded: boolean;
   setPanelExpanded: (expanded: boolean) => void;
 
+  lastToolActivity: { name: string; timeLabel: string } | null;
   reconnectSession: () => void;
   sendTextPrompt: (text: string) => void;
+  askGeminiDraftCommand: (topicOrDraft?: string) => void;
 }
 
 const MODEL_STORAGE_KEY = 'eaudit_gemini_live_model_v1';
@@ -115,7 +118,16 @@ function resolveScreenCaptureNode(): HTMLElement | null {
     document.querySelectorAll<HTMLElement>('[role="dialog"]:not([data-recorder-ignore="true"])')
   );
   if (dialogs.length > 0) {
-    return dialogs[dialogs.length - 1];
+    const activeDialog = dialogs[dialogs.length - 1];
+    const floatingMenu = document.getElementById('contextual-table-menu-advanced');
+    if (
+      floatingMenu &&
+      floatingMenu.style.display !== 'none' &&
+      !activeDialog.contains(floatingMenu)
+    ) {
+      return document.body;
+    }
+    return activeDialog;
   }
   return document.getElementById('root') ?? document.body;
 }
@@ -123,7 +135,10 @@ function resolveScreenCaptureNode(): HTMLElement | null {
 const GeminiLiveContext = createContext<GeminiLiveContextValue | null>(null);
 
 export function GeminiLiveProvider({ children }: { children: ReactNode }) {
-  const { currentMeta, switchSettings } = useScreenRecorder();
+  const recorder = useScreenRecorder();
+  const { currentMeta, switchSettings } = recorder;
+  const recorderRef = useRef(recorder);
+  recorderRef.current = recorder;
 
   // Désactivé par défaut selon la demande utilisateur
   const [liveEnabled, setLiveEnabledState] = useState<boolean>(
@@ -138,6 +153,10 @@ export function GeminiLiveProvider({ children }: { children: ReactNode }) {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [transcripts, setTranscripts] = useState<LiveTranscriptItem[]>([]);
   const [panelExpanded, setPanelExpanded] = useState(true);
+  const [lastToolActivity, setLastToolActivity] = useState<{
+    name: string;
+    timeLabel: string;
+  } | null>(null);
 
   const wsRef = useRef<WebSocket | null>(null);
   const inputAudioCtxRef = useRef<AudioContext | null>(null);
@@ -149,6 +168,7 @@ export function GeminiLiveProvider({ children }: { children: ReactNode }) {
   const activeOutputSourcesRef = useRef<Set<AudioBufferSourceNode>>(new Set());
   const visionIntervalRef = useRef<number | null>(null);
   const visionBusyRef = useRef(false);
+  const pendingDraftRequestRef = useRef<string | null>(null);
 
   const liveEnabledRef = useRef(liveEnabled);
   const sessionReadyRef = useRef(false);
@@ -444,6 +464,10 @@ export function GeminiLiveProvider({ children }: { children: ReactNode }) {
       ws.onmessage = (event) => {
         let msg: {
           type?: string;
+          id?: string;
+          name?: string;
+          args?: Record<string, unknown>;
+          state?: unknown;
           data?: string;
           text?: string;
           message?: string;
@@ -468,6 +492,102 @@ export function GeminiLiveProvider({ children }: { children: ReactNode }) {
           visionIntervalRef.current = window.setInterval(() => {
             void sendCurrentScreenFrame();
           }, 1500);
+          if (pendingDraftRequestRef.current) {
+            const pendingPrompt = pendingDraftRequestRef.current;
+            pendingDraftRequestRef.current = null;
+            ws.send(JSON.stringify({ type: 'text', text: pendingPrompt }));
+          }
+        } else if (msg.type === 'toolActivity' && msg.name) {
+          setLastToolActivity({ name: msg.name, timeLabel: nowTimeLabel() });
+        } else if (msg.type === 'atelierStateSync' && msg.state) {
+          window.dispatchEvent(new CustomEvent('eaudit:atelier-sync', { detail: msg.state }));
+        } else if (msg.type === 'mcpToolCall' && msg.id && msg.name) {
+          const rpcId = msg.id;
+          const toolName = msg.name;
+          const args = msg.args ?? {};
+          void (async () => {
+            let result: Record<string, unknown> = { ok: true };
+            try {
+              if (toolName === 'recorder_control') {
+                const action = String(args.action || '');
+                const customMeta =
+                  args.sectionLabel || args.linkedName
+                    ? {
+                        section: String(args.sectionLabel || 'Démo Live Agent'),
+                        linkedName: String(args.linkedName || 'Atelier E-audit'),
+                      }
+                    : undefined;
+                const rec = recorderRef.current;
+                if (action === 'start_studio') {
+                  await rec.startStudioRecording(customMeta);
+                  result = { ok: true, status: 'recording', mode: 'studio' };
+                } else if (action === 'pause') {
+                  rec.pauseRecording();
+                  result = { ok: true, status: 'paused' };
+                } else if (action === 'resume') {
+                  rec.resumeRecording();
+                  result = { ok: true, status: 'recording' };
+                } else if (action === 'stop_and_save') {
+                  const saved = await rec.stopAndSaveRecording(customMeta);
+                  result = {
+                    ok: true,
+                    status: 'saved',
+                    videoTitle: saved?.youtubeTitle ?? saved?.fileName ?? null,
+                  };
+                } else if (action === 'open_library') {
+                  rec.setLibraryOpen(true);
+                  result = { ok: true, libraryOpen: true };
+                }
+              } else if (toolName === 'hero_control' || toolName === 'elearning_control') {
+                window.dispatchEvent(
+                  new CustomEvent('eaudit:hero-mcp-command', {
+                    detail: { name: toolName, args },
+                  })
+                );
+                result = { ok: true, executedOnClient: toolName, args };
+              } else if (toolName === 'atelier_download_export') {
+                triggerFileDownload(
+                  String(args.filename || 'eaudit_export.doc'),
+                  String(args.mimeType || 'text/plain'),
+                  String(args.content || '')
+                );
+                result = { ok: true, downloaded: true };
+              } else {
+                const dispatchContext: {
+                  name: string;
+                  args: Record<string, unknown>;
+                  handled: boolean;
+                  result?: Record<string, unknown>;
+                  promises: Promise<void>[];
+                } = {
+                  name: toolName,
+                  args,
+                  handled: false,
+                  promises: [],
+                };
+                window.dispatchEvent(
+                  new CustomEvent('eaudit:mcp-ui-dispatch', {
+                    detail: dispatchContext,
+                  })
+                );
+                if (dispatchContext.promises.length > 0) {
+                  await Promise.all(dispatchContext.promises);
+                }
+                result = dispatchContext.handled
+                  ? { ok: true, handled: true, ...(dispatchContext.result ? { result: dispatchContext.result } : {}) }
+                  : { ok: true, handled: false, synchronized: true };
+              }
+            } catch (err) {
+              result = {
+                ok: false,
+                error: err instanceof Error ? err.message : 'Erreur exécution UI',
+              };
+            }
+
+            if (ws.readyState === WebSocket.OPEN) {
+              ws.send(JSON.stringify({ type: 'mcpToolResult', id: rpcId, result }));
+            }
+          })();
         } else if (msg.type === 'audio' && msg.data) {
           play24kPcmChunk(msg.data);
         } else if (msg.type === 'inputTranscript' && msg.text) {
@@ -626,6 +746,24 @@ export function GeminiLiveProvider({ children }: { children: ReactNode }) {
     [appendTranscriptChunk, sendCurrentScreenFrame]
   );
 
+  const askGeminiDraftCommand = useCallback(
+    (topicOrDraft?: string) => {
+      const instruction = topicOrDraft?.trim()
+        ? `Aide l'utilisateur à élaborer la meilleure commande E-audit pour : "${topicOrDraft.trim()}". Consulte rag_query_knowledge si nécessaire, explique brièvement les variables choisies et utilise atelier_set_command_input pour pré-remplir la zone de saisie.`
+        : "Aide l'utilisateur à rédiger sa prochaine commande E-audit dans l'Atelier : vérifie l'écran actuel avec atelier_get_state, propose une commande complète adaptée et insère-la dans la zone de saisie avec atelier_set_command_input.";
+
+      setPanelExpanded(true);
+      if (!liveEnabledRef.current || !sessionReadyRef.current) {
+        pendingDraftRequestRef.current = instruction;
+        liveEnabledRef.current = true;
+        setLiveEnabledState(true);
+        return;
+      }
+      sendTextPrompt(instruction);
+    },
+    [sendTextPrompt]
+  );
+
   return (
     <GeminiLiveContext.Provider
       value={{
@@ -644,8 +782,10 @@ export function GeminiLiveProvider({ children }: { children: ReactNode }) {
         clearTranscripts,
         panelExpanded,
         setPanelExpanded,
+        lastToolActivity,
         reconnectSession,
         sendTextPrompt,
+        askGeminiDraftCommand,
       }}
     >
       {children}

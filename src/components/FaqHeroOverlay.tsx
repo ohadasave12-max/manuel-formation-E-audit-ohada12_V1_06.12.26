@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -7,12 +7,15 @@ import {
   ChevronRight,
   Copy,
   HelpCircle,
+  Maximize2,
+  Minimize2,
   Moon,
   Search,
   Sun,
   Terminal,
   X,
 } from 'lucide-react';
+import { useScreenRecorder } from '../contexts/ScreenRecorderContext';
 import {
   FAQ_MANUAL_DATA,
   FaqDomain,
@@ -46,6 +49,16 @@ export function FaqHeroOverlay({
   onToggleTheme,
   onClose,
 }: FaqHeroOverlayProps) {
+  const {
+    fullscreenAuto,
+    toggleFullscreenAuto,
+    isFullscreen,
+    toggleFullscreenManual,
+    applyAutoFullscreenForView,
+    registerFullscreenHost,
+    updateRecordingContext,
+    switchSettings,
+  } = useScreenRecorder();
   const domains = FAQ_MANUAL_DATA.domaines;
   const totalDomains = domains.length;
 
@@ -72,6 +85,26 @@ export function FaqHeroOverlay({
   const touchStartX = useRef<number | null>(null);
   const detailScrollRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const overlayRef = useRef<HTMLDivElement | null>(null);
+
+  const handleToggleFullscreen = useCallback(() => {
+    toggleFullscreenManual();
+  }, [toggleFullscreenManual]);
+
+  useEffect(() => {
+    if (isOpen) {
+      applyAutoFullscreenForView();
+      registerFullscreenHost(overlayRef.current);
+    } else {
+      registerFullscreenHost(null);
+      if (typeof document !== 'undefined' && document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+    return () => {
+      registerFullscreenHost(null);
+    };
+  }, [isOpen, applyAutoFullscreenForView, registerFullscreenHost]);
 
   const safeDomainIndex = Math.max(0, Math.min(totalDomains - 1, domainIndex));
   const activeDomain = domains[safeDomainIndex] ?? domains[0];
@@ -112,6 +145,21 @@ export function FaqHeroOverlay({
   );
   const safeActiveItemIndex = activeItemIndex >= 0 ? activeItemIndex : 0;
   const currentEntry = flatFilteredItems[safeActiveItemIndex] ?? null;
+
+  useEffect(() => {
+    if (!isOpen) return;
+    if (explorerOpen && currentEntry) {
+      updateRecordingContext(
+        'Manuel FAQ · Explorateur',
+        `${currentEntry.question.code} — Domaine ${currentEntry.domain.domaine_numero}`
+      );
+    } else if (activeDomain) {
+      updateRecordingContext(
+        'Manuel FAQ',
+        `Domaine ${activeDomain.domaine_numero} (${activeDomain.plage_questions})`
+      );
+    }
+  }, [isOpen, explorerOpen, currentEntry, activeDomain, updateRecordingContext]);
 
   const goToDomainSlide = (target: number) => {
     const clamped = Math.max(0, Math.min(totalDomains - 1, target));
@@ -227,17 +275,24 @@ export function FaqHeroOverlay({
 
   return (
     <div
-      className={`fixed inset-0 z-50 overflow-y-auto bg-[#141414] text-[#f5f5f5] ${
-        theme === 'light' ? 'theme-light-overlay' : ''
-      }`}
+      ref={overlayRef}
+      className={`fixed inset-0 z-50 bg-[#141414] text-[#f5f5f5] ${
+        explorerOpen ? 'overflow-hidden' : 'overflow-y-auto'
+      } ${theme === 'light' ? 'theme-light-overlay' : ''}`}
       role="dialog"
       aria-modal="true"
       aria-label="Manuel FAQ — Mode plein écran"
     >
-      <div className="mx-auto flex min-h-screen max-w-[1320px] flex-col items-center px-4 pt-6 pb-10 sm:px-8 sm:pt-7">
-        {/* Top Row: Question count + Brand + Theme Switch + Close */}
+      <div
+        className={`mx-auto flex flex-col items-center transition-all ${
+          isFullscreen
+            ? 'min-h-dvh w-full max-w-none justify-between px-3 pt-3 pb-4 sm:px-6 sm:pt-4 sm:pb-5'
+            : 'min-h-screen max-w-[1320px] px-4 pt-6 pb-10 sm:px-8 sm:pt-7'
+        }`}
+      >
+        {/* Top Row: Question count + Brand + Fullscreen + Theme Switch + Close */}
         <div className="flex w-full items-center justify-between gap-4">
-          <div className="hidden items-center gap-2 text-xs text-[#a8a8a8] tabular-nums sm:flex sm:w-52">
+          <div className="hidden items-center gap-2 text-xs text-[#a8a8a8] tabular-nums sm:flex sm:w-64">
             <HelpCircle className="h-4 w-4 text-[#ec4899]" />
             <span>
               {FAQ_MANUAL_DATA.total_questions} questions · {totalDomains} domaines
@@ -251,7 +306,34 @@ export function FaqHeroOverlay({
             <span className="whitespace-nowrap">Manuel FAQ</span>
           </div>
 
-          <div className="flex w-auto items-center justify-end gap-2 sm:w-52">
+          <div className="flex w-auto items-center justify-end gap-2 sm:w-64">
+            {switchSettings.fullscreenManual.visible && (
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isFullscreen}
+                onClick={handleToggleFullscreen}
+                title={
+                  isFullscreen
+                    ? 'Désactiver le plein écran (mode normal)'
+                    : 'Activer le mode plein écran'
+                }
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  isFullscreen
+                    ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#f5f5f5]'
+                    : 'border-[#2c2c2c] bg-[#1e1e1e] text-[#f5f5f5] hover:border-[#ec4899]'
+                }`}
+              >
+                {isFullscreen ? (
+                  <Minimize2 className="h-3.5 w-3.5 text-[#ec4899]" />
+                ) : (
+                  <Maximize2 className="h-3.5 w-3.5 text-[#ec4899]" />
+                )}
+                <span className="hidden sm:inline">
+                  {isFullscreen ? 'Mode normal' : 'Plein écran'}
+                </span>
+              </button>
+            )}
             {onToggleTheme && (
               <button
                 type="button"
@@ -319,13 +401,19 @@ export function FaqHeroOverlay({
         </p>
 
         {/* Main Sliding Carousel Stage */}
-        <div className="relative mt-4 w-full max-w-[1160px]">
+        <div
+          className={`relative mt-4 flex w-full flex-1 min-h-0 flex-col ${
+            isFullscreen ? 'max-w-none' : 'max-w-[1160px] justify-center'
+          }`}
+        >
           <button
             type="button"
             disabled={safeDomainIndex === 0}
             onClick={() => goToDomainSlide(safeDomainIndex - 1)}
             aria-label="Domaine FAQ précédent"
-            className={`absolute top-1/2 -left-2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2c2c2c] bg-[#1e1e1e] text-[#f5f5f5] shadow-lg transition-colors md:-left-5 md:inline-flex ${
+            className={`absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2c2c2c] bg-[#1e1e1e] text-[#f5f5f5] shadow-lg transition-colors md:inline-flex ${
+              isFullscreen ? 'left-3 md:left-4' : '-left-2 md:-left-5'
+            } ${
               safeDomainIndex === 0
                 ? 'cursor-not-allowed opacity-35'
                 : 'hover:border-[#ec4899] hover:bg-[#ec4899] hover:text-white'
@@ -335,7 +423,9 @@ export function FaqHeroOverlay({
           </button>
 
           <div
-            className="overflow-hidden rounded-2xl border border-[#2c2c2c] bg-[#1e1e1e]"
+            className={`flex flex-col overflow-hidden rounded-2xl border border-[#2c2c2c] bg-[#1e1e1e] ${
+              isFullscreen ? 'flex-1 min-h-0' : ''
+            }`}
             onTouchStart={(e) => {
               touchStartX.current = e.touches[0].clientX;
             }}
@@ -349,7 +439,9 @@ export function FaqHeroOverlay({
             }}
           >
             <div
-              className="flex transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]"
+              className={`flex transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+                isFullscreen ? 'flex-1 min-h-0 items-stretch' : ''
+              }`}
               style={{ transform: `translateX(-${safeDomainIndex * 100}%)` }}
             >
               {domains.map((dom, domIdx) => {
@@ -361,7 +453,11 @@ export function FaqHeroOverlay({
                 return (
                   <section
                     key={dom.domaine_numero}
-                    className="grid min-h-[480px] w-full shrink-0 grid-cols-1 md:min-h-[520px] md:grid-cols-2"
+                    className={`grid w-full shrink-0 grid-cols-1 md:grid-cols-2 ${
+                      isFullscreen
+                        ? 'min-h-full md:min-h-[540px]'
+                        : 'min-h-[480px] md:min-h-[520px]'
+                    }`}
                   >
                     {/* Left Panel: Interactive Question Preview List */}
                     <div className="flex flex-col justify-between border-b border-[#2c2c2c] bg-[#141414]/85 p-6 sm:p-8 md:border-r md:border-b-0">
@@ -378,7 +474,11 @@ export function FaqHeroOverlay({
                           Accès direct aux questions de ce domaine :
                         </p>
 
-                        <div className="mt-3 max-h-[330px] space-y-2 overflow-y-auto pr-1">
+                        <div
+                          className={`mt-3 space-y-2 overflow-y-auto pr-1 ${
+                            isFullscreen ? 'max-h-[52dvh]' : 'max-h-[330px]'
+                          }`}
+                        >
                           {dom.questions.map((q) => (
                             <button
                               key={q.numero}
@@ -490,7 +590,9 @@ export function FaqHeroOverlay({
             disabled={safeDomainIndex === totalDomains - 1}
             onClick={() => goToDomainSlide(safeDomainIndex + 1)}
             aria-label="Domaine FAQ suivant"
-            className={`absolute top-1/2 -right-2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2c2c2c] bg-[#1e1e1e] text-[#f5f5f5] shadow-lg transition-colors md:-right-5 md:inline-flex ${
+            className={`absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2c2c2c] bg-[#1e1e1e] text-[#f5f5f5] shadow-lg transition-colors md:inline-flex ${
+              isFullscreen ? 'right-3 md:right-4' : '-right-2 md:-right-5'
+            } ${
               safeDomainIndex === totalDomains - 1
                 ? 'cursor-not-allowed opacity-35'
                 : 'hover:border-[#ec4899] hover:bg-[#ec4899] hover:text-white'
@@ -502,13 +604,17 @@ export function FaqHeroOverlay({
           {/* Full-Screen FAQ Explorer with Collapsible Domain & Question Menu */}
           {explorerOpen && (
             <div
-              className="fixed inset-3 z-50 mx-auto flex max-w-[1440px] flex-col overflow-hidden rounded-2xl border border-[#2c2c2c] bg-[#1e1e1e] shadow-[0_0_0_100vmax_rgba(0,0,0,0.72)] sm:inset-6"
+              className={`fixed z-50 mx-auto flex flex-col overflow-hidden bg-[#1e1e1e] ${
+                isFullscreen
+                  ? 'inset-0 max-w-none rounded-none border-0'
+                  : 'inset-1.5 max-w-[1520px] rounded-2xl border border-[#2c2c2c] shadow-[0_0_0_100vmax_rgba(0,0,0,0.78)] sm:inset-3'
+              }`}
               role="dialog"
               aria-modal="true"
               aria-label="Explorateur complet du Manuel FAQ"
             >
               {/* Explorer Header */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2c2c2c] px-5 py-4 sm:px-6">
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#2c2c2c] px-5 py-3.5 sm:px-6">
                 <div className="min-w-0">
                   <span className="block text-xs font-bold tracking-wider text-[#ec4899] uppercase tabular-nums">
                     {currentEntry
@@ -535,6 +641,32 @@ export function FaqHeroOverlay({
                     <span>Atelier Pratique</span>
                   </button>
 
+                  {switchSettings.fullscreenManual.visible && (
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={isFullscreen}
+                      onClick={handleToggleFullscreen}
+                      title={
+                        isFullscreen
+                          ? 'Désactiver le plein écran (mode normal)'
+                          : 'Activer le mode plein écran'
+                      }
+                      className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                        isFullscreen
+                          ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#f5f5f5]'
+                          : 'border-[#2c2c2c] bg-[#141414] text-[#f5f5f5] hover:border-[#ec4899]'
+                      }`}
+                    >
+                      {isFullscreen ? (
+                        <Minimize2 className="h-3.5 w-3.5 text-[#ec4899]" />
+                      ) : (
+                        <Maximize2 className="h-3.5 w-3.5 text-[#ec4899]" />
+                      )}
+                      <span>{isFullscreen ? 'Mode normal' : 'Plein écran'}</span>
+                    </button>
+                  )}
+
                   <button
                     type="button"
                     onClick={() => setExplorerOpen(false)}
@@ -556,10 +688,10 @@ export function FaqHeroOverlay({
               </div>
 
               {/* Explorer Body: Search + Collapsible Sliding Sidebar + Detail View */}
-              <div className="grid min-h-0 flex-1 grid-cols-1 md:grid-cols-[310px_1fr]">
+              <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden md:grid-cols-[310px_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]">
                 {/* Left Sliding Collapsible Menu */}
-                <aside className="flex max-h-56 flex-col border-b border-[#2c2c2c] bg-[#141414]/60 md:max-h-none md:border-r md:border-b-0">
-                  <div className="space-y-2 border-b border-[#2c2c2c] p-3">
+                <aside className="flex min-h-0 max-h-52 flex-col overflow-hidden border-b border-[#2c2c2c] bg-[#141414]/60 md:h-full md:max-h-none md:border-r md:border-b-0">
+                  <div className="shrink-0 space-y-2 border-b border-[#2c2c2c] p-3">
                     <div className="relative">
                       <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#a8a8a8]" />
                       <input
@@ -601,7 +733,7 @@ export function FaqHeroOverlay({
                     </div>
                   </div>
 
-                  <div className="flex-1 overflow-y-auto p-3">
+                  <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3">
                     {filteredDomains.length === 0 ? (
                       <div className="rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] p-4 text-center text-xs text-[#a8a8a8]">
                         <p>Aucun résultat trouvé.</p>
@@ -709,75 +841,79 @@ export function FaqHeroOverlay({
                 </aside>
 
                 {/* Right Detail Panel */}
-                <div
-                  ref={detailScrollRef}
-                  className="flex flex-col gap-5 overflow-y-auto p-5 sm:p-8"
-                >
+                <div className="flex min-h-0 h-full flex-col overflow-hidden">
                   {currentEntry ? (
                     <>
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#a8a8a8]">
-                          <span className="font-mono font-bold text-[#ec4899] tabular-nums">
-                            {currentEntry.question.code}
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <span>
-                            Domaine {String(currentEntry.domain.domaine_numero).padStart(2, '0')} —{' '}
-                            {getFaqDomainShortTitle(
-                              currentEntry.domain.domaine_numero,
-                              currentEntry.domain.titre
-                            )}
-                          </span>
-                          {currentEntry.question.exemple_commande && (
-                            <>
-                              <span aria-hidden="true">·</span>
-                              <span className="font-semibold text-[#ec4899]">
-                                Exemple de commande inclus
+                      <div
+                        ref={detailScrollRef}
+                        className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 pb-8 sm:p-8 sm:pb-10"
+                      >
+                        <div className="space-y-5">
+                          <div>
+                            <div className="flex flex-wrap items-center gap-2 text-xs text-[#a8a8a8]">
+                              <span className="font-mono font-bold text-[#ec4899] tabular-nums">
+                                {currentEntry.question.code}
                               </span>
-                            </>
-                          )}
-                        </div>
-
-                        <h4 className="mt-2 text-lg leading-snug font-bold text-[#f5f5f5] sm:text-xl">
-                          {currentEntry.question.question}
-                        </h4>
-                      </div>
-
-                      <div className="rounded-xl border border-[#2c2c2c] bg-[#141414] px-5 py-4 text-sm leading-relaxed text-[#e5e5e5] sm:text-[15px]">
-                        <p className="whitespace-pre-line">{currentEntry.question.reponse}</p>
-                      </div>
-
-                      {currentEntry.question.exemple_commande && (
-                        <div className="rounded-xl border border-[#2c2c2c] bg-[#0d0d0d] p-4 text-[#f5f5f5]">
-                          <div className="mb-2.5 flex items-center justify-between gap-2">
-                            <span className="text-xs font-semibold text-[#ec4899]">
-                              Exemple de commande E-audit
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => handleCopyCommand(currentEntry.question)}
-                              className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3 py-1.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
-                            >
-                              {copiedNumero === currentEntry.question.numero ? (
+                              <span aria-hidden="true">·</span>
+                              <span>
+                                Domaine {String(currentEntry.domain.domaine_numero).padStart(2, '0')} —{' '}
+                                {getFaqDomainShortTitle(
+                                  currentEntry.domain.domaine_numero,
+                                  currentEntry.domain.titre
+                                )}
+                              </span>
+                              {currentEntry.question.exemple_commande && (
                                 <>
-                                  <Check className="h-3.5 w-3.5 text-emerald-400" />
-                                  <span>Copié</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Copy className="h-3.5 w-3.5" />
-                                  <span>Copier la commande</span>
+                                  <span aria-hidden="true">·</span>
+                                  <span className="font-semibold text-[#ec4899]">
+                                    Exemple de commande inclus
+                                  </span>
                                 </>
                               )}
-                            </button>
-                          </div>
-                          <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-[#e5e5e5] sm:text-[13px]">
-                            {currentEntry.question.exemple_commande}
-                          </pre>
-                        </div>
-                      )}
+                            </div>
 
-                      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-[#2c2c2c] pt-4">
+                            <h4 className="mt-2 text-lg leading-snug font-bold text-[#f5f5f5] sm:text-xl">
+                              {currentEntry.question.question}
+                            </h4>
+                          </div>
+
+                          <div className="rounded-xl border border-[#2c2c2c] bg-[#141414] px-5 py-4 text-sm leading-relaxed text-[#e5e5e5] sm:text-[15px]">
+                            <p className="whitespace-pre-line">{currentEntry.question.reponse}</p>
+                          </div>
+
+                          {currentEntry.question.exemple_commande && (
+                            <div className="rounded-xl border border-[#2c2c2c] bg-[#0d0d0d] p-4 text-[#f5f5f5]">
+                              <div className="mb-2.5 flex items-center justify-between gap-2">
+                                <span className="text-xs font-semibold text-[#ec4899]">
+                                  Exemple de commande E-audit
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => handleCopyCommand(currentEntry.question)}
+                                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3 py-1.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
+                                >
+                                  {copiedNumero === currentEntry.question.numero ? (
+                                    <>
+                                      <Check className="h-3.5 w-3.5 text-emerald-400" />
+                                      <span>Copié</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Copy className="h-3.5 w-3.5" />
+                                      <span>Copier la commande</span>
+                                    </>
+                                  )}
+                                </button>
+                              </div>
+                              <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-[#e5e5e5] sm:text-[13px]">
+                                {currentEntry.question.exemple_commande}
+                              </pre>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[#2c2c2c] bg-[#1e1e1e] px-5 py-3.5 sm:px-8">
                         <button
                           type="button"
                           disabled={safeActiveItemIndex === 0}
@@ -832,7 +968,7 @@ export function FaqHeroOverlay({
                       </div>
                     </>
                   ) : (
-                    <div className="my-auto text-center text-sm text-[#a8a8a8]">
+                    <div className="my-auto p-6 text-center text-sm text-[#a8a8a8]">
                       Sélectionnez une question dans le menu coulissant à gauche ou ajustez votre
                       recherche.
                     </div>
@@ -845,9 +981,9 @@ export function FaqHeroOverlay({
 
         {/* Bottom Footer Controls */}
         <div
-          className={`mt-5 flex w-full max-w-[1160px] items-center justify-between gap-3 transition-opacity ${
-            explorerOpen ? 'pointer-events-none opacity-30' : ''
-          }`}
+          className={`mt-4 flex w-full flex-wrap items-center justify-between gap-3 transition-opacity ${
+            isFullscreen ? 'max-w-none' : 'max-w-[1160px]'
+          } ${explorerOpen ? 'pointer-events-none opacity-30' : ''}`}
         >
           <button
             type="button"
@@ -860,7 +996,59 @@ export function FaqHeroOverlay({
             Retour
           </button>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            {switchSettings.fullscreenAuto.visible && (
+              <label
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3.5 py-2.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
+                title="Activer ou désactiver le passage automatique en plein écran"
+              >
+                <input
+                  type="checkbox"
+                  checked={fullscreenAuto}
+                  onChange={toggleFullscreenAuto}
+                  className="sr-only"
+                />
+                <span
+                  className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
+                    fullscreenAuto ? 'bg-[#ec4899]' : 'bg-[#3a3a3a]'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
+                      fullscreenAuto ? 'translate-x-3.5' : 'translate-x-0.5'
+                    }`}
+                  />
+                </span>
+                <span>Plein écran auto</span>
+              </label>
+            )}
+
+            {switchSettings.fullscreenManual.visible && (
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isFullscreen}
+                onClick={handleToggleFullscreen}
+                title={
+                  isFullscreen
+                    ? 'Désactiver le plein écran (mode normal)'
+                    : 'Activer le mode plein écran'
+                }
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  isFullscreen
+                    ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#f5f5f5]'
+                    : 'border-[#2c2c2c] bg-[#1e1e1e] text-[#f5f5f5] hover:border-[#ec4899]'
+                }`}
+              >
+                {isFullscreen ? (
+                  <Minimize2 className="h-3.5 w-3.5 text-[#ec4899]" />
+                ) : (
+                  <Maximize2 className="h-3.5 w-3.5 text-[#ec4899]" />
+                )}
+                <span>{isFullscreen ? 'Mode normal' : 'Plein écran'}</span>
+              </button>
+            )}
+
             <button
               type="button"
               onClick={onClose}

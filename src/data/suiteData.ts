@@ -261,11 +261,11 @@ export const CHAPTERS: ChapterDefinition[] = [
     keyTakeaways: [
       'Charger en un clic les exercices corrigés des Parties 3, 4, 5, 6 et 7',
       'Comprendre instantanément chaque ligne grâce à la traduction en clair',
-      'Prévisualiser la structure exacte du tableau généré avant de le lancer dans le Chat',
+      'Exécuter vos commandes dans la Page intégrale Chat (Menu Démarrer, n8n, Menu Table & Gemini Live)',
     ],
     sections: [
       { code: '01', title: 'Constructeur de commandes & 11 exercices officiels du manuel', slideIndex: 0 },
-      { code: '02', title: 'Aperçu simulé en direct du tableau généré par E-audit', slideIndex: 1 },
+      { code: '02', title: 'Page intégrale Chat — Atelier pratique & exécution n8n', slideIndex: 1 },
     ],
   },
   {

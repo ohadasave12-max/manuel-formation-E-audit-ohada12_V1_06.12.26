@@ -12,6 +12,21 @@ import {
   type LiveServerMessage,
 } from '@google/genai';
 import { WebSocket, WebSocketServer } from 'ws';
+import {
+  MCP_TOOLS,
+  executeMcpTool,
+  getAtelierState,
+  getGeminiLiveFunctionDeclarations,
+  handleMcpJsonRpc,
+  ragQueryKnowledge,
+  replaceAtelierState,
+  type ClientUiDispatcher,
+} from './server/mcpServer';
+import {
+  executeN8nCommand,
+  getN8nEndpointWithInfo,
+} from './server/n8nExecutionService';
+import type { AtelierState } from './src/types/atelier';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -31,12 +46,14 @@ interface LiveContextPayload {
 }
 
 interface ClientLiveMessage {
-  type: 'start' | 'audio' | 'video' | 'text' | 'contextUpdate' | 'stop';
+  type: 'start' | 'audio' | 'video' | 'text' | 'contextUpdate' | 'stop' | 'mcpToolResult';
   modelProfile?: GeminiLiveModelProfile;
   voiceName?: string;
   context?: LiveContextPayload;
   data?: string;
   text?: string;
+  id?: string;
+  result?: Record<string, unknown>;
 }
 
 function buildLiveApiKeyList(): string[] {
@@ -112,10 +129,19 @@ function buildSystemInstruction(context?: LiveContextPayload): string {
   const details = context?.details?.trim();
 
   const lines = [
-    "Tu es l'assistant formateur expert de la suite logicielle E-audit (E-audit learning).",
+    "Tu es l'assistant formateur et démonstrateur PLG expert de la suite logicielle E-audit (E-audit learning).",
     'Tu réponds en français clair, naturel, concis et pédagogique, adapté à une conversation vocale en direct.',
-    'La suite E-audit comprend 6 logiciels principaux : E-audit Pro, E-cartographie, E-audit Plan, E-revision, E-control et E-cia Exam, avec une approche conforme aux normes CRIPP / IFACI et à la règle des 30 secondes du menu Démarrer.',
+    'La suite E-audit comprend 6 logiciels principaux : E-audit pro, E-cartographie, E-audit plan, E-revision, E-contrôle interne et E-CIA exam, conformes aux normes CRIPP / IFACI et à la règle des 30 secondes du menu Démarrer.',
     `Contexte actuellement affiché à l'apprenant : Section "${section}" — Élément "${linkedName}".`,
+    "TU DISPOSES D'UN SERVEUR MCP COMPLET (tools) pour piloter l'application en direct pendant tes démos clients, formations PLG et enregistrements vidéo YouTube autonomes :",
+    '- Ouvre ou navigue dans la Page Hero et l’Atelier Pratique avec hero_control (open_atelier, navigate_slide, open_explorer, toggle_fullscreen).',
+    '- Change d’écran métier dans l’Atelier avec atelier_set_screen (programme, couverture, frap, free).',
+    '- Pilote le menu Démarrer avec demarrer_list_options et demarrer_select (logiciel, phase, étape, mode, exécution).',
+    '- Aide le client à rédiger et envoyer ses commandes dans le chat avec atelier_set_command_input et atelier_send_command.',
+    "- Pour manipuler les tableaux (et remplacer la souris physique), annonce verbalement : « Je déplace la souris sur telle ligne / colonne… », appelle table_highlight_cell(row, col) pour afficher le Curseur Gemini Live à l'écran, puis utilise table_update_cell / table_insert_row / table_execute_action.",
+    '- Ouvre et montre visuellement le menu contextuel sur les tables (Menu 1 Base ou Menu 2 Templates) via context_menu_open et context_menu_switch, puis exécute les actions arithmétiques, risques, fraude, échantillonnage ou exports.',
+    '- Lance, mets en pause, reprends et sauvegarde des vidéos YouTube de démonstration ou de formation de façon autonome via recorder_control.',
+    '- Interroge la base RAG Pinecone / documentation E-audit via rag_query_knowledge avant de répondre sur une commande, rubrique ou question FAQ complexe.',
   ];
 
   if (details) {
@@ -123,10 +149,7 @@ function buildSystemInstruction(context?: LiveContextPayload): string {
   }
 
   lines.push(
-    "Tu peux recevoir des captures visuelles régulières de l'écran de formation de l'apprenant : décris avec précision ce qui est visible à l'écran lorsque l'apprenant te le demande."
-  );
-  lines.push(
-    "Aide l'apprenant à comprendre les étapes de mission, les commandes, les assertions, les feuilles de travail ou les contrôles, en donnant des exemples pratiques concrets sans longs monologues."
+    "Tu reçois des captures visuelles régulières de l'écran (1 FPS) : observe-les pour vérifier tes actions MCP en direct."
   );
 
   return lines.join('\n');
@@ -134,7 +157,7 @@ function buildSystemInstruction(context?: LiveContextPayload): string {
 
 function formatGeminiError(err: unknown): string {
   const raw = err instanceof Error ? err.message : String(err ?? 'Erreur inconnue');
-  if (!process.env.GEMINI_API_KEY) {
+  if (liveAiClients.length === 0 && !process.env.GEMINI_API_KEY) {
     return 'Clé API Gemini manquante sur le serveur. Ajoutez GEMINI_API_KEY dans Settings > Secrets.';
   }
   if (
@@ -165,7 +188,27 @@ function sendJson(ws: WebSocket, payload: Record<string, unknown>) {
 
 async function startServer() {
   const app = express();
-  app.use(express.json({ limit: '2mb' }));
+  app.use(express.json({ limit: '4mb' }));
+
+  const activeClientSockets = new Set<WebSocket>();
+  const socketDispatchers = new Map<WebSocket, ClientUiDispatcher>();
+
+  const broadcastAtelierSync = () => {
+    const state = getAtelierState();
+    activeClientSockets.forEach((ws) => {
+      sendJson(ws, { type: 'atelierStateSync', state });
+    });
+  };
+
+  const getPrimaryDispatcher = (): ClientUiDispatcher | undefined => {
+    for (const ws of activeClientSockets) {
+      if (ws.readyState === WebSocket.OPEN) {
+        const d = socketDispatchers.get(ws);
+        if (d) return d;
+      }
+    }
+    return undefined;
+  };
 
   app.get('/api/health', (_req, res) => {
     res.json({
@@ -173,6 +216,9 @@ async function startServer() {
       hasApiKey: liveAiClients.length > 0 || Boolean(process.env.GEMINI_API_KEY),
       liveKeyCount: liveAiClients.length,
       liveEndpoint: '/api/gemini-live',
+      mcpEndpoint: '/api/mcp',
+      mcpToolsCount: MCP_TOOLS.length,
+      ragWebhookConfigured: Boolean((process.env.N8N_RAG_WEBHOOK_URL || '').trim()),
       models: [
         { id: 'gemini-4-live', label: 'Gemini 4 Live', default: true },
         { id: 'gemini-3.8-live', label: 'Gemini 3.8 Live', default: false },
@@ -183,6 +229,186 @@ async function startServer() {
         },
       ],
     });
+  });
+
+  // === SERVEUR MCP (JSON-RPC 2.0 & Inspection) ===
+  app.get('/api/mcp/tools', (_req, res) => {
+    res.json({
+      protocolVersion: '2025-03-26',
+      server: 'eaudit-atelier-mcp-server',
+      tools: MCP_TOOLS,
+    });
+  });
+
+  app.post('/api/mcp', async (req, res) => {
+    try {
+      const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<
+        string,
+        unknown
+      >;
+      const response = await handleMcpJsonRpc(body, getPrimaryDispatcher());
+      broadcastAtelierSync();
+      res.json(response);
+    } catch (err) {
+      res.status(500).json({
+        jsonrpc: '2.0',
+        id: null,
+        error: {
+          code: -32603,
+          message: err instanceof Error ? err.message : 'Erreur interne MCP',
+        },
+      });
+    }
+  });
+
+  // === RAG PINECONE / N8N WORKFLOW ===
+  app.post('/api/rag/query', async (req, res) => {
+    try {
+      const query = String(req.body?.query || '');
+      const topK = Number(req.body?.topK) || 5;
+      if (!query.trim()) {
+        res.status(400).json({ ok: false, error: 'Paramètre query requis.' });
+        return;
+      }
+      const rag = await ragQueryKnowledge(query, topK);
+      res.json({ ok: true, ...rag });
+    } catch (err) {
+      res.status(500).json({
+        ok: false,
+        error: err instanceof Error ? err.message : 'Erreur RAG',
+      });
+    }
+  });
+
+  // === API REST ATELIER (GET / POST / PUT / PATCH / DELETE) ===
+  app.get('/api/atelier/state', (_req, res) => {
+    res.json({ ok: true, state: getAtelierState() });
+  });
+
+  app.put('/api/atelier/state', (req, res) => {
+    const incoming = req.body?.state as AtelierState | undefined;
+    if (!incoming || !Array.isArray(incoming.messages)) {
+      res.status(400).json({ ok: false, error: 'État Atelier invalide.' });
+      return;
+    }
+    const updated = replaceAtelierState(incoming);
+    broadcastAtelierSync();
+    res.json({ ok: true, state: updated });
+  });
+
+  app.post('/api/atelier/screen', async (req, res) => {
+    const screen = String(req.body?.screen || 'couverture');
+    const exec = await executeMcpTool('atelier_set_screen', { screen });
+    broadcastAtelierSync();
+    res.json({ ok: exec.ok, result: exec.result, state: getAtelierState() });
+  });
+
+  app.post('/api/atelier/demarrer', async (req, res) => {
+    const exec = await executeMcpTool('demarrer_select', req.body || {});
+    broadcastAtelierSync();
+    res.json({ ok: exec.ok, result: exec.result, state: getAtelierState() });
+  });
+
+  app.post('/api/atelier/commands', async (req, res) => {
+    const exec = await executeMcpTool('atelier_send_command', {
+      commandText: req.body?.commandText,
+    });
+    broadcastAtelierSync();
+    res.status(exec.ok ? 200 : 400).json({ ok: exec.ok, result: exec.result, state: getAtelierState() });
+  });
+
+  app.get('/api/atelier/tables/:tableId', async (req, res) => {
+    const exec = await executeMcpTool('table_get', { tableId: req.params.tableId });
+    res.status(exec.ok ? 200 : 404).json({ ok: exec.ok, ...exec.result });
+  });
+
+  app.patch('/api/atelier/tables/:tableId/cells', async (req, res) => {
+    const exec = await executeMcpTool('table_update_cell', {
+      tableId: req.params.tableId,
+      row: req.body?.row,
+      col: req.body?.col,
+      value: req.body?.value,
+    });
+    broadcastAtelierSync();
+    res.status(exec.ok ? 200 : 400).json({ ok: exec.ok, result: exec.result, state: getAtelierState() });
+  });
+
+  app.post('/api/atelier/tables/:tableId/rows', async (req, res) => {
+    const exec = await executeMcpTool('table_insert_row', {
+      tableId: req.params.tableId,
+      afterRow: req.body?.afterRow,
+      values: req.body?.values,
+    });
+    broadcastAtelierSync();
+    res.status(exec.ok ? 200 : 400).json({ ok: exec.ok, result: exec.result, state: getAtelierState() });
+  });
+
+  app.put('/api/atelier/tables/:tableId/rows', async (req, res) => {
+    const exec = await executeMcpTool('table_duplicate_row', {
+      tableId: req.params.tableId,
+      row: req.body?.row ?? 0,
+    });
+    broadcastAtelierSync();
+    res.status(exec.ok ? 200 : 400).json({ ok: exec.ok, result: exec.result, state: getAtelierState() });
+  });
+
+  app.delete('/api/atelier/tables/:tableId/rows/:rowIndex', async (req, res) => {
+    const exec = await executeMcpTool('table_delete_row', {
+      tableId: req.params.tableId,
+      row: Number(req.params.rowIndex),
+    });
+    broadcastAtelierSync();
+    res.status(exec.ok ? 200 : 400).json({ ok: exec.ok, result: exec.result, state: getAtelierState() });
+  });
+
+  app.post('/api/atelier/tables/:tableId/action', async (req, res) => {
+    const exec = await executeMcpTool('table_execute_action', {
+      tableId: req.params.tableId,
+      action: req.body?.action,
+      row: req.body?.row,
+      col: req.body?.col,
+      sampleSize: req.body?.sampleSize,
+    });
+    broadcastAtelierSync();
+    res.status(exec.ok ? 200 : 400).json({ ok: exec.ok, result: exec.result, state: getAtelierState() });
+  });
+
+  // === ROUTE EXECUTION N8N (Cases 1-51 + Formatage data Types 1-5) ===
+  app.post('/api/n8n/execute', async (req, res) => {
+    const { message, baseUrl } = req.body ?? {};
+    if (typeof message !== 'string' || !message.trim()) {
+      res.status(400).json({
+        ok: false,
+        message: 'Le message de commande est requis.',
+      });
+      return;
+    }
+
+    const customBase =
+      typeof baseUrl === 'string' && /^https:\/\//i.test(baseUrl.trim())
+        ? baseUrl.trim()
+        : undefined;
+
+    try {
+      const routing = getN8nEndpointWithInfo(message, customBase);
+      const result = await executeN8nCommand(message, customBase);
+      res.json({
+        ok: true,
+        content: result.content,
+        metadata: {
+          ...result.metadata,
+          endpoint: routing.endpoint,
+          caseName: routing.caseName,
+          routeKey: routing.routeKey,
+        },
+      });
+    } catch (err) {
+      const detail = err instanceof Error ? err.message : 'Erreur exécution n8n';
+      res.status(502).json({
+        ok: false,
+        message: detail,
+      });
+    }
   });
 
   if (process.env.NODE_ENV === 'production') {
@@ -217,10 +443,39 @@ async function startServer() {
   });
 
   wss.on('connection', (clientWs) => {
+    activeClientSockets.add(clientWs);
     type LiveSession = Awaited<ReturnType<typeof liveAi.live.connect>>;
     let session: LiveSession | null = null;
     let isStarting = false;
     let clientClosed = false;
+
+    const pendingClientRpcs = new Map<
+      string,
+      { resolve: (val: Record<string, unknown>) => void; timer: NodeJS.Timeout }
+    >();
+
+    const dispatchToClientUi: ClientUiDispatcher = (toolName, args) => {
+      return new Promise((resolve) => {
+        if (clientWs.readyState !== WebSocket.OPEN) {
+          resolve({ ok: false, note: 'Client WebSocket fermé' });
+          return;
+        }
+        const rpcId = `mcp-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+        const timer = setTimeout(() => {
+          pendingClientRpcs.delete(rpcId);
+          resolve({ ok: true, dispatched: true, note: 'Synchronisé sans accusé immédiat' });
+        }, 5000);
+        pendingClientRpcs.set(rpcId, { resolve, timer });
+        sendJson(clientWs, {
+          type: 'mcpToolCall',
+          id: rpcId,
+          name: toolName,
+          args,
+        });
+      });
+    };
+
+    socketDispatchers.set(clientWs, dispatchToClientUi);
 
     const closeSession = () => {
       if (session) {
@@ -265,6 +520,7 @@ async function startServer() {
           let errored = false;
 
           try {
+            const functionDeclarations = getGeminiLiveFunctionDeclarations();
             const connectedSession = await slot.client.live.connect({
               model: resolved.model,
               config: {
@@ -275,10 +531,50 @@ async function startServer() {
                 inputAudioTranscription: {},
                 outputAudioTranscription: {},
                 ...(resolved.thinkingConfig ? { thinkingConfig: resolved.thinkingConfig } : {}),
+                tools: [{ functionDeclarations }],
                 systemInstruction: buildSystemInstruction(msg.context),
               },
               callbacks: {
                 onmessage: (message: LiveServerMessage) => {
+                  // 1. Gestion des appels d'outils MCP par Gemini Live
+                  const calls = message.toolCall?.functionCalls;
+                  if (calls && calls.length > 0) {
+                    void (async () => {
+                      const functionResponses = [];
+                      for (const call of calls) {
+                        const toolName = call.name || '';
+                        const toolArgs = (call.args && typeof call.args === 'object'
+                          ? call.args
+                          : {}) as Record<string, unknown>;
+                        sendJson(clientWs, {
+                          type: 'toolActivity',
+                          name: toolName,
+                          args: toolArgs,
+                        });
+                        const exec = await executeMcpTool(
+                          toolName,
+                          toolArgs,
+                          dispatchToClientUi
+                        );
+                        if (exec.stateChanged) {
+                          broadcastAtelierSync();
+                        }
+                        functionResponses.push({
+                          id: call.id,
+                          name: toolName,
+                          response: exec.result,
+                        });
+                      }
+                      if (session && functionResponses.length > 0) {
+                        try {
+                          session.sendToolResponse({ functionResponses });
+                        } catch {
+                          // Ignore if session closing
+                        }
+                      }
+                    })();
+                  }
+
                   const content = message.serverContent;
                   if (!content) return;
 
@@ -403,6 +699,16 @@ async function startServer() {
         return;
       }
 
+      if (msg.type === 'mcpToolResult' && msg.id) {
+        const pending = pendingClientRpcs.get(msg.id);
+        if (pending) {
+          clearTimeout(pending.timer);
+          pendingClientRpcs.delete(msg.id);
+          pending.resolve(msg.result ?? { ok: true });
+        }
+        return;
+      }
+
       if (msg.type === 'start') {
         void connectLiveSession(msg);
         return;
@@ -439,6 +745,13 @@ async function startServer() {
 
     clientWs.on('close', () => {
       clientClosed = true;
+      activeClientSockets.delete(clientWs);
+      socketDispatchers.delete(clientWs);
+      pendingClientRpcs.forEach((p) => {
+        clearTimeout(p.timer);
+        p.resolve({ ok: false, reason: 'Déconnecté' });
+      });
+      pendingClientRpcs.clear();
       closeSession();
     });
   });

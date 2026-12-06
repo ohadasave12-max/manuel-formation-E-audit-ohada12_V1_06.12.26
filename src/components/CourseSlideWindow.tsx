@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useRef } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
@@ -7,6 +7,8 @@ import {
   Film,
   Maximize2,
   Minimize2,
+  PanelLeftClose,
+  PanelLeftOpen,
   Radio,
   Save,
   Settings,
@@ -21,6 +23,8 @@ export interface CourseSlideItem {
   title: string;
   subtitle: string;
   content: ReactNode;
+  wideContent?: boolean;
+  keepMounted?: boolean;
 }
 
 interface CourseSlideWindowProps {
@@ -38,6 +42,8 @@ interface CourseSlideWindowProps {
   onMarkCompleted: (id: ChapterId) => void;
   badgeText?: string;
 }
+
+const SOMMAIRE_COLLAPSED_STORAGE_KEY = 'eaudit_slide_sommaire_collapsed_v1';
 
 export function CourseSlideWindow({
   isOpen,
@@ -72,6 +78,25 @@ export function CourseSlideWindow({
   } = useScreenRecorder();
   const { liveEnabled, toggleLiveEnabled } = useGeminiLive();
   const modalHostRef = useRef<HTMLDivElement | null>(null);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem(SOMMAIRE_COLLAPSED_STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const toggleSidebarCollapsed = () => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(SOMMAIRE_COLLAPSED_STORAGE_KEY, next ? '1' : '0');
+      } catch {
+        // Ignore storage error
+      }
+      return next;
+    });
+  };
 
   const safeIndex = Math.min(Math.max(activeSlideIndex, 0), Math.max(slides.length - 1, 0));
   const currentSlide = slides[safeIndex];
@@ -156,24 +181,57 @@ export function CourseSlideWindow({
       >
         {/* Top Header of Elevated Window */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-6 py-4 sm:px-8">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-              <span className="font-mono font-semibold text-[#8B0000] tabular-nums">
-                {badgeText ?? `Chapitre ${chapterNumber}`}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span className="truncate font-medium text-slate-700">{chapterTitle}</span>
-              <span aria-hidden="true">·</span>
-              <span className="font-mono font-semibold text-slate-800 tabular-nums">
-                Slide {safeIndex + 1} / {slides.length}
-              </span>
+          <div className="flex min-w-0 items-start gap-3">
+            {slides.length > 1 && (
+              <button
+                type="button"
+                onClick={toggleSidebarCollapsed}
+                aria-expanded={!sidebarCollapsed}
+                aria-label={
+                  sidebarCollapsed
+                    ? 'Afficher le sommaire du cours'
+                    : 'Replier le sommaire du cours'
+                }
+                title={
+                  sidebarCollapsed
+                    ? 'Afficher le sommaire du cours'
+                    : 'Replier le sommaire du cours'
+                }
+                className={`mt-0.5 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  sidebarCollapsed
+                    ? 'border-[#8B0000] bg-rose-50 text-[#8B0000] hover:bg-rose-100/70'
+                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-[#8B0000] hover:text-[#8B0000]'
+                }`}
+              >
+                {sidebarCollapsed ? (
+                  <PanelLeftOpen className="h-4 w-4" />
+                ) : (
+                  <PanelLeftClose className="h-4 w-4" />
+                )}
+                <span className="hidden sm:inline">
+                  {sidebarCollapsed ? 'Sommaire' : ''}
+                </span>
+              </button>
+            )}
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                <span className="font-mono font-semibold text-[#8B0000] tabular-nums">
+                  {badgeText ?? `Chapitre ${chapterNumber}`}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span className="truncate font-medium text-slate-700">{chapterTitle}</span>
+                <span aria-hidden="true">·</span>
+                <span className="font-mono font-semibold text-slate-800 tabular-nums">
+                  Slide {safeIndex + 1} / {slides.length}
+                </span>
+              </div>
+              <h2 className="mt-1 truncate text-xl font-bold text-slate-900 sm:text-2xl">
+                {currentSlide.title}
+              </h2>
+              <p className="mt-0.5 truncate text-xs text-slate-600 sm:text-sm">
+                {currentSlide.subtitle}
+              </p>
             </div>
-            <h2 className="mt-1 truncate text-xl font-bold text-slate-900 sm:text-2xl">
-              {currentSlide.title}
-            </h2>
-            <p className="mt-0.5 truncate text-xs text-slate-600 sm:text-sm">
-              {currentSlide.subtitle}
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -302,16 +360,32 @@ export function CourseSlideWindow({
           </div>
         </div>
 
-        {/* Body: Left Vertical Sidebar Menu (like global Sommaire) + Spacious Scrollable Viewport */}
+        {/* Body: Collapsible Left Vertical Sidebar Menu (like chatbot history sidebar) + Spacious Scrollable Viewport */}
         <div className="flex min-h-0 flex-1 flex-col md:flex-row">
           {slides.length > 1 && (
             <aside
               aria-label="Navigation des slides du cours"
-              className="max-h-40 w-full shrink-0 overflow-y-auto border-b border-slate-200 bg-white p-3 md:max-h-none md:w-64 md:border-r md:border-b-0 lg:w-72"
+              aria-hidden={sidebarCollapsed}
+              className={`shrink-0 overflow-hidden bg-white transition-all duration-200 ease-out ${
+                sidebarCollapsed
+                  ? 'max-h-0 border-b-0 p-0 opacity-0 md:max-h-none md:w-0 md:border-r-0 md:p-0 pointer-events-none'
+                  : 'max-h-44 w-full overflow-y-auto border-b border-slate-200 p-3 opacity-100 md:max-h-none md:w-64 md:border-r md:border-b-0 lg:w-72'
+              }`}
             >
-              <p className="px-2.5 py-1.5 text-xs font-semibold text-slate-500">
-                Sommaire du cours
-              </p>
+              <div className="flex items-center justify-between gap-2 px-2.5 py-1.5">
+                <p className="text-xs font-semibold text-slate-500 whitespace-nowrap">
+                  Sommaire du cours
+                </p>
+                <button
+                  type="button"
+                  onClick={toggleSidebarCollapsed}
+                  aria-label="Replier le sommaire du cours"
+                  title="Replier le sommaire du cours"
+                  className="rounded-md p-1 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 cursor-pointer shrink-0"
+                >
+                  <PanelLeftClose className="h-4 w-4" />
+                </button>
+              </div>
               <nav className="mt-1 space-y-1">
                 {slides.map((slide, idx) => {
                   const isActive = idx === safeIndex;
@@ -342,10 +416,39 @@ export function CourseSlideWindow({
             </aside>
           )}
 
-          {/* Active Single Slide Viewport (Generously Padded & Centered) */}
-          <div className="flex-1 overflow-y-auto bg-[#F8FAFC] p-6 sm:p-8 lg:p-10">
-            <div className={`mx-auto ${isFullscreen ? 'max-w-6xl' : 'max-w-4xl'}`}>
-              {currentSlide.content}
+          {/* Active Single Slide Viewport (Generously Padded & Centered or Full-Width for Atelier Chat) */}
+          <div
+            className={`flex-1 overflow-y-auto bg-[#F8FAFC] ${
+              currentSlide.wideContent
+                ? 'flex min-h-0 flex-col p-3 sm:p-4'
+                : 'p-6 sm:p-8 lg:p-10'
+            }`}
+          >
+            <div
+              className={
+                currentSlide.wideContent
+                  ? 'mx-auto flex w-full max-w-none flex-1 min-h-0 flex-col'
+                  : `mx-auto ${isFullscreen ? 'max-w-6xl' : 'max-w-4xl'}`
+              }
+            >
+              {slides.some((s) => s.keepMounted)
+                ? slides.map((s, idx) =>
+                    s.keepMounted || idx === safeIndex ? (
+                      <div
+                        key={s.id}
+                        className={
+                          idx === safeIndex
+                            ? s.wideContent
+                              ? 'flex flex-1 min-h-0 flex-col'
+                              : ''
+                            : 'hidden'
+                        }
+                      >
+                        {s.content}
+                      </div>
+                    ) : null
+                  )
+                : currentSlide.content}
             </div>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import rawCoursSectionA from '../../Ressources logiciel /Examen CIA/cours_cia_partie1_sectionA_trois_lignes_exhaustif.json';
+import rawCoursSectionA from '../../Ressources logiciel /Examen CIA/cours_cia_partie1_sectionA_trois_lignes_exhaustif_complet.json';
 import rawQcmSectionD from '../../Ressources logiciel /Examen CIA/CIA P1 Section D Triangle de la fraude.json';
 
 export type CiaChoiceKey = 'A' | 'B' | 'C' | 'D';
@@ -48,8 +48,9 @@ interface RawCoursSubItem {
 }
 
 interface RawCoursJson {
-  'Sous-section A': string;
+  'Sous-section A'?: string;
   'Sub-items': RawCoursSubItem[];
+  [key: string]: unknown;
 }
 
 interface RawQcmItem {
@@ -81,27 +82,28 @@ const CIA_GROUP_SHORT_TITLES: Record<string, string> = {
   'D-QCM': 'QCM Triangle fraude',
 };
 
-function buildExamenCiaData(): ExamenCiaDataSet {
-  const coursJson = rawCoursSectionA as unknown as RawCoursJson;
-  const qcmJson = rawQcmSectionD as unknown as RawQcmItem[];
-
+function parseCoursGroups(
+  coursJson: RawCoursJson,
+  sectionLabel: string,
+  startingNumero: number
+): { groups: ExamenCiaGroup[]; nextNumero: number; count: number } {
   const groups: ExamenCiaGroup[] = [];
-  let runningNumero = 1;
+  let runningNumero = startingNumero;
   let totalCours = 0;
 
   const subItems = Array.isArray(coursJson['Sub-items']) ? coursJson['Sub-items'] : [];
 
   subItems.forEach((rawSubItem, idx) => {
     const subKey =
-      Object.keys(rawSubItem).find((k) => k.startsWith('Sub-item ')) ?? `Sub-item A${idx + 1}`;
-    const code = subKey.replace(/^Sub-item\s+/i, '').trim();
+      Object.keys(rawSubItem).find((k) => k.startsWith('Sub-item')) ?? `Sub-item ${idx + 1}`;
+    const code = subKey.replace(/^Sub-item\s+/i, '').trim() || `S${idx + 1}`;
     const title = String(rawSubItem[subKey] ?? code);
     const rawItems = Array.isArray(rawSubItem.Items) ? rawSubItem.Items : [];
 
     const entries: ExamenCiaEntry[] = rawItems.map((rawItem, itemIdx) => {
       const itemKey =
-        Object.keys(rawItem).find((k) => k.startsWith('Item ')) ?? `Item ${code}.${itemIdx + 1}`;
-      const itemCode = itemKey.replace(/^Item\s+/i, '').trim();
+        Object.keys(rawItem).find((k) => k.startsWith('Item')) ?? `Item ${code}.${itemIdx + 1}`;
+      const itemCode = itemKey.replace(/^Item\s+/i, '').trim() || `${code}.${itemIdx + 1}`;
       const itemTitle = String(rawItem[itemKey] ?? itemCode);
       const rubrique = String(rawItem.Rubrique ?? 'cours');
       const contenu = String(rawItem.Contenu ?? '');
@@ -128,44 +130,64 @@ function buildExamenCiaData(): ExamenCiaDataSet {
       code,
       shortTitle: CIA_GROUP_SHORT_TITLES[code] ?? title,
       title,
-      sectionLabel: 'Partie 1 · Section A — Cours intégral',
+      sectionLabel,
       kind: 'cours',
       plageCodes: entries.length > 1 ? `${firstCode} – ${lastCode}` : firstCode,
       entries,
     });
   });
 
-  const qcmEntries: ExamenCiaEntry[] = (Array.isArray(qcmJson) ? qcmJson : []).map(
-    (item, qIdx) => {
-      const qNum = String(qIdx + 1).padStart(2, '0');
-      const code = `QCM ${qNum}`;
-      const choices: Record<CiaChoiceKey, string> = {
-        A: item['Response A'],
-        B: item['Response B'],
-        C: item['Response C'],
-        D: item['Response D'],
-      };
+  return { groups, nextNumero: runningNumero, count: totalCours };
+}
 
-      const normalizedTarget = item['Bonne reponse'].trim();
-      const matchedKey =
-        (['A', 'B', 'C', 'D'] as CiaChoiceKey[]).find(
-          (k) => choices[k].trim() === normalizedTarget
-        ) ?? 'A';
+function parseQcmEntries(
+  qcmJson: RawQcmItem[],
+  startingNumero: number,
+  idPrefix = 'D-Q'
+): ExamenCiaEntry[] {
+  let runningNumero = startingNumero;
+  return (Array.isArray(qcmJson) ? qcmJson : []).map((item, qIdx) => {
+    const qNum = String(qIdx + 1).padStart(2, '0');
+    const code = `QCM ${qNum}`;
+    const choices: Record<CiaChoiceKey, string> = {
+      A: String(item['Response A'] ?? ''),
+      B: String(item['Response B'] ?? ''),
+      C: String(item['Response C'] ?? ''),
+      D: String(item['Response D'] ?? ''),
+    };
 
-      return {
-        id: `D-Q${qNum}`,
-        numero: runningNumero++,
-        code,
-        kind: 'qcm',
-        rubrique: 'QCM · Triangle de la fraude',
-        title: item.Question,
-        content: item['Commentaire des reponses'],
-        choices,
-        correctKey: matchedKey,
-        correctAnswerText: item['Bonne reponse'],
-      };
-    }
+    const normalizedTarget = String(item['Bonne reponse'] ?? '').trim();
+    const matchedKey =
+      (['A', 'B', 'C', 'D'] as CiaChoiceKey[]).find(
+        (k) => choices[k].trim() === normalizedTarget
+      ) ?? 'A';
+
+    return {
+      id: `${idPrefix}${qNum}`,
+      numero: runningNumero++,
+      code,
+      kind: 'qcm',
+      rubrique: 'QCM · Entraînement CIA',
+      title: String(item.Question ?? code),
+      content: String(item['Commentaire des reponses'] ?? ''),
+      choices,
+      correctKey: matchedKey,
+      correctAnswerText: String(item['Bonne reponse'] ?? ''),
+    };
+  });
+}
+
+function buildExamenCiaData(): ExamenCiaDataSet {
+  const coursJson = rawCoursSectionA as unknown as RawCoursJson;
+  const qcmJson = rawQcmSectionD as unknown as RawQcmItem[];
+
+  const { groups, nextNumero, count: totalCours } = parseCoursGroups(
+    coursJson,
+    'Partie 1 · Section A — Cours intégral',
+    1
   );
+
+  const qcmEntries = parseQcmEntries(qcmJson, nextNumero, 'D-Q');
 
   if (qcmEntries.length > 0) {
     groups.push({
@@ -182,7 +204,7 @@ function buildExamenCiaData(): ExamenCiaDataSet {
   }
 
   return {
-    titre: 'Examen CIA cours intégral — Fondamentaux & QCM',
+    titre: 'E-CIA EXAM — Cours intégral & QCM',
     version: 'Normes mondiales IIA 2025',
     coursSectionTitle: coursJson['Sous-section A'] ?? 'Section A — Le Modèle des Trois Lignes',
     qcmSectionTitle: 'Section D — Triangle de la fraude & Scepticisme professionnel',
@@ -205,6 +227,74 @@ function buildExamenCiaData(): ExamenCiaDataSet {
 }
 
 export const EXAMEN_CIA_DATA: ExamenCiaDataSet = buildExamenCiaData();
+
+/**
+ * Normalise une réponse JSON issue d'un endpoint n8n (cours ou QCM) vers ExamenCiaGroup[].
+ */
+export function normalizeDynamicCiaPayload(payload: unknown): ExamenCiaGroup[] {
+  if (!payload) return [];
+
+  if (Array.isArray(payload)) {
+    const first = payload[0] as Record<string, unknown> | undefined;
+    if (first && 'Question' in first) {
+      const qcmEntries = parseQcmEntries(payload as RawQcmItem[], 1, 'N8N-Q');
+      return qcmEntries.length > 0
+        ? [
+            {
+              id: 'N8N-QCM',
+              groupNumber: 1,
+              code: 'n8n QCM',
+              shortTitle: 'QCM dynamiques',
+              title: 'Série QCM chargée depuis n8n',
+              sectionLabel: 'Mode dynamique · Endpoint n8n',
+              kind: 'qcm',
+              plageCodes: `QCM 01 – QCM ${String(qcmEntries.length).padStart(2, '0')}`,
+              entries: qcmEntries,
+            },
+          ]
+        : [];
+    }
+
+    const mergedGroups: ExamenCiaGroup[] = [];
+    let nextNum = 1;
+    payload.forEach((chunk, idx) => {
+      if (chunk && typeof chunk === 'object' && 'Sub-items' in (chunk as Record<string, unknown>)) {
+        const subKey = Object.keys(chunk as Record<string, unknown>).find((k) =>
+          k.toLowerCase().startsWith('sous-section')
+        );
+        const sectionTitle = subKey
+          ? String((chunk as Record<string, unknown>)[subKey])
+          : `Module n8n ${idx + 1}`;
+        const parsed = parseCoursGroups(chunk as RawCoursJson, sectionTitle, nextNum);
+        parsed.groups.forEach((g) => {
+          mergedGroups.push({
+            ...g,
+            groupNumber: mergedGroups.length + 1,
+          });
+        });
+        nextNum = parsed.nextNumero;
+      }
+    });
+    return mergedGroups;
+  }
+
+  if (typeof payload === 'object') {
+    const obj = payload as Record<string, unknown>;
+    if (Array.isArray(obj.groups)) {
+      return obj.groups as ExamenCiaGroup[];
+    }
+    if ('Sub-items' in obj) {
+      const subKey = Object.keys(obj).find((k) => k.toLowerCase().startsWith('sous-section'));
+      const sectionTitle = subKey ? String(obj[subKey]) : 'Mode dynamique · Endpoint n8n';
+      return parseCoursGroups(obj as RawCoursJson, sectionTitle, 1).groups;
+    }
+    if ('data' in obj) {
+      return normalizeDynamicCiaPayload(obj.data);
+    }
+  }
+
+  return [];
+}
 
 export function getExamenCiaRubriqueLabel(rubrique: string): string {
   const map: Record<string, string> = {

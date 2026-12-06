@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Check, Copy, Maximize2, Minimize2, Table2, Terminal, X } from 'lucide-react';
+import { useScreenRecorder } from '../contexts/ScreenRecorderContext';
 import {
   MISSION_STEP_DATA_MAP,
   MissionStepDataId,
@@ -519,33 +520,78 @@ export function MissionStepDataView({ dataId }: MissionStepDataViewProps) {
       {renderContent(false)}
 
       {expandedModal && (
-        <div
-          className="fixed inset-3 z-[60] mx-auto flex max-w-[1440px] flex-col overflow-hidden rounded-2xl border border-[#2c2c2c] bg-[#1e1e1e] shadow-[0_0_0_100vmax_rgba(0,0,0,0.78)] sm:inset-5"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${stepData.rootTitle} — Vue tableau complète`}
+        <ExpandedDeliverableModal
+          rootTitle={stepData.rootTitle}
+          onClose={() => setExpandedModal(false)}
         >
-          <div className="flex items-center justify-between gap-3 border-b border-[#2c2c2c] px-5 py-3.5">
-            <div>
-              <span className="text-[11px] font-bold tracking-wider text-[#ec4899] uppercase">
-                E-AUDIT PRO · LIVRABLE JSON STRUCTURÉ
-              </span>
-              <h4 className="text-sm font-bold text-[#f5f5f5] sm:text-base">
-                {stepData.rootTitle}
-              </h4>
-            </div>
-            <button
-              type="button"
-              onClick={() => setExpandedModal(false)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-3 py-1.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
-            >
-              <X className="h-3.5 w-3.5" />
-              <span>Fermer le tableau</span>
-            </button>
-          </div>
-          <div className="flex-1 overflow-y-auto p-5">{renderContent(true)}</div>
-        </div>
+          {renderContent(true)}
+        </ExpandedDeliverableModal>
       )}
     </>
+  );
+}
+
+function ExpandedDeliverableModal({
+  rootTitle,
+  onClose,
+  children,
+}: {
+  rootTitle: string;
+  onClose: () => void;
+  children: React.ReactNode;
+}) {
+  const { isFullscreen, toggleFullscreenManual, switchSettings } = useScreenRecorder();
+
+  return (
+    <div
+      className={`fixed z-[60] mx-auto flex flex-col overflow-hidden bg-[#1e1e1e] ${
+        isFullscreen
+          ? 'inset-0 max-w-none rounded-none border-0'
+          : 'inset-3 max-w-[1440px] rounded-2xl border border-[#2c2c2c] shadow-[0_0_0_100vmax_rgba(0,0,0,0.78)] sm:inset-5'
+      }`}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${rootTitle} — Vue tableau complète`}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2c2c2c] px-5 py-3.5">
+        <div>
+          <span className="text-[11px] font-bold tracking-wider text-[#ec4899] uppercase">
+            E-AUDIT PRO · LIVRABLE JSON STRUCTURÉ
+          </span>
+          <h4 className="text-sm font-bold text-[#f5f5f5] sm:text-base">{rootTitle}</h4>
+        </div>
+        <div className="flex items-center gap-2">
+          {switchSettings.fullscreenManual.visible && (
+            <button
+              type="button"
+              role="switch"
+              aria-checked={isFullscreen}
+              onClick={toggleFullscreenManual}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                isFullscreen
+                  ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#f5f5f5]'
+                  : 'border-[#2c2c2c] bg-[#141414] text-[#f5f5f5] hover:border-[#ec4899]'
+              }`}
+            >
+              {isFullscreen ? (
+                <Minimize2 className="h-3.5 w-3.5 text-[#ec4899]" />
+              ) : (
+                <Maximize2 className="h-3.5 w-3.5 text-[#ec4899]" />
+              )}
+              <span>{isFullscreen ? 'Mode normal' : 'Plein écran'}</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-3 py-1.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
+          >
+            <X className="h-3.5 w-3.5" />
+            <span>Fermer le tableau</span>
+          </button>
+        </div>
+      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto p-5">{children}</div>
+    </div>
   );
 }
